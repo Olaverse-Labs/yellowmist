@@ -80,7 +80,7 @@ jobs:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       VERSION: ${{ needs.check.outputs.version }}
       # npm only accepts provenance from public repositories: on while the repo is public, off while it is private
-      PROVENANCE: ${{ github.event.repository.private && '' || '--provenance' }}
+      PROVENANCE: ${{ github.event.repository.private && '--provenance=false' || '--provenance' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
