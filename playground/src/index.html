@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YellowMIST Playground</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>YellowMIST <span>Playground</span></h1>
+    <p>Tiny text models for every language your users type. They run in this page, on your device: your text never leaves it.</p>
+  </header>
+
+  <nav id="tabs" role="tablist"></nav>
+
+  <main>
+    <section id="panel">
+      <p id="about" class="about"></p>
+      <div class="row">
+        <label for="lang">Language</label>
+        <input id="lang" list="langs" autocomplete="off" spellcheck="false">
+        <datalist id="langs"></datalist>
+        <label id="langs2-label" for="langs2" hidden>and</label>
+        <input id="langs2" list="langs" autocomplete="off" spellcheck="false" hidden>
+      </div>
+      <textarea id="input" rows="5" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="run">Run</button>
+        <button id="example" class="ghost">Example</button>
+        <span id="status" class="status"></span>
+      </div>
+      <div id="output" class="output" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <details class="dev">
+    <summary>Private models (development only)</summary>
+    <p>While the models are private, paste a Hugging Face read token here. It stays in this browser (localStorage) and is
+       only sent to huggingface.co. Not needed once the models are public.</p>
+    <input id="token" type="password" placeholder="hf_..." autocomplete="off">
+  </details>
+
+  <footer>
+    <a href="https://huggingface.co/olaverse">olaverse</a> · <code>pip install yellowmist</code> · <code>npm install yellowmist</code> · Apache-2.0
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

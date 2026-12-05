@@ -1,0 +1,97 @@
+// Load and run one exported model: fixed-length ONNX with a padding mask (see onnx.json in each model repo).
+import type { ModelRef } from "./manifest.js";
+import { fetchBytes, fetchJson } from "./hub.js";
+import { cps } from "./text.js";
+
+export type Precision = "auto" | "int8" | "fp32";
+
+let ortImpl: any = null;
+
+/** Use a specific ONNX Runtime build (onnxruntime-node, onnxruntime-react-native, a configured onnxruntime-web). */
+export function setOrt(ort: any): void { ortImpl = ort; }
+
+async function ort(): Promise<any> {
+  if (!ortImpl) ortImpl = await import("onnxruntime-web");
+  return ortImpl;
+}
+
+export class Model {
+  ids = new Map<string, number>();
+  labels: string[] = [];
+  length = 256;
+  outputs: string[] = [];
+  extra: any = {};
+  constructor(public ref: ModelRef, public meta: any, private session: any, private o: any) {}
+
+  static async load(ref: ModelRef, precision: Precision = "auto"): Promise<Model> {
+    const o = await ort();
+    const meta = await fetchJson(ref, "onnx.json");
+    const vocab = await fetchJson(ref, "vocab.json");
+    const file = precision === "auto" ? meta.recommended : meta.files[precision];
+    const bytes = await fetchBytes(ref, file);
+    const session = await o.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+    const m = new Model(ref, meta, session, o);
+    vocab.vocab.forEach((t: string, i: number) => m.ids.set(t, i));
+    m.labels = meta.classes ?? vocab.labels;
+    m.length = meta.length;
+    m.outputs = meta.outputs;
+    return m;
+  }
+
+  token(t: string): number {
+    const v = this.ids.get(t);
+    if (v === undefined) throw new Error(`yellowmist: token ${t} not in this model's vocabulary`);
+    return v;
+  }
+
+  chars(text: string): number[] { return cps(text).map(c => this.ids.get(c) ?? 1); }   // 1 = <unk>
+
+  /** Pad each token list to the model length and run in batches; returns per sequence one Float32Array per head,
+   * each [n, classes] flattened, plus the class count, cut back to the sequence's own length. */
+  async run(seqs: number[][], batch = 16): Promise<{ data: Float32Array; n: number; k: number }[][]> {
+    const L = this.length;
+    const out: { data: Float32Array; n: number; k: number }[][] = [];
+    for (let i = 0; i < seqs.length; i += batch) {
+      const chunk = seqs.slice(i, i + batch);
+      const ids = new BigInt64Array(chunk.length * L);
+      const mask = new Float32Array(chunk.length * L);
+      chunk.forEach((s, j) => {
+        s.slice(0, L).forEach((v, t) => { ids[j * L + t] = BigInt(v); mask[j * L + t] = 1; });
+      });
+      const res = await this.session.run({
+        ids: new this.o.Tensor("int64", ids, [chunk.length, L]),
+        mask: new this.o.Tensor("float32", mask, [chunk.length, L]),
+      });
+      chunk.forEach((s, j) => {
+        const n = Math.min(s.length, L);
+        out.push(this.outputs.map(name => {
+          const t = res[name];
+          const k = t.dims[2] as number;
+          const all = t.data as Float32Array;
+          return { data: all.slice(j * L * k, j * L * k + n * k), n, k };
+        }));
+      });
+    }
+    return out;
+  }
+}
+
+const cache = new Map<string, Promise<Model>>();
+
+export function load(ref: ModelRef, precision: Precision = "auto"): Promise<Model> {
+  const key = `${ref.repo}@${ref.revision}:${precision}`;
+  let p = cache.get(key);
+  if (!p) { p = Model.load(ref, precision); cache.set(key, p); p.catch(() => cache.delete(key)); }
+  return p;
+}
+
+/** Index of the largest value in row `t` of a flattened [n, k] array (optionally plus a bias per class). */
+export function argmaxRow(data: Float32Array, t: number, k: number, bias?: Float32Array): number {
+  let best = 0;
+  let bv = -Infinity;
+  for (let c = 0; c < k; c++) {
+    const v = data[t * k + c] + (bias ? bias[c] : 0);
+    if (v > bv) { bv = v; best = c; }
+  }
+  return best;
+}

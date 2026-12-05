@@ -1,0 +1,83 @@
+site_name: YellowMIST
+site_description: Tiny on-device text models for every language your users type. Punctuation, language of every word, word segmentation, next-word suggestions and autocorrect in 100+ languages, for Python, JavaScript and editors.
+site_url: https://olaverse-labs.github.io/yellowmist/
+repo_url: https://github.com/Olaverse-Labs/yellowmist
+repo_name: Olaverse-Labs/yellowmist
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  logo: assets/logo.png
+  favicon: assets/logo.png
+  font:
+    text: IBM Plex Sans
+    code: IBM Plex Mono
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.instant
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: deep purple
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Olaverse-Labs/yellowmist
+    - icon: simple/huggingface
+      link: https://huggingface.co/olaverse
+  generator: false
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      use_pygments: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Tasks:
+      - Punctuation and capitals: punctuation.md
+      - Language of every word: code-switching.md
+      - Word boundaries: segmentation.md
+      - Next-word suggestions: suggestions.md
+      - Autocorrect and tone marks: autocorrect.md
+  - JavaScript and the browser: javascript.md
+  - Editor plugins: editor-plugins.md
+  - Your own models: custom-models.md
+  - Models and benchmarks: models.md
+  - API reference: reference.md
+  - Changelog: changelog.md

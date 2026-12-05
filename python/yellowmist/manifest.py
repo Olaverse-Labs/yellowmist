@@ -1,0 +1,131 @@
+"""The model manifest: which repo (and pinned revision) serves each task and region, and which languages it covers.
+
+The manifest ships inside the package, so a given yellowmist version always loads the same models. A newer package
+version brings newer models. `YELLOWMIST_MANIFEST=/path/manifest.json` overrides it (for testing a new release).
+"""
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+
+from .text import SCRIPT_REGION, main_script
+
+
+class YellowMistError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class ModelRef:
+    task: str
+    region: str
+    repo: str
+    revision: str
+    languages: tuple
+    stability: str
+
+
+@lru_cache(maxsize=1)
+def manifest() -> dict:
+    p = os.environ.get("YELLOWMIST_MANIFEST") or Path(__file__).with_name("manifest.json")
+    return json.load(open(p, encoding="utf-8"))
+
+
+def _task(task: str) -> dict:
+    t = manifest()["tasks"].get(task)
+    if t is None:
+        raise YellowMistError(f"unknown task {task!r}; available: {', '.join(manifest()['tasks'])}")
+    return t
+
+
+def ref(task: str, region: str) -> ModelRef:
+    t = _task(task)
+    m = t["models"].get(region)
+    if m is None:
+        raise YellowMistError(f"no {task} model for region {region!r}; available: {', '.join(t['models'])}")
+    return ModelRef(task, region, m["repo"], m["revision"], tuple(m["languages"]), t.get("stability", "stable"))
+
+
+def languages(task: str) -> list[str]:
+    """Every language label a task supports, e.g. languages("punct") -> ["afr_Latn", "amh_Ethi", ...]."""
+    return sorted(_task(task)["home"])
+
+
+def _suggest(task: str, lang: str) -> str:
+    code = lang.split("_")[0]
+    near = [l for l in languages(task) if l.split("_")[0] == code or l.endswith("_" + lang.split("_")[-1])][:6]
+    hint = f" Did you mean one of: {', '.join(near)}?" if near else ""
+    return (f"{task} does not support {lang!r}. Languages use FLORES-style labels such as 'yor_Latn' or "
+            f"'hin_Deva'; see yellowmist.languages({task!r}).{hint}")
+
+
+def for_language(task: str, lang: str) -> ModelRef:
+    """The model that serves `lang` for `task` (the region where that language has the most training text)."""
+    region = _task(task)["home"].get(lang)
+    if region is None:
+        raise YellowMistError(_suggest(task, lang))
+    return ref(task, region)
+
+
+def for_languages(task: str, langs: list[str]) -> ModelRef:
+    """A model whose region covers every language in `langs` (Switch with the user's languages named)."""
+    t = _task(task)
+    for l in langs:
+        if l not in t["home"]:
+            raise YellowMistError(_suggest(task, l))
+    pref = [t["home"][l] for l in langs if not l.startswith("eng_")] + [t["home"][l] for l in langs]
+    for region in dict.fromkeys(pref):
+        if set(langs) <= set(t["models"][region]["languages"]):
+            return ref(task, region)
+    raise YellowMistError(f"no single {task} model covers all of {langs}; they belong to different regions "
+                          f"({', '.join(sorted({t['home'][l] for l in langs}))})")
+
+
+def for_text(task: str, text: str) -> ModelRef:
+    """Pick the region from the script of the text (all scripts except Latin, which spans five regions)."""
+    s = main_script(text)
+    region = SCRIPT_REGION.get(s or "")
+    if region is None or region not in _task(task)["models"]:
+        raise YellowMistError(
+            f"cannot pick a {task} model from {s.title() if s else 'this'} text alone: pass langs=[...] "
+            f"(e.g. ['hin_Latn', 'eng_Latn']) or region=... ({', '.join(_task(task)['models'])})")
+    return ref(task, region)
+
+
+def register(task: str, source: str, languages: list[str] | None = None, revision: str = "main") -> ModelRef:
+    """Use your own model (e.g. one made with yellowmist.train) for `task`: a local folder or a Hub repo id. Its
+    languages (from the model's files unless given) are then served by it, ahead of the built-in models."""
+    from pathlib import Path
+    m = manifest()
+    t = m["tasks"].setdefault(task, {"stability": "custom", "models": {}, "home": {}})
+    if languages is None:
+        p = Path(source)
+        get = (lambda f: p / f) if p.is_dir() else (lambda f: Path(__import__("huggingface_hub").hf_hub_download(source, f, revision=revision)))
+        try:
+            pj = json.load(open(get("punct.json"), encoding="utf-8"))
+            languages = sorted(pj.get("glyphs", {}))
+        except Exception:
+            languages = [l for l in json.load(open(get("vocab.json"), encoding="utf-8"))["labels"]]
+        try:
+            classes = json.load(open(get("onnx.json"), encoding="utf-8")).get("classes")
+            if classes:
+                languages = [l for l in classes if l != "other"]
+        except Exception:
+            pass
+    region = f"CUSTOM{len([k for k in t['models'] if k.startswith('CUSTOM')]) + 1}"
+    t["models"][region] = {"repo": source, "revision": revision, "languages": list(languages)}
+    for l in languages:
+        t["home"][l] = region
+    return ref(task, region)
+
+
+def custom_ref(task: str, model: str, revision: str = "main") -> ModelRef:
+    """A model chosen for one call: a Hub repo id ("you/your-model") or a local folder made with yellowmist.train."""
+    return ModelRef(task, "CUSTOM", model, revision, (), "custom")
+
+
+def pick(task: str, lang: str | None, model: str | None, revision: str = "main") -> ModelRef:
+    return custom_ref(task, model, revision) if model else for_language(task, lang)

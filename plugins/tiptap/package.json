@@ -1,0 +1,53 @@
+{
+  "name": "yellowmist-tiptap",
+  "version": "0.1.0",
+  "description": "YellowMIST for TipTap and ProseMirror: next-word ghost text, autocorrect underlines and punctuation restore in 100+ languages, on-device.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./prosemirror": {
+      "types": "./dist/prosemirror.d.ts",
+      "default": "./dist/prosemirror.js"
+    },
+    "./style.css": "./style.css"
+  },
+  "files": [
+    "dist",
+    "style.css",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "demo": "node demo/build.mjs"
+  },
+  "license": "Apache-2.0",
+  "author": "Olaverse",
+  "peerDependencies": {
+    "@tiptap/core": "^2.0.0",
+    "prosemirror-state": "^1.4.0",
+    "prosemirror-view": "^1.30.0"
+  },
+  "peerDependenciesMeta": {
+    "@tiptap/core": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "yellowmist": "file:../../js"
+  },
+  "devDependencies": {
+    "@tiptap/core": "^2.10.0",
+    "@tiptap/starter-kit": "^2.10.0",
+    "esbuild": "^0.24.0",
+    "prosemirror-model": "^1.24.0",
+    "prosemirror-state": "^1.4.3",
+    "prosemirror-view": "^1.37.0",
+    "typescript": "^5.6.0",
+    "onnxruntime-web": "^1.31.1"
+  }
+}

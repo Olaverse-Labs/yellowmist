@@ -1,0 +1,214 @@
+"""YellowMIST Mend on ONNX: autocorrect (wrong and real-word errors) plus tone-mark and accent restoration.
+
+A port of ymkit.mend.MendSystem.fix / flag, step for step:
+  1. encode the typed text; the encoder's word head flags words whose "this word is wrong" score >= tau
+  2. for a flagged word: neighbours within edit distance 2 in the language's word list, scored by the candidate
+     head (query . candidate vector + distance / frequency / is-typed features); change it only when the best
+     candidate beats the typed word by `margin` (more if the typed form is a common spelling: the guard)
+  3. restoration pass on the corrected text: put back tone marks and accents where the model is confident,
+     keeping any marks the person typed
+Per-language settings (tau, margin, min_conf, guard, mode) come from calibration.json.
+"""
+from __future__ import annotations
+
+import json
+import unicodedata as ud
+from dataclasses import dataclass
+
+import numpy as np
+
+from . import lexicon as LX
+from . import marks as M
+
+PUNCT = ".,;:!?\"'()[]«»“”‘’…"
+
+
+def split_core(tok: str) -> tuple[str, str, str]:
+    """'"Hello,' -> ('"', 'Hello', ',')"""
+    i, j = 0, len(tok)
+    while i < j and tok[i] in PUNCT:
+        i += 1
+    while j > i and tok[j - 1] in PUNCT:
+        j -= 1
+    return tok[:i], tok[i:j], tok[j:]
+
+
+def match_case(src: str, w: str) -> str:
+    if src.isupper() and len(src) > 1:
+        return w.upper()
+    if src[:1].isupper():
+        return w[:1].upper() + w[1:]
+    return w
+
+
+@dataclass(frozen=True)
+class MendResult:
+    text: str           # what to show: the corrected text when the language's mode is "auto", else the input
+    suggestion: str     # the model's corrected text, whatever the mode
+    mode: str           # "auto" (apply), "suggest" (offer, do not apply) or "off" (language not supported well)
+
+
+class MendModel:
+    def __init__(self, fetch, precision: str = "auto"):
+        import onnxruntime as ort
+        self._fetch = fetch
+        self.meta = json.load(open(fetch("mend_onnx.json"), encoding="utf-8"))
+        spec = json.load(open(fetch("vocab.json"), encoding="utf-8"))
+        try:
+            self.cal = json.load(open(fetch("calibration.json"), encoding="utf-8"))
+        except Exception:
+            self.cal = {}
+        self.labels, self.legal, self.langs, self.K = spec["labels"], spec["legal"], spec["langs"], spec["K"]
+        self.char_id = {c: i for i, c in enumerate(spec["chars"])}
+        enc = {"auto": self.meta["recommended_encoder"], "int8": self.meta["files"]["encoder_int8"],
+               "fp32": self.meta["files"]["encoder_fp32"]}[precision]
+        self.enc = ort.InferenceSession(str(fetch(enc)), providers=["CPUExecutionProvider"])
+        self.cand = ort.InferenceSession(str(fetch(self.meta["files"]["cand"])), providers=["CPUExecutionProvider"])
+        self.L, self.CLEN, self.MAXC = self.meta["length"], self.meta["clen"], self.meta["maxc"]
+        self.fw = np.array(self.meta["feat"]["weight"], np.float32)
+        self.fb = float(self.meta["feat"]["bias"])
+        self._lex: dict = {}
+
+    # --- per language -------------------------------------------------------------------------
+    def settings(self, label: str) -> dict:
+        own = self.cal.get("per_lang", {}).get(label, {})
+        g = lambda k, d: own.get(k, self.cal.get(k, d))
+        return {"mode": own.get("mode", "auto"), "tau": g("tau", 0.5), "margin": g("margin", 1.0),
+                "min_conf": g("min_conf", 0.5), "guard": g("guard", None)}
+
+    def lexicon(self, label: str):
+        if label not in self._lex:
+            try:
+                self._lex[label] = LX.Lexicon(self._fetch(f"wordlists/{label}.tsv.gz"), label.split("_")[1])
+            except Exception:
+                self._lex[label] = None
+        return self._lex[label]
+
+    def supports(self, label: str) -> bool:
+        return label in self.langs
+
+    # --- model calls --------------------------------------------------------------------------
+    def _encoder(self, ids: list[int], label: str):
+        x = np.zeros((1, self.L), np.int64)
+        x[0, :len(ids)] = ids
+        cl, det, qh = self.enc.run(None, {"ids": x, "lang": np.array([self.langs.index(label)], np.int64)})
+        n = len(ids)
+        return cl[0, :n], det[0, :n], qh[0, :n]
+
+    def _cand_vec(self, rows: np.ndarray) -> np.ndarray:
+        return self.cand.run(None, {"cand_ids": rows.astype(np.int64)})[0]
+
+    # --- the system ---------------------------------------------------------------------------
+    def valid_as_typed(self, core: str, lex, script: str, guard) -> bool:
+        if guard is None or not core or not lex:
+            return False
+        f = LX.fold_word(core, script)
+        n = lex.count.get(f, 0)
+        gmin = self.meta["guard_min_count"]
+        if n < gmin:
+            return False
+        w = ud.normalize("NFC", core.lower())
+        forms = lex.forms.get(f)
+        k = (n if w == f else 0) if not forms else next((c for x, c in forms if ud.normalize("NFC", x.lower()) == w), 0)
+        return k >= gmin and k / n >= guard
+
+    def _encode(self, text: str, script: str):
+        ids, ends = [], []
+        toks = text.split(" ")
+        for k, x in enumerate(toks):
+            if k:
+                ids.append(self.char_id.get(" ", 1))
+            fx = (M.graphemes(M.fold_text(x, script), script) if script in M.RESTORE_SCRIPTS
+                  else list(ud.normalize("NFC", x)))
+            a, core, b = split_core(x)
+            a_len = len(M.graphemes(M.fold_text(a, script), script)) if a else 0
+            core_len = len(M.graphemes(M.fold_text(core, script), script)) if core else 0
+            ends.append(min(len(ids) + a_len + core_len - 1, len(ids) + len(fx) - 1) if core and fx else -1)
+            ids.extend(self.char_id.get(ud.normalize("NFC", c), 1) for c in fx)
+        return toks, ids, ends
+
+    def flag(self, text: str, label: str) -> list[bool]:
+        s, script = self.settings(label), label.split("_")[1]
+        toks, ids, ends = self._encode(text, script)
+        if len(ids) > self.L:
+            return [False] * len(toks)
+        _, det, _ = self._encoder(ids, label)
+        p = 1 / (1 + np.exp(-det))
+        return [e >= 0 and float(p[e]) >= s["tau"] for e in ends]
+
+    def fix(self, text: str, label: str, restore: bool = True) -> str:
+        s, script = self.settings(label), label.split("_")[1]
+        lex = self.lexicon(label)
+        toks, ids, ends = self._encode(text, script)
+        if len(ids) > self.L or lex is None:
+            return text
+        _, det, qh = self._encoder(ids, label)
+        pdet = 1 / (1 + np.exp(-det))
+        out_toks = list(toks)
+        for k, (tok, e) in enumerate(zip(toks, ends)):
+            if e < 0 or float(pdet[e]) < s["tau"]:
+                continue
+            a, core, b = split_core(tok)
+            if len(core) < 2 or not core.isalpha():
+                continue
+            tf = LX.fold_word(core, script)
+            nb = lex.neighbours(tf, max_distance=2, limit=self.MAXC - 1)
+            if not nb:
+                continue
+            names = [tf] + [w for w, _ in nb]
+            dists = [0] + [d for _, d in nb]
+            cid = np.zeros((len(names), self.CLEN), np.int64)
+            for i, w in enumerate(names):
+                if i == 0 and not lex.known(w):
+                    continue                              # unknown typed word: blank row, as in training
+                cc = [self.char_id.get(c, 1) for c in M.graphemes(w, script)][:self.CLEN]
+                cid[i, :len(cc)] = cc
+            feat = np.array([[d / 2.0, lex.logp(w) / 20.0, float(i == 0)] for i, (w, d) in enumerate(zip(names, dists))],
+                            np.float32)
+            sc = (qh[e][None].astype(np.float32) * self._cand_vec(cid)).sum(-1) + feat @ self.fw + self.fb
+            j = int(sc.argmax())
+            need = s["margin"] + (self.meta["guard_extra_margin"] if self.valid_as_typed(core, lex, script, s["guard"]) else 0.0)
+            if j != 0 and float(sc[j] - sc[0]) >= need:
+                out_toks[k] = a + match_case(core, lex.best_form(names[j])) + b
+        text2 = " ".join(out_toks)
+        if not restore or script not in M.RESTORE_SCRIPTS or label not in self.legal:
+            return text2
+        return self._restore(text2, out_toks, label, script, s, lex)
+
+    def _restore(self, text2: str, out_toks: list[str], label: str, script: str, s: dict, lex) -> str:
+        typed = M.graphemes(text2, script)
+        f, labs = M.pairs(M.fold_text(text2, script), script)
+        f = f[:self.L]
+        if len(f) != len(typed):
+            return text2
+        legal = self.legal.get(label, {})
+        cand = [legal.get(c, [0]) for c in f]
+        ids2 = [self.char_id.get(c, 1) for c in f]
+        frozen = [False] * len(typed)                       # words valid as typed keep their marks
+        if s["guard"] is not None:
+            spans, pos = [], 0
+            for k, tok in enumerate(out_toks):
+                if k:
+                    pos += 1
+                n_g = len(M.graphemes(tok, script))
+                spans.append((pos, pos + n_g, tok))
+                pos += n_g
+            if pos == len(typed):
+                for a0, b0, tok in spans:
+                    if self.valid_as_typed(split_core(tok)[1], lex, script, s["guard"]):
+                        frozen[a0:b0] = [True] * (b0 - a0)
+        logits, _, _ = self._encoder(ids2, label)
+        out = []
+        for t, (base, g) in enumerate(zip(f, typed)):
+            c = cand[t]
+            g_nfc = ud.normalize("NFC", g)
+            if len(c) <= 1 or g_nfc != base or frozen[t]:
+                out.append(g_nfc)
+                continue
+            c = c[:self.K]
+            z = logits[t, c].astype(np.float64)
+            p = np.exp(z - z.max())
+            p /= p.sum()
+            j = int(p.argmax())
+            out.append(M.apply(base, self.labels[c[j]]) if float(p[j]) >= s["min_conf"] else g_nfc)
+        return ud.normalize("NFC", "".join(out))

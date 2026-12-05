@@ -1,0 +1,79 @@
+"""Download and run one exported model: fixed-length ONNX with a padding mask (see onnx.json in each model repo)."""
+from __future__ import annotations
+
+import json
+import os
+import threading
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+from .manifest import ModelRef
+
+_LOCK = threading.Lock()
+
+
+def cache_dir() -> str | None:
+    return os.environ.get("YELLOWMIST_CACHE")
+
+
+def fetch(ref: ModelRef, filename: str) -> Path:
+    """One file of a model repo, downloaded once and cached (offline afterwards: HF_HUB_OFFLINE=1)."""
+    if Path(ref.repo).is_dir():                              # a local model folder (ym.register)
+        return Path(ref.repo) / filename
+    from huggingface_hub import hf_hub_download
+    return Path(hf_hub_download(ref.repo, filename, revision=ref.revision, cache_dir=cache_dir()))
+
+
+class Model:
+    """An exported YellowMIST task model. run(seqs) pads each token list to the model length and returns the
+    outputs (one array per head) cut back to each sequence's own length."""
+
+    def __init__(self, ref: ModelRef, precision: str = "auto", threads: int | None = None):
+        import onnxruntime as ort
+        self.ref = ref
+        self.meta = json.load(open(fetch(ref, "onnx.json"), encoding="utf-8"))
+        vocab = json.load(open(fetch(ref, "vocab.json"), encoding="utf-8"))
+        self.ids = {t: i for i, t in enumerate(vocab["vocab"])}
+        self.labels = list(self.meta.get("classes") or vocab["labels"])
+        self.length = int(self.meta["length"])
+        if precision == "auto":
+            name = self.meta["recommended"]
+        elif precision in ("int8", "fp32"):
+            name = self.meta["files"][precision]
+        else:
+            raise ValueError("precision must be 'auto', 'int8' or 'fp32'")
+        so = ort.SessionOptions()
+        if threads:
+            so.intra_op_num_threads = threads
+        self.session = ort.InferenceSession(str(fetch(ref, name)), so, providers=["CPUExecutionProvider"])
+        self.outputs = self.meta["outputs"]
+
+    def token(self, t: str) -> int:
+        return self.ids[t]
+
+    def chars(self, text: str) -> list[int]:
+        return [self.ids.get(c, 1) for c in text]          # 1 = <unk>
+
+    def run(self, seqs: list[list[int]], batch: int = 16) -> list[list[np.ndarray]]:
+        L = self.length
+        out: list[list[np.ndarray]] = []
+        for i in range(0, len(seqs), batch):
+            chunk = seqs[i:i + batch]
+            x = np.zeros((len(chunk), L), np.int64)
+            m = np.zeros((len(chunk), L), np.float32)
+            for j, s in enumerate(chunk):
+                s = s[:L]
+                x[j, :len(s)], m[j, :len(s)] = s, 1
+            with _LOCK:
+                res = self.session.run(None, {"ids": x, "mask": m})
+            for j, s in enumerate(chunk):
+                n = min(len(s), L)
+                out.append([r[j, :n] for r in res])
+        return out
+
+
+@lru_cache(maxsize=32)
+def load(ref: ModelRef, precision: str = "auto") -> Model:
+    return Model(ref, precision)

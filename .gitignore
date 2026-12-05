@@ -1,0 +1,16 @@
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+node_modules/
+.DS_Store
+# build output
+dist/
+build/
+site/
+playground/dist/
+plugins/tiptap/demo/dist/
+# generated at build time from python/yellowmist/manifest.json
+js/src/manifest_data.ts

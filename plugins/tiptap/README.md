@@ -1,0 +1,59 @@
+# yellowmist-tiptap
+
+On-device writing help for [TipTap](https://tiptap.dev) and ProseMirror editors, in 100+ languages, from
+[YellowMIST](https://huggingface.co/olaverse): no server, and the text never leaves the user's device.
+
+- **Ghost text:** the next word or phrase appears in grey at the cursor while typing. Tab accepts, Escape dismisses.
+- **Autocorrect underlines:** after a short pause, words YellowMIST would change (typos, real-word errors, missing
+  tone marks and accents) get a wavy underline with the suggestion on hover. Nothing changes until you apply it.
+- **Restore punctuation:** puts back punctuation and capitals in the selection or the current paragraph, in the
+  language's own marks.
+
+```bash
+npm install yellowmist-tiptap
+```
+
+```js
+import { Editor } from "@tiptap/core";
+import StarterKit from "@tiptap/starter-kit";
+import { YellowMist } from "yellowmist-tiptap";
+import "yellowmist-tiptap/style.css";
+
+const editor = new Editor({
+  element: document.querySelector("#editor"),
+  extensions: [StarterKit, YellowMist.configure({ lang: "yor_Latn" })],
+});
+
+editor.commands.applyCorrections();     // apply every underlined suggestion
+editor.commands.restorePunctuation();   // selection, or the current paragraph
+```
+
+Plain ProseMirror (no TipTap needed):
+
+```js
+import { yellowMistPlugins, applyCorrections, restorePunctuation } from "yellowmist-tiptap/prosemirror";
+const opts = { lang: "swh_Latn" };
+const state = EditorState.create({ schema, plugins: [...yellowMistPlugins(opts)] });
+applyCorrections(view);
+await restorePunctuation(view, opts);
+```
+
+## Options
+
+| option | default | what it does |
+|---|---|---|
+| `lang` | `"eng_Latn"` | FLORES-style label (`"yor_Latn"`, `"hin_Deva"`), or a function returning it |
+| `ghostText` | `true` | next-word suggestions at the cursor |
+| `autocorrect` | `true` | underline words autocorrect would change |
+| `suggestDelay` | `300` | ms after typing stops before asking for a suggestion |
+| `correctDelay` | `800` | ms after typing stops before checking the paragraph |
+| `client` | the `yellowmist` package | where the models run: pass an object with `suggest`, `mend` and `punct` that forwards to a Web Worker for the smoothest typing |
+| `onError` | `console.warn` | model errors (download failed, language not supported) |
+
+## Notes
+
+- Models download on first use (about 15 MB each) and are cached by the browser.
+- Next-word suggestions and autocorrect are beta: good on written text, weaker on chat.
+- Restoring punctuation replaces inline formatting inside the changed range with plain text.
+
+Apache-2.0.

@@ -1,0 +1,7 @@
+/* YellowMIST editor styles: import "yellowmist-tiptap/style.css" or copy these. */
+.ym-ghost { color: #8a8577; opacity: 0.75; pointer-events: none; user-select: none; }
+.ym-mend { text-decoration: underline wavy #d4543a; text-decoration-skip-ink: none; text-underline-offset: 3px; cursor: help; }
+@media (prefers-color-scheme: dark) {
+  .ym-ghost { color: #a39d8e; }
+  .ym-mend { text-decoration-color: #ff8a6e; }
+}

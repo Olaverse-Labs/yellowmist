@@ -1,0 +1,74 @@
+/**
+ * YellowMIST: tiny on-device text models for every language your users type. Browser and Node.
+ *
+ *   import * as ym from "yellowmist";
+ *   await ym.punct("e kaaro bawo ni", "yor_Latn");                              // punctuation + capitals
+ *   await ym.switch("Yaar aaj office mein meetings thi", { langs: ["hin_Latn", "eng_Latn"] });  // language of every word
+ *   await ym.segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai");                     // word boundaries
+ *   await ym.suggest("Nitakupigia simu bada", "swh_Latn");                       // next word / phrase (beta)
+ *   (await ym.mend("Mo fe lo si oja", "yor_Latn")).suggestion;                   // autocorrect + tone marks (beta)
+ *
+ * Models download from the Hugging Face Hub on first use and are cached (Cache API in browsers, ~/.cache/yellowmist
+ * in Node). Everything runs locally with ONNX Runtime; no text leaves the device.
+ */
+import { config, type Config } from "./hub.js";
+import { YellowMistError, customRef, forLanguage, languages, manifest, ref, registerModel, setManifest } from "./manifest.js";
+import { fetchJson } from "./hub.js";
+import type { ModelOptions } from "./options.js";
+import { load, setOrt, type Precision } from "./runtime.js";
+import { punct } from "./tasks/punct.js";
+import { segment } from "./tasks/segment.js";
+import { switchLangs, type SwitchOptions, type Word } from "./tasks/switch.js";
+import { setGlideOrt, suggest, type Suggestion } from "./tasks/glide.js";
+import { flag, mend, setMendOrt } from "./tasks/mend.js";
+import type { MendResult } from "./mend/system.js";
+
+export const version = "0.1.0";
+
+export interface Options extends Config {
+  /** an ONNX Runtime build to use instead of onnxruntime-web (onnxruntime-node, onnxruntime-react-native) */
+  ort?: any;
+  /** replace the built-in model manifest */
+  manifest?: any;
+}
+
+/** Set options once at start-up: configure({ ort, hfToken, host, store, fetch, manifest }). */
+export function configure(opts: Options): void {
+  const { ort, manifest: m, ...rest } = opts;
+  if (ort) { setOrt(ort); setGlideOrt(ort); setMendOrt(ort); }
+  if (m) setManifest(m);
+  Object.assign(config, rest);
+}
+
+/** {task: stability} for every task this version ships. */
+export function tasks(): Record<string, string> {
+  const t = manifest().tasks ?? {};
+  return Object.fromEntries(Object.entries(t).map(([k, v]: [string, any]) => [k, v.stability ?? "stable"]));
+}
+
+/** Download and load a model ahead of time (e.g. at app start, or in a Web Worker), so the first call is fast. */
+export async function preload(task: string, opts: { lang?: string; region?: string; precision?: Precision; model?: string }): Promise<void> {
+  const r = opts.model ? customRef(task, opts.model) : opts.region ? ref(task, opts.region) : opts.lang ? forLanguage(task, opts.lang) : null;
+  if (!r) throw new YellowMistError("preload needs lang or region");
+  await load(r, opts.precision ?? "auto");
+}
+
+/** Use your own model (a Hub repo id or a base URL) for a task's languages, ahead of the built-in models. The
+ * languages are read from the model's files unless given. */
+export async function register(task: string, source: string, opts: { languages?: string[]; revision?: string } = {}): Promise<string[]> {
+  let langs = opts.languages;
+  if (!langs) {
+    const r = customRef(task, source, opts.revision);
+    try { langs = Object.keys((await fetchJson(r, "punct.json")).glyphs ?? {}); } catch { langs = undefined; }
+    if (!langs?.length) {
+      let classes: string[] | undefined;
+      try { classes = (await fetchJson(r, "onnx.json")).classes; } catch { classes = undefined; }
+      langs = classes?.length ? classes.filter(l => l !== "other") : (await fetchJson(r, "vocab.json")).labels;
+    }
+  }
+  registerModel(task, source, langs!, opts.revision);
+  return langs!;
+}
+
+export { punct, segment, switchLangs, switchLangs as switch, suggest, mend, flag, languages, YellowMistError };
+export type { Word, SwitchOptions, Precision, Config, Suggestion, MendResult, ModelOptions };

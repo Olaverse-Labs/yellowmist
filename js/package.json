@@ -1,0 +1,23 @@
+{
+  "name": "yellowmist",
+  "version": "0.1.0",
+  "description": "Tiny on-device text models for every language your users type: punctuation, language of every word, word segmentation. Browser and Node.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "bin": { "yellowmist": "./dist/cli.js" },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "node scripts/copy-manifest.mjs && tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "keywords": ["nlp", "multilingual", "on-device", "onnx", "punctuation", "code-switching", "word-segmentation", "low-resource"],
+  "license": "Apache-2.0",
+  "author": "Olaverse",
+  "dependencies": { "onnxruntime-web": "^1.20.0" },
+  "devDependencies": { "typescript": "^5.6.0", "@types/node": "^22.0.0" },
+  "engines": { "node": ">=18" }
+}

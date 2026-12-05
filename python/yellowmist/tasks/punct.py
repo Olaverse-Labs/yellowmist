@@ -1,0 +1,46 @@
+"""Punctuation and capitals for lowercased, unpunctuated text, written in each language's own marks."""
+from __future__ import annotations
+
+import json
+
+from .. import manifest as M
+from ..runtime import fetch, load
+from ..text import DROP, P_DEFAULT, nfc, pieces_at_spaces, punct_map
+
+CLASSES = ["none", "period", "comma", "question", "exclaim"]
+
+
+def _glyphs(model, lang: str) -> dict:
+    if not hasattr(model, "_punct"):
+        meta = json.load(open(fetch(model.ref, "punct.json"), encoding="utf-8"))
+        model._punct = meta
+        model._cased = set(meta.get("cased", []))
+    g = model._punct.get("glyphs", {}).get(lang, {})
+    return {**P_DEFAULT, **{CLASSES.index(k) if not str(k).isdigit() else int(k): v for k, v in g.items()}}
+
+
+def punct(text: str, lang: str, precision: str = "auto", model: str | None = None, revision: str = "main") -> str:
+    """Put back punctuation and capitals. `lang` is a FLORES-style label such as "yor_Latn" or "hin_Deva".
+    Existing punctuation is removed first, so the output is the model's own.
+    model: use your own model for this call (a Hub repo id or a local folder, e.g. one made with yellowmist.train)."""
+    m = load(M.pick("punct", lang, model, revision), precision)
+    pm = punct_map(lang)
+    s = "".join(c for c in nfc(text) if c not in pm and c not in DROP).lower()
+    s = " ".join(s.split())
+    if not s:
+        return ""
+    glyph = _glyphs(m, lang)
+    cased = lang in m._cased
+    pieces = pieces_at_spaces(s, m.length - 1)
+    tag = m.token(f"<|lang:{lang}|>")
+    outs = m.run([[tag] + m.chars(p) for p in pieces])
+    done = []
+    for p, (pp, pc) in zip(pieces, outs):
+        pp, pc = pp[1:].argmax(-1), pc[1:].argmax(-1)
+        buf = []
+        for k, ch in enumerate(p):
+            buf.append(ch.upper() if cased and pc[k] == 1 else ch)
+            if pp[k]:
+                buf.append(glyph[int(pp[k])])
+        done.append("".join(buf))
+    return " ".join(done)

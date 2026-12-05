@@ -1,0 +1,8 @@
+{
+  "name": "yellowmist-playground",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "serve": "npx --yes http-server dist -p 5173 -c-1" },
+  "dependencies": { "yellowmist": "file:../js", "onnxruntime-web": "^1.20.0" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}

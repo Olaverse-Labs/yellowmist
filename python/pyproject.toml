@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yellowmist"
+version = "0.1.0"
+description = "Tiny on-device text models for every language your users type: punctuation, language of every word, word segmentation."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [{name = "Olaverse"}]
+keywords = ["nlp", "multilingual", "on-device", "onnx", "punctuation", "code-switching", "word-segmentation", "low-resource"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Linguistic",
+  "Intended Audience :: Developers",
+]
+dependencies = ["numpy>=1.21", "onnxruntime>=1.17", "huggingface_hub>=0.23", "tokenizers>=0.15"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+train = ["torch>=2.4", "dew-lm[hf]>=1.0", "transformers>=4.44,<4.47", "onnx>=1.15", "safetensors"]
+
+[project.scripts]
+yellowmist = "yellowmist.cli:main"
+
+[project.urls]
+Homepage = "https://huggingface.co/olaverse"
+
+[tool.setuptools.packages.find]
+include = ["yellowmist*"]
+
+[tool.setuptools.package-data]
+yellowmist = ["manifest.json"]

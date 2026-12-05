@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yellowmist-tiptap demo</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; line-height: 1.6; }
+  .ProseMirror { min-height: 200px; border: 1px solid #ddd; border-radius: 10px; padding: 14px; outline: none; font-size: 18px; }
+  .bar { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+  input { font-family: monospace; width: 130px; padding: 4px 8px; }
+  #status { color: #777; font-size: 13px; }
+</style></head>
+<body>
+  <h2>yellowmist-tiptap</h2>
+  <p>Type: grey text is a suggestion (Tab accepts). After a pause, words autocorrect would change get a wavy underline.</p>
+  <div class="bar">
+    <label>Language <input id="lang" value="yor_Latn"></label>
+    <button id="fix">Apply corrections</button>
+    <button id="punct">Restore punctuation</button>
+    <input id="token" type="password" placeholder="HF token (private models)" style="width:220px">
+    <span id="status"></span>
+  </div>
+  <div id="editor"></div>
+  <script type="module" src="demo.js"></script>
+</body></html>
