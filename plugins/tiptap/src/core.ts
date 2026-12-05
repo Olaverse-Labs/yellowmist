@@ -184,7 +184,7 @@ function mendPlugin(o: YellowMistOptions): Plugin {
 export function yellowMistPlugins(o: YellowMistOptions): Plugin[] {
   const out: Plugin[] = [];
   if (o.ghostText ?? true) out.push(ghostPlugin(o));
-  if (o.autocorrect ?? true) out.push(mendPlugin(o));
+  if (o.autocorrect ?? false) out.push(mendPlugin(o));     // autocorrect models arrive in a later release
   return out;
 }
 

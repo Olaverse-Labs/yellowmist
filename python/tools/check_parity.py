@@ -54,10 +54,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-lang", type=int, default=6)
     ap.add_argument("--langs-per-region", type=int, default=4)
+    ap.add_argument("--tasks", default="punct,switch,segment,mend,suggest")
     a = ap.parse_args()
+    want_tasks = set(a.tasks.split(","))
     man = MF.manifest()["tasks"]
     res = {}
-    for task in ("punct", "switch", "segment"):
+    for task in [t for t in ("punct", "switch", "segment") if t in want_tasks]:
         same = {"fp32": [0, 0], "int8": [0, 0]}
         for code, m in man.get(task, {}).get("models", {}).items():
             mod, d = ref_module(m["repo"], m["revision"])
@@ -87,7 +89,7 @@ def main() -> None:
                         same[prec][1] += 1
             print(task, code, {k: f"{v[0]}/{v[1]}" for k, v in same.items()}, flush=True)
         res[task] = {k: round(v[0] / max(v[1], 1), 4) for k, v in same.items()} | {"n": same["fp32"][1]}
-    if "mend" in man:
+    if man.get("mend", {}).get("models", {}).get("ALL") and "mend" in want_tasks:
         sys.path.insert(0, "/w/code")
         from ymkit import corrupt as C
         from ymkit import mend as MD
@@ -109,7 +111,7 @@ def main() -> None:
                     same[prec][1] += 1
             print("mend", lab, {k: f"{v[0]}/{v[1]}" for k, v in same.items()}, flush=True)
         res["mend"] = {k: round(v[0] / max(v[1], 1), 4) for k, v in same.items()} | {"n": same["fp32"][1]}
-    if "glide" in man:
+    if "glide" in man and "suggest" in want_tasks:
         ok = n = 0
         for lab, ctx in [("eng_Latn", "I will see you tomor"), ("swh_Latn", "Nitakupigia simu bada"),
                          ("hau_Latn", "Ina kwana, yaya ai"), ("spa_Latn", "Muchas gra")]:

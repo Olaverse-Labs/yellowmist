@@ -9,7 +9,7 @@ All models are on Hugging Face under [olaverse](https://huggingface.co/olaverse)
 | Language of every word | `YellowMIST-Switch-1.0-<REGION>` | 475 | about 16 MB int8 |
 | Word boundaries | `YellowMIST-Segment-1.0-SEA` | 4 | about 16 MB int8 |
 | Next-word suggestions | `YellowMIST-Glide-1.0-<REGION>` | 475 | about 16 MB int8 |
-| Autocorrect and tone marks | `YellowMIST-Mend-1.0` | 307 | about 9M parameters |
+| Autocorrect and tone marks | coming soon (one model per region) | | |
 
 Regions: WA (West Africa), ESA (Central, East and Southern Africa), AMR (Americas), AP (Asia-Pacific, Latin script),
 EU (Europe), AR (Arabic script), INN (North Indic), INS (South Indic), CY (Cyrillic), ET (Ethiopic), OA (Greek, Hebrew,
@@ -32,6 +32,6 @@ The task pages have the details:
 - [Punctuation](punctuation.md): ahead of an XLM-RoBERTa model 18 times larger in 8 of 10 regions it covers.
 - [Language of every word](code-switching.md): 95.2% on LinCE Spanish–English and 94.1% on Hindi–English.
 - [Word boundaries](segmentation.md): level with the standard open tools for Thai, Lao and Burmese.
-- [Suggestions](suggestions.md) and [autocorrect](autocorrect.md): beta; per-language results in the model cards.
+- [Suggestions](suggestions.md): beta; per-language results in the model cards. Autocorrect is coming in a later release.
 
 All scores are on held-out text the models never saw in training. Speed on phones has not been measured yet.

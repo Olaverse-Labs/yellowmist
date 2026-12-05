@@ -29,8 +29,8 @@ const TASKS = {
     examples: { eng_Latn: "Thank you very much for your", swh_Latn: "Nitakupigia simu bada", hau_Latn: "Ina kwana, yaya ai", spa_Latn: "Muchas gracias por tu" },
   },
   mend: {
-    name: "Autocorrect", lang: "yor_Latn", beta: true,
-    about: "Fixes typos and puts back missing tone marks and accents (beta). Changed words are highlighted.",
+    name: "Autocorrect", lang: "yor_Latn", soon: true,
+    about: "Coming soon: fixes typos and puts back missing tone marks and accents. It is being rebuilt as one model per region.",
     examples: { yor_Latn: "Mo fe lo si oja lati ra eja ati eran", vie_Latn: "Toi muon di cho mua ca va thit", fra_Latn: "Je suis tres contant de vous voir aujourdhui",
                 deu_Latn: "Ich freue mich sehr, Sie heute zu sehn", hau_Latn: "Ina so in tafi kasuwa gobe" },
   },
@@ -62,7 +62,8 @@ function selectTask(t) {
   if (two) $("langs2").value = T.second;
   $("input").value = T.examples[T.lang] ?? "";
   $("output").innerHTML = "";
-  $("run").hidden = !!T.live;
+  $("run").hidden = !!T.live || !!T.soon;
+  $("example").hidden = !!T.soon;
   status("");
   loadLangs();
   if (T.live) runSuggest();
@@ -112,7 +113,7 @@ function runSuggest() {
   }, 250);
 }
 
-$("tabs").innerHTML = Object.entries(TASKS).map(([k, T]) => `<button role="tab" data-task="${k}">${T.name}${T.beta ? ' <em>beta</em>' : ""}</button>`).join("");
+$("tabs").innerHTML = Object.entries(TASKS).map(([k, T]) => `<button role="tab" data-task="${k}">${T.name}${T.beta ? ' <em>beta</em>' : T.soon ? ' <em>soon</em>' : ""}</button>`).join("");
 $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) selectTask(b.dataset.task); });
 $("run").addEventListener("click", run);
 $("example").addEventListener("click", () => {

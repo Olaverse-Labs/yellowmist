@@ -1,4 +1,9 @@
-# Autocorrect and tone marks (beta)
+# Autocorrect and tone marks (coming soon)
+
+!!! info "Not in 0.1"
+    Autocorrect is being rebuilt as one model per region, like next-word suggestions, and will arrive in a later
+    release. Calling `mend` or `flag` in 0.1 raises a clear "coming in a later release" error. The API below is what
+    it will look like.
 
 Fixes typos and real-word errors, and puts back missing tone marks and accents, in 307 languages, with one model.
 

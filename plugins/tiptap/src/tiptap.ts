@@ -16,7 +16,7 @@ declare module "@tiptap/core" {
 export const YellowMist = Extension.create<YellowMistOptions>({
   name: "yellowmist",
   addOptions() {
-    return { lang: "eng_Latn", ghostText: true, autocorrect: true, suggestDelay: 300, correctDelay: 800 } as YellowMistOptions;
+    return { lang: "eng_Latn", ghostText: true, autocorrect: false, suggestDelay: 300, correctDelay: 800 } as YellowMistOptions;
   },
   addProseMirrorPlugins() {
     return yellowMistPlugins(this.options);

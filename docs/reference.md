@@ -11,8 +11,8 @@ go in a final object (`{ langs, precision, model }`).
 | `switch(text, langs=None, region=None)` | `switch(text, { langs, region })` / `switchLangs` | `[Word(text, lang, score)]` |
 | `segment(text, lang)` | `segment(text, lang, opts)` | `[word, ...]` |
 | `suggest(text, lang)` | `suggest(text, lang, opts)` | `Suggestion(text, source, score)` |
-| `mend(text, lang, restore=True)` | `mend(text, lang, { restore })` | `MendResult(text, suggestion, mode)` |
-| `flag(text, lang)` | `flag(text, lang, opts)` | `[(word, flagged), ...]` |
+| `mend(text, lang, restore=True)` | `mend(text, lang, { restore })` | `MendResult(text, suggestion, mode)`: coming soon |
+| `flag(text, lang)` | `flag(text, lang, opts)` | `[(word, flagged), ...]`: coming soon |
 
 Every task also takes:
 
