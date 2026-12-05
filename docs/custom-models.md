@@ -52,7 +52,7 @@ T.push_to_hub("my-switch", "you/yellowmist-switch-yor-eng")
 `T.finetune_punct(enc, {"yor_Latn": texts})` trains punctuation and capitals the same way. Texts are
 `{language label: [paragraphs]}`.
 
-The [fine-tuning notebook](https://github.com/Olaverse-Labs/yellowmist/blob/main/notebooks/finetune_yellowmist.ipynb)
+The [fine-tuning notebook](notebook.ipynb) ([open in Colab](https://colab.research.google.com/github/Olaverse-Labs/yellowmist/blob/main/notebooks/finetune_yellowmist.ipynb))
 walks through the whole thing on a free Colab GPU in about 20 minutes.
 
 !!! tip "More text helps most"

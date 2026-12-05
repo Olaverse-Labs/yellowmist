@@ -71,6 +71,7 @@ Each model is about 16 MB, downloads the first time you use it, and runs on an o
   TipTap and ProseMirror.
 - **Honest numbers.** Every model card reports its results on held-out text, including where it is weak, and how it
   compares with a much larger model.
-- **Make it yours.** Fine-tune any model on your own text with one notebook, and use it with `model=...`.
+- **Make it yours.** Fine-tune the YellowMIST models on your own text with [one notebook](notebook.ipynb), and use the
+  result with `model=...`.
 
 YellowMIST is part of the [Olaverse SDK](https://olaverse-labs.github.io/olaverse/) family. Apache-2.0.
