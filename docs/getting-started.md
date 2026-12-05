@@ -64,8 +64,8 @@ ym.preload("punct", lang="yor_Latn")
 
 ## Precision
 
-Models run in int8 by default where it matches the full-precision model on at least 99% of characters (all but one
-model at release). Pass `precision="fp32"` to force full precision, or `"int8"` to force the smaller file.
+Models run in int8 by default: at release, every model's int8 file matches the full-precision model on at least 99%
+of characters. Pass `precision="fp32"` to force full precision, or `"int8"` to force the smaller file.
 
 ## Versions
 
