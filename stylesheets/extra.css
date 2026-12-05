@@ -19,9 +19,9 @@
   --ov-line:        rgba(28,25,23,.12);
   --ov-line-soft:   rgba(28,25,23,.07);
 
-  --ov-pink:   #E84B8A;
-  --ov-purple: #7C5CFF;
-  --ov-cyan:   #1FB9C9;
+  --ov-pink:   #C97B00;   /* YellowMIST amber (light theme: deep enough to read on cream) */
+  --ov-purple: #8A5A00;   /* links and accents */
+  --ov-cyan:   #E3A400;
   --ov-grad:      linear-gradient(90deg,var(--ov-pink),var(--ov-purple),var(--ov-cyan));
   --ov-grad-text: linear-gradient(135deg,var(--ov-pink),var(--ov-purple),var(--ov-cyan));
 
@@ -40,9 +40,12 @@
   --ov-line:        rgba(239,235,228,.14);
   --ov-line-soft:   rgba(239,235,228,.08);
 
-  --ov-pink:   #FF6FA8;
-  --ov-purple: #9C85FF;
-  --ov-cyan:   #3DD8E8;
+  --ov-pink:   #FFE45C;   /* YellowMIST yellow (dark theme) */
+  --ov-purple: #FFD60A;
+  --ov-cyan:   #F2A900;
+  /* gradients take their colours where they are declared: restate them so the dark theme gets its own yellows */
+  --ov-grad:      linear-gradient(90deg,var(--ov-pink),var(--ov-purple),var(--ov-cyan));
+  --ov-grad-text: linear-gradient(135deg,var(--ov-pink),var(--ov-purple),var(--ov-cyan));
 }
 
 /* ── Base typography ───────────────────────────────────────────────── */
@@ -249,13 +252,13 @@ body { background: var(--ov-paper); }
 
 /* ── Inline code ───────────────────────────────────────────────────── */
 .md-typeset code:not(pre code) {
-  background: rgba(124, 92, 255, 0.08);
+  background: rgba(242, 169, 0, 0.08);
   color: var(--ov-purple);
   border-radius: 3px;
   padding: 0.15em 0.4em;
   font-size: 0.84em;
   font-weight: 500;
-  border: 1px solid rgba(124, 92, 255, 0.16);
+  border: 1px solid rgba(242, 169, 0, 0.16);
 }
 
 /* ── Code blocks — always the marketing site's dark console, in both schemes ── */
@@ -381,7 +384,7 @@ body { background: var(--ov-paper); }
 }
 .md-typeset table:not([class]) tr:first-child td { border-top: none; }
 .md-typeset table:not([class]) tr:hover td {
-  background: rgba(124, 92, 255, 0.05);
+  background: rgba(242, 169, 0, 0.05);
 }
 
 /* ── Content tabs (=== "Tab" syntax) ───────────────────────────────── */
@@ -483,10 +486,10 @@ body { background: var(--ov-paper); }
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(124, 92, 255, 0.22);
+  background: rgba(242, 169, 0, 0.22);
   border-radius: 999px;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(124, 92, 255, 0.4); }
+::-webkit-scrollbar-thumb:hover { background: rgba(242, 169, 0, 0.4); }
 
 /* ================================================================== */
 /*  HERO (index page)                                                  */
@@ -674,7 +677,7 @@ body { background: var(--ov-paper); }
   white-space: nowrap;
 }
 
-.ov-lang-yor { color: #7C5CFF; border-color: rgba(124,92,255,0.4); }
+.ov-lang-yor { color: var(--ov-purple); border-color: rgba(242, 169, 0, 0.4); }
 .ov-lang-ibo { color: #1FA97A; border-color: rgba(31,169,122,0.4); }
 .ov-lang-hau { color: #C9902F; border-color: rgba(201,144,47,0.4); }
 .ov-lang-pcm { color: #E84B8A; border-color: rgba(232,75,138,0.4); }
@@ -754,7 +757,7 @@ body { background: var(--ov-paper); }
 .ov-badge-purple {
   background: transparent;
   color: var(--ov-purple);
-  border-color: rgba(124,92,255,0.4);
+  border-color: rgba(242, 169, 0, 0.4);
 }
 [data-md-color-scheme="slate"] .ov-badge-green { color: #4CD6A0; }
 
