@@ -1036,7 +1036,7 @@
 <td>Autocorrect and tone marks (beta)</td>
 <td><code>YellowMIST-Mend-1.0</code></td>
 <td>307</td>
-<td>about 36 MB fp32, plus a word list per language</td>
+<td>about 12 MB int8, plus a word list per language</td>
 </tr>
 </tbody>
 </table>
@@ -1051,7 +1051,8 @@ Georgian, Armenian, Thaana and more) and SEA (Thai, Lao, Khmer, Burmese, Tibetan
   unusual spellings, missing tone marks and typos never break a tokenizer.</li>
 <li><strong>Exports:</strong> fixed-length ONNX (256 characters) with a padding mask, in fp32 and int8. Each export is checked
   against PyTorch on held-out text: fp32 matches exactly, and int8 is used only where it agrees on at least 99% of
-  characters.</li>
+  characters. The 8-bit files are weight-only (weights in 8 bits, maths in full precision), so every ONNX Runtime
+  build, in Python, the browser or on a phone, gives the same numbers.</li>
 </ul>
 <h2 id="benchmarks">Benchmarks<a class="headerlink" href="#benchmarks" title="Permanent link">&para;</a></h2>
 <p>The task pages have the details:</p>

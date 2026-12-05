@@ -975,6 +975,11 @@
 <li>Python package (<code>pip install yellowmist</code>) and JavaScript package (<code>npm install yellowmist</code>) with the same API, a
   command line, and pinned model versions.</li>
 <li><code>yellowmist-tiptap</code>: ghost text, autocorrect underlines and punctuation restore for TipTap and ProseMirror.</li>
+<li><code>sensitivity</code> (0–1) for the language of every word: how readily a word is marked as a switch.</li>
+<li><code>eagerness</code> (0–1): one knob for how many suggestions and corrections appear, in both packages, the TipTap plugin
+  and the playground.</li>
+<li>8-bit models are weight-only: the same results in Python, the browser and on phones; autocorrect ships in 8-bit
+  (about 12 MB).</li>
 <li>Every calibrated setting can be overridden per call (suggestion cutoffs and minimum length; autocorrect mode,
   thresholds and margin).</li>
 <li><code>yellowmist[train]</code> and a fine-tuning notebook; <code>model=</code> and <code>register</code> to use your own models.</li>

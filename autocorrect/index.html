@@ -739,6 +739,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#more-or-fewer-corrections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More or fewer corrections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#your-own-settings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -976,6 +987,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#more-or-fewer-corrections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More or fewer corrections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#your-own-settings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1035,8 +1057,16 @@
 <li><strong>suggest:</strong> offer the change (for example, underline the word) and let the user accept it.</li>
 <li><strong>off:</strong> not reliable enough for this language yet; <code>suggestion</code> is still returned for reference.</li>
 </ul>
+<h2 id="more-or-fewer-corrections">More or fewer corrections<a class="headerlink" href="#more-or-fewer-corrections" title="Permanent link">&para;</a></h2>
+<p><code>eagerness</code> is one knob from 0 to 1. At 0.5 each language uses its calibrated settings; higher fixes and restores
+more, lower changes less. Above 0.75 it also stops protecting words that are common as typed, so tone marks go back
+on common unmarked words ("Mo fe lo si oja" → "Mo fẹ lọ sí ọjà"), at the cost of more mistakes.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">mend</span><span class="p">(</span><span class="s2">"Mo fe lo si oja lati ra eja"</span><span class="p">,</span> <span class="s2">"yor_Latn"</span><span class="p">,</span> <span class="n">eagerness</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">mend</span><span class="p">(</span><span class="s2">"Toi muon di cho mua ca"</span><span class="p">,</span><span class="w"> </span><span class="s2">"vie_Latn"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">eagerness</span><span class="o">:</span><span class="w"> </span><span class="mf">0.9</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
 <h2 id="your-own-settings">Your own settings<a class="headerlink" href="#your-own-settings" title="Permanent link">&para;</a></h2>
-<p>Every calibrated setting can be overridden per call:</p>
+<p>Every calibrated setting can also be overridden per call (these win over <code>eagerness</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">mend</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"yor_Latn"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">restore_confidence</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
 <span class="n">ym</span><span class="o">.</span><span class="n">flag</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"deu_Latn"</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
 </code></pre></div>
@@ -1079,8 +1109,7 @@ the person typed.</p>
 per language are in the model card: <code>olaverse/YellowMIST-Mend-1.0</code>. A later release rebuilds it as one model per
 region, like next-word suggestions; the API stays the same.</p>
 </div>
-<p>The first call downloads about 36 MB (the model runs in full precision: the 8-bit version changed too many
-corrections) plus that language's word list, about 1 MB.</p>
+<p>The first call downloads about 12 MB (8-bit model and candidate scorer) plus that language's word list, about 1 MB.</p>
 
 
 

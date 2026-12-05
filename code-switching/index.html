@@ -655,6 +655,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#more-or-fewer-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More or fewer switches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-good-is-it" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -965,6 +976,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#more-or-fewer-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More or fewer switches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-good-is-it" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1013,6 +1035,16 @@ near-twins such as Malay and Indonesian, or Hindi and Fiji Hindi.</p>
 <li>Without <code>langs</code>, give <code>region=</code> (WA, ESA, AMR, AP, EU, AR, INN, INS, CY, ET, OA, SEA). For non-Latin scripts the
   region is picked from the script of the text; Latin script spans five regions, so it needs <code>langs</code> or <code>region</code>.</li>
 </ul>
+<h2 id="more-or-fewer-switches">More or fewer switches<a class="headerlink" href="#more-or-fewer-switches" title="Permanent link">&para;</a></h2>
+<p><code>sensitivity</code> (0–1) sets how readily a word is marked as switching away from the text's main language. At 0.5 the
+model decides alone; at 1 the other languages' odds are multiplied by 4 (more switches caught, more false alarms);
+at 0 they are divided by 4. <code>score</code> stays the model's own probability for the chosen label.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">switch</span><span class="p">(</span><span class="s2">"Yaar aaj office mein bahut meetings thi"</span><span class="p">,</span> <span class="n">langs</span><span class="o">=</span><span class="p">[</span><span class="s2">"hin_Latn"</span><span class="p">,</span> <span class="s2">"eng_Latn"</span><span class="p">],</span> <span class="n">sensitivity</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="k">switch</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">langs</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"hin_Latn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"eng_Latn"</span><span class="p">],</span><span class="w"> </span><span class="nx">sensitivity</span><span class="o">:</span><span class="w"> </span><span class="mf">0.3</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<p>Where the model is unsure of the main language (Hinglish words at 55–70%), high values flip those words too: start
+near 0.5 and move in small steps.</p>
 <h2 id="how-good-is-it">How good is it<a class="headerlink" href="#how-good-is-it" title="Permanent link">&para;</a></h2>
 <p>On real code-switched text from the LinCE benchmark (word accuracy, with the pair named):</p>
 <table>

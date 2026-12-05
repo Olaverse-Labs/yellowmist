@@ -700,6 +700,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#more-or-fewer-suggestions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More or fewer suggestions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#your-own-settings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -954,6 +965,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#more-or-fewer-suggestions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More or fewer suggestions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#your-own-settings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1008,8 +1030,15 @@
 <li><code>source</code> says which made the suggestion: <code>"glide"</code> (the model) or <code>"bigram"</code> (the word list).</li>
 <li>A half-typed word is finished first ("tomor" → "row"), then the next words follow while the model stays confident.</li>
 </ul>
+<h2 id="more-or-fewer-suggestions">More or fewer suggestions<a class="headerlink" href="#more-or-fewer-suggestions" title="Permanent link">&para;</a></h2>
+<p><code>eagerness</code> is one knob from 0 to 1. At 0.5 each language uses its calibrated settings; higher shows more
+suggestions (and shorter ones), lower shows fewer, safer ones.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">suggest</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"hau_Latn"</span><span class="p">,</span> <span class="n">eagerness</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">suggest</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span><span class="w"> </span><span class="s2">"hau_Latn"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">eagerness</span><span class="o">:</span><span class="w"> </span><span class="mf">0.8</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
 <h2 id="your-own-settings">Your own settings<a class="headerlink" href="#your-own-settings" title="Permanent link">&para;</a></h2>
-<p>Every calibrated setting can be overridden per call:</p>
+<p>Every calibrated setting can also be overridden per call (these win over <code>eagerness</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">suggest</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"eng_Latn"</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">bigram_cutoff</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_chars</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">ym</span><span class="o">.</span><span class="n">suggest_settings</span><span class="p">(</span><span class="s2">"eng_Latn"</span><span class="p">)</span>      <span class="c1"># the calibrated values</span>
 </code></pre></div>

@@ -1118,27 +1118,28 @@ go in a final object (<code>{ langs, precision, model }</code>).</p>
 <tbody>
 <tr>
 <td><code>suggest</code></td>
-<td><code>cutoff</code>, <code>bigram_cutoff</code>, <code>min_chars</code></td>
-<td><code>cutoff</code>, <code>bigramCutoff</code>, <code>minChars</code></td>
+<td><code>eagerness</code>, <code>cutoff</code>, <code>bigram_cutoff</code>, <code>min_chars</code></td>
+<td><code>eagerness</code>, <code>cutoff</code>, <code>bigramCutoff</code>, <code>minChars</code></td>
 </tr>
 <tr>
 <td><code>mend</code></td>
-<td><code>mode</code>, <code>threshold</code>, <code>margin</code>, <code>restore_confidence</code>, <code>restore</code></td>
-<td><code>mode</code>, <code>threshold</code>, <code>margin</code>, <code>restoreConfidence</code>, <code>restore</code></td>
+<td><code>eagerness</code>, <code>mode</code>, <code>threshold</code>, <code>margin</code>, <code>restore_confidence</code>, <code>restore</code></td>
+<td><code>eagerness</code>, <code>mode</code>, <code>threshold</code>, <code>margin</code>, <code>restoreConfidence</code>, <code>restore</code></td>
 </tr>
 <tr>
 <td><code>flag</code></td>
-<td><code>threshold</code></td>
-<td><code>threshold</code></td>
+<td><code>eagerness</code>, <code>threshold</code></td>
+<td><code>eagerness</code>, <code>threshold</code></td>
 </tr>
 <tr>
 <td><code>switch</code></td>
-<td><code>langs</code>, <code>region</code></td>
-<td><code>langs</code>, <code>region</code></td>
+<td><code>langs</code>, <code>region</code>, <code>sensitivity</code></td>
+<td><code>langs</code>, <code>region</code>, <code>sensitivity</code></td>
 </tr>
 </tbody>
 </table>
-<p>Punctuation and word boundaries have no thresholds; <code>switch</code> returns a score for every word, so you can set your own
+<p><code>eagerness</code> (0–1, default 0.5 = calibrated) is one knob for how many suggestions or corrections appear; the other
+settings win over it. Punctuation and word boundaries have no thresholds; <code>switch</code> returns a score for every word, so you can set your own
 bar on it.</p>
 <h2 id="helpers">Helpers<a class="headerlink" href="#helpers" title="Permanent link">&para;</a></h2>
 <table>
