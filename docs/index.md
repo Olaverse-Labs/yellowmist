@@ -25,7 +25,7 @@
 | Language of every word | Tells you the language of every word in mixed text: Hinglish, Taglish, Sheng, Spanglish, Yoruba–English and more. | stable | [Code-switching](code-switching.md) |
 | Word boundaries | Finds the words in Thai, Lao, Khmer and Burmese, which are written without spaces. | stable | [Segmentation](segmentation.md) |
 | Next-word suggestions | Suggests the next word or phrase as someone types, in 475 languages. | beta | [Suggestions](suggestions.md) |
-| Autocorrect and tone marks | Fixes typos and real-word errors, and puts back missing tone marks and accents. | coming soon | [Autocorrect](autocorrect.md) |
+| Autocorrect and tone marks | Fixes typos and real-word errors, and puts back missing tone marks and accents, in 307 languages. | beta | [Autocorrect](autocorrect.md) |
 
 Each model is about 16 MB, downloads the first time you use it, and runs on an ordinary CPU.
 

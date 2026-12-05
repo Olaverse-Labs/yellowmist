@@ -1,9 +1,4 @@
-# Autocorrect and tone marks (coming soon)
-
-!!! info "Not in 0.1"
-    Autocorrect is being rebuilt as one model per region, like next-word suggestions, and will arrive in a later
-    release. Calling `mend` or `flag` in 0.1 raises a clear "coming in a later release" error. The API below is what
-    it will look like.
+# Autocorrect and tone marks (beta)
 
 Fixes typos and real-word errors, and puts back missing tone marks and accents, in 307 languages, with one model.
 
@@ -37,4 +32,8 @@ the person typed.
 
 !!! warning "Beta"
     Mend is calibrated to break very few correct words, so it fixes fewer than a heavier spell checker would. Results
-    per language are in the model card: `olaverse/YellowMIST-Mend-1.0`.
+    per language are in the model card: `olaverse/YellowMIST-Mend-1.0`. A later release rebuilds it as one model per
+    region, like next-word suggestions; the API stays the same.
+
+The first call downloads about 36 MB (the model runs in full precision: the 8-bit version changed too many
+corrections) plus that language's word list, about 1 MB.

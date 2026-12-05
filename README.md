@@ -1,8 +1,8 @@
 # YellowMIST
 
 Tiny on-device text models for every language your users type. Punctuation and capitals, the language of every word
-in mixed text, word boundaries for scripts without spaces and next-word suggestions, in 100+ languages (autocorrect
-with tone marks is coming in a later release). Models of about 16 MB run inside your app with ONNX Runtime: no server, no API key, and the text never
+in mixed text, word boundaries for scripts without spaces, next-word suggestions and autocorrect with tone marks
+(beta), in 100+ languages. Models of about 16 MB run inside your app with ONNX Runtime: no server, no API key, and the text never
 leaves the device.
 
 ```bash

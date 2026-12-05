@@ -37,9 +37,6 @@ def manifest() -> dict:
 def _task(task: str) -> dict:
     t = manifest()["tasks"].get(task)
     if t is None:
-        if task == "mend":
-            raise YellowMistError("autocorrect (mend) is coming in a later release; this version ships punct, switch, "
-                                  "segment and suggest")
         raise YellowMistError(f"unknown task {task!r}; available: {', '.join(manifest()['tasks'])}")
     return t
 

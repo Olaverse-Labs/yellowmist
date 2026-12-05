@@ -5,8 +5,8 @@
 `yellowmist-tiptap` adds on-device writing help to any TipTap or ProseMirror editor:
 
 - **Ghost text:** the next word or phrase appears in grey at the cursor. Tab accepts, Escape dismisses.
-- **Autocorrect underlines** (when autocorrect arrives in a later release): words YellowMIST would change get a wavy
-  underline, with the suggestion on hover. Off by default in 0.1.
+- **Autocorrect underlines** (beta): words YellowMIST would change get a wavy underline, with the suggestion on
+  hover. `applyCorrections` accepts them all.
 - **Restore punctuation:** puts back punctuation and capitals in the selection or the current paragraph.
 
 ```bash
@@ -41,7 +41,7 @@ const state = EditorState.create({ schema, plugins: [...yellowMistPlugins(opts)]
 |---|---|---|
 | `lang` | `"eng_Latn"` | the document's language label, or a function returning it |
 | `ghostText` | `true` | next-word suggestions at the cursor |
-| `autocorrect` | `false` | underline words autocorrect would change (needs the autocorrect models, coming soon) |
+| `autocorrect` | `true` | underline words autocorrect would change (beta) |
 | `suggestDelay` / `correctDelay` | `300` / `800` | ms after typing stops before each check |
 | `client` | the `yellowmist` package | where the models run; pass an object with `suggest`, `mend` and `punct` that forwards to a Web Worker |
 | `onError` | `console.warn` | model errors |

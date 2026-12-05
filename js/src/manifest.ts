@@ -19,7 +19,6 @@ export function manifest(): any { return current; }
 
 function task(t: string): any {
   const x = current.tasks?.[t];
-  if (!x && t === "mend") throw new YellowMistError("autocorrect (mend) is coming in a later release; this version ships punct, switch, segment and suggest");
   if (!x) throw new YellowMistError(`unknown task "${t}"; available: ${Object.keys(current.tasks ?? {}).join(", ")}`);
   return x;
 }
