@@ -51,6 +51,7 @@ jobs:
     environment: pypi
     permissions:
       id-token: write   # PyPI trusted publishing (OIDC)
+      contents: read    # listing any permission turns the rest off: checkout of a private repo needs this
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
