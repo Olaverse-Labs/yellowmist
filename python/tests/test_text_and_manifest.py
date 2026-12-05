@@ -83,3 +83,26 @@ def test_model_override_and_register(tmp_path):
     ref = M.register("switch", str(d))
     assert ref.region.startswith("CUSTOM") and set(ref.languages) == {"yor_Latn", "eng_Latn"}
     assert M.for_languages("switch", ["yor_Latn", "eng_Latn"]).repo == str(d)
+
+
+def test_word_case():
+    from yellowmist.tasks.punct import _word_case
+    up = lambda s: [c == "1" for c in s]
+    # "HELLo" -> "Hello"; all-upper word stays upper; each hyphen part decides on its own; "I" stays upper
+    p = "hello nasa jean-pierre i"
+    flags = up("11110" + "0" + "1111" + "0" + "1000" + "0" + "100000" + "0" + "1")
+    assert _word_case(p, flags) == up("10000" + "0" + "1111" + "0" + "1000" + "0" + "100000" + "0" + "1")
+
+
+def test_eagerness():
+    import pytest
+    from yellowmist import eager as E
+    s = {"glide_cutoff": 0.2, "bigram_cutoff": 0.4, "min_chars": 4}
+    assert E.glide_settings(s, 0.5) == {"glide_cutoff": 0.2, "bigram_cutoff": 0.4, "min_chars": 4}
+    more = E.glide_settings(s, 1.0)
+    assert abs(more["glide_cutoff"] - 0.05) < 1e-9 and more["min_chars"] == 2
+    assert E.glide_settings(s, 0.0)["min_chars"] == 6
+    m = E.mend_settings({"tau": 0.85, "margin": 3.0, "min_conf": 0.95, "guard": 0.05}, 1.0)
+    assert m["guard"] is None and m["margin"] == 0.75
+    with pytest.raises(ValueError):
+        E.factor(1.5)

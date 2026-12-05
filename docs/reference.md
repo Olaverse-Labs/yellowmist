@@ -26,12 +26,13 @@ Task settings (each defaults to the language's calibrated value; see the task pa
 
 | Task | Python | JavaScript |
 |---|---|---|
-| `suggest` | `cutoff`, `bigram_cutoff`, `min_chars` | `cutoff`, `bigramCutoff`, `minChars` |
-| `mend` | `mode`, `threshold`, `margin`, `restore_confidence`, `restore` | `mode`, `threshold`, `margin`, `restoreConfidence`, `restore` |
-| `flag` | `threshold` | `threshold` |
-| `switch` | `langs`, `region` | `langs`, `region` |
+| `suggest` | `eagerness`, `cutoff`, `bigram_cutoff`, `min_chars` | `eagerness`, `cutoff`, `bigramCutoff`, `minChars` |
+| `mend` | `eagerness`, `mode`, `threshold`, `margin`, `restore_confidence`, `restore` | `eagerness`, `mode`, `threshold`, `margin`, `restoreConfidence`, `restore` |
+| `flag` | `eagerness`, `threshold` | `eagerness`, `threshold` |
+| `switch` | `langs`, `region`, `sensitivity` | `langs`, `region`, `sensitivity` |
 
-Punctuation and word boundaries have no thresholds; `switch` returns a score for every word, so you can set your own
+`eagerness` (0–1, default 0.5 = calibrated) is one knob for how many suggestions or corrections appear; the other
+settings win over it. Punctuation and word boundaries have no thresholds; `switch` returns a score for every word, so you can set your own
 bar on it.
 
 ## Helpers

@@ -23,6 +23,23 @@ near-twins such as Malay and Indonesian, or Hindi and Fiji Hindi.
 - Without `langs`, give `region=` (WA, ESA, AMR, AP, EU, AR, INN, INS, CY, ET, OA, SEA). For non-Latin scripts the
   region is picked from the script of the text; Latin script spans five regions, so it needs `langs` or `region`.
 
+## More or fewer switches
+
+`sensitivity` (0–1) sets how readily a word is marked as switching away from the text's main language. At 0.5 the
+model decides alone; at 1 the other languages' odds are multiplied by 4 (more switches caught, more false alarms);
+at 0 they are divided by 4. `score` stays the model's own probability for the chosen label.
+
+```python
+ym.switch("Yaar aaj office mein bahut meetings thi", langs=["hin_Latn", "eng_Latn"], sensitivity=0.3)
+```
+
+```js
+await ym.switch(text, { langs: ["hin_Latn", "eng_Latn"], sensitivity: 0.3 });
+```
+
+Where the model is unsure of the main language (Hinglish words at 55–70%), high values flip those words too: start
+near 0.5 and move in small steps.
+
 ## How good is it
 
 On real code-switched text from the LinCE benchmark (word accuracy, with the pair named):

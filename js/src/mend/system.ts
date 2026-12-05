@@ -5,6 +5,8 @@ import { fetchBytes, fetchJson } from "../hub.js";
 import { gunzipLines } from "../gz.js";
 import * as M from "./marks.js";
 import { Lexicon, foldWord } from "./lexicon.js";
+import { runSerial } from "../runtime.js";
+import { mendSettings } from "../eager.js";
 
 const PUNCT = new Set(Array.from(".,;:!?\"'()[]«»“”‘’…"));
 const ALPHA = /^\p{L}+$/u;
@@ -52,8 +54,8 @@ export class MendModel {
     (spec.chars as string[]).forEach((c, i) => m.charId.set(c, i));
     const encFile = precision === "fp32" ? m.meta.files.encoder_fp32 : precision === "int8" ? m.meta.files.encoder_int8
       : m.meta.recommended_encoder;
-    m.enc = await ort.InferenceSession.create(await fetchBytes(ref, encFile), { executionProviders: ["wasm"] });
-    m.cand = await ort.InferenceSession.create(await fetchBytes(ref, m.meta.files.cand), { executionProviders: ["wasm"] });
+    m.enc = await ort.InferenceSession.create(await fetchBytes(ref, encFile), { executionProviders: ["wasm"], graphOptimizationLevel: "basic" });
+    m.cand = await ort.InferenceSession.create(await fetchBytes(ref, m.meta.files.cand), { executionProviders: ["wasm"], graphOptimizationLevel: "basic" });
     m.L = m.meta.length; m.CLEN = m.meta.clen; m.MAXC = m.meta.maxc;
     m.fw = m.meta.feat.weight; m.fb = m.meta.feat.bias;
     return m;
@@ -63,8 +65,10 @@ export class MendModel {
     const own = this.cal.per_lang?.[label] ?? {};
     const g = (k: string, d: any) => (k in own ? own[k] : k in this.cal ? this.cal[k] : d);
     const s: Record<string, any> = { mode: own.mode ?? "auto", tau: g("tau", 0.5), margin: g("margin", 1.0), minConf: g("min_conf", 0.5), guard: g("guard", null) };
-    for (const [k, v] of Object.entries(over)) if (v !== undefined && v !== null) s[k] = v;
-    return s;
+    const { eagerness, ...rest } = over;
+    const t = eagerness !== undefined && eagerness !== null ? mendSettings(s, eagerness) : s;
+    for (const [k, v] of Object.entries(rest)) if (v !== undefined && v !== null) t[k] = v;
+    return t;
   }
 
   lexicon(label: string): Promise<Lexicon | null> {
@@ -84,7 +88,7 @@ export class MendModel {
   private async encoder(ids: number[], label: string) {
     const x = new BigInt64Array(this.L);
     ids.forEach((v, i) => { x[i] = BigInt(v); });
-    const r = await this.enc.run({
+    const r = await runSerial(this.enc, {
       ids: new this.o.Tensor("int64", x, [1, this.L]),
       lang: new this.o.Tensor("int64", BigInt64Array.from([BigInt(this.langs.indexOf(label))]), [1]),
     });
@@ -149,7 +153,7 @@ export class MendModel {
         if (i === 0 && !lex.known(w)) return;            // unknown typed word: blank row, as in training
         M.graphemes(w, script).slice(0, this.CLEN).forEach((c, t) => { rows[i * this.CLEN + t] = BigInt(this.charId.get(c) ?? 1); });
       });
-      const cv = (await this.cand.run({ cand_ids: new this.o.Tensor("int64", rows, [names.length, this.CLEN]) })).cand_vec.data as Float32Array;
+      const cv = (await runSerial(this.cand, { cand_ids: new this.o.Tensor("int64", rows, [names.length, this.CLEN]) })).cand_vec.data as Float32Array;
       const sc = names.map((w, i) => {
         let dot = 0;
         for (let d = 0; d < dq; d++) dot += qh[e * dq + d] * cv[i * dq + d];

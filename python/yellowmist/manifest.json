@@ -7,7 +7,7 @@
    "models": {
     "AMR": {
      "repo": "olaverse/YellowMIST-Punct-1.0-AMR",
-     "revision": "74532f51eceed5f2b91df09f1659796aa242f02d",
+     "revision": "7c6c4de5d4767e298a5f3d6b95ccba4360e854c6",
      "languages": [
       "hat_Latn",
       "pap_Latn",
@@ -55,7 +55,7 @@
     },
     "AP": {
      "repo": "olaverse/YellowMIST-Punct-1.0-AP",
-     "revision": "a5be8b51e6d6beebf2b0bbaf678aebd386c2e746",
+     "revision": "07fbacce8bae6247004f8c8fed65f1e97e05a12c",
      "languages": [
       "vie_Latn",
       "ind_Latn",
@@ -172,7 +172,7 @@
     },
     "AR": {
      "repo": "olaverse/YellowMIST-Punct-1.0-AR",
-     "revision": "6ac18b4fcf3b22b08a6c76e9d2acf5bdd0cefc9b",
+     "revision": "6033f01f7eb8dc9b71df00bb40b6c0ba2fbb9146",
      "languages": [
       "pes_Arab",
       "arb_Arab",
@@ -201,7 +201,7 @@
     },
     "CY": {
      "repo": "olaverse/YellowMIST-Punct-1.0-CY",
-     "revision": "963da7b67586d4ea1397a0cf81cd4ee31cc9de3e",
+     "revision": "4edfd4e7a598f38cf9109de760699697dac65f67",
      "languages": [
       "rus_Cyrl",
       "ukr_Cyrl",
@@ -262,7 +262,7 @@
     },
     "ESA": {
      "repo": "olaverse/YellowMIST-Punct-1.0-ESA",
-     "revision": "14cbd38ba994671960e5f15aef041d1fa1186454",
+     "revision": "236ae973f28ced1a9f351b309c0fa47e4249b688",
      "languages": [
       "afr_Latn",
       "swh_Latn",
@@ -312,7 +312,7 @@
     },
     "ET": {
      "repo": "olaverse/YellowMIST-Punct-1.0-ET",
-     "revision": "80f5bb4a9a1cf41dd8274e82449aae9dd5ea0c25",
+     "revision": "ab87d6ea5baae46e77893b2cef054afee34472f5",
      "languages": [
       "amh_Ethi",
       "tir_Ethi"
@@ -320,7 +320,7 @@
     },
     "EU": {
      "repo": "olaverse/YellowMIST-Punct-1.0-EU",
-     "revision": "35b6682e4637b4ec9fdc51d3a7db87e91cdfdbe3",
+     "revision": "b9d35f915aa92636116cd93b6b451e5f1fcbf88b",
      "languages": [
       "deu_Latn",
       "spa_Latn",
@@ -446,7 +446,7 @@
     },
     "INN": {
      "repo": "olaverse/YellowMIST-Punct-1.0-INN",
-     "revision": "43d1347e9569b0dfc384ebfb520ec2e822d39603",
+     "revision": "5deda29242d7a866451fbbb6601ab3023f84ec4e",
      "languages": [
       "hin_Deva",
       "ben_Beng",
@@ -476,7 +476,7 @@
     },
     "INS": {
      "repo": "olaverse/YellowMIST-Punct-1.0-INS",
-     "revision": "3e1edda142b2565f5cf053ac806273c1e7dd8721",
+     "revision": "f393e6025aa5f6774d009cc203541e06fe00dc62",
      "languages": [
       "tam_Taml",
       "mal_Mlym",
@@ -488,7 +488,7 @@
     },
     "OA": {
      "repo": "olaverse/YellowMIST-Punct-1.0-OA",
-     "revision": "b7b976312d4b4fd4ee1f12b14a2c3835d8654653",
+     "revision": "9b2295691a5d5bfb9a5542d8adea1c7f28cbf555",
      "languages": [
       "ell_Grek",
       "heb_Hebr",
@@ -511,7 +511,7 @@
     },
     "SEA": {
      "repo": "olaverse/YellowMIST-Punct-1.0-SEA",
-     "revision": "f3aed9eaafbcb5dc972356c8c67418a26e98cf56",
+     "revision": "336a0363ec10650a95be9f1fff83a03bfbe534b3",
      "languages": [
       "tha_Thai",
       "mya_Mymr",
@@ -527,7 +527,7 @@
     },
     "WA": {
      "repo": "olaverse/YellowMIST-Punct-1.0-WA",
-     "revision": "bd5e387d570652bd979ab7abd4aed17b9fd8ff26",
+     "revision": "7796b2be4c57c5a706d9e72a2d87410188afef1d",
      "languages": [
       "eng_Latn",
       "hau_Latn",
@@ -1040,7 +1040,7 @@
    "models": {
     "AMR": {
      "repo": "olaverse/YellowMIST-Switch-1.0-AMR",
-     "revision": "bdca661513d4723595679a04d60e37fc3a61b57c",
+     "revision": "9e1e51b52ec708d800024ece2679f76bcef6dbb9",
      "languages": [
       "hat_Latn",
       "pap_Latn",
@@ -1088,7 +1088,7 @@
     },
     "AP": {
      "repo": "olaverse/YellowMIST-Switch-1.0-AP",
-     "revision": "cc382c571413e3d049dedf88358cf113d65fbb5f",
+     "revision": "b485ebacaa49581d28eec111f08fa7039581e31c",
      "languages": [
       "vie_Latn",
       "ind_Latn",
@@ -1205,7 +1205,7 @@
     },
     "AR": {
      "repo": "olaverse/YellowMIST-Switch-1.0-AR",
-     "revision": "2dbe93d568f8ad0da6bed7d1e52f314c50d57a9a",
+     "revision": "9ff622ab3022b95ec3b4596d44e2493a11ecfb70",
      "languages": [
       "pes_Arab",
       "arb_Arab",
@@ -1234,7 +1234,7 @@
     },
     "CY": {
      "repo": "olaverse/YellowMIST-Switch-1.0-CY",
-     "revision": "d7d2cba00c4f571c2c000bde18a0e130506bffe1",
+     "revision": "f40a29ea8de3510671763fc013d3c4ef36f81d57",
      "languages": [
       "rus_Cyrl",
       "ukr_Cyrl",
@@ -1295,7 +1295,7 @@
     },
     "ESA": {
      "repo": "olaverse/YellowMIST-Switch-1.0-ESA",
-     "revision": "0e4a2d665039162ff535b5d4a7cb6c6f865cb2ef",
+     "revision": "594b263f8fa0595fa235a6549a91eaf47feef54d",
      "languages": [
       "afr_Latn",
       "swh_Latn",
@@ -1345,7 +1345,7 @@
     },
     "ET": {
      "repo": "olaverse/YellowMIST-Switch-1.0-ET",
-     "revision": "db734ba140dcae9ad61915a291ebefced614f482",
+     "revision": "8c7aaed455d4eca11297e8c2077c3b9a4c764df7",
      "languages": [
       "amh_Ethi",
       "tir_Ethi"
@@ -1353,7 +1353,7 @@
     },
     "EU": {
      "repo": "olaverse/YellowMIST-Switch-1.0-EU",
-     "revision": "fbe82922396edfb3abc0a41e008dd64e927015fd",
+     "revision": "13c175bf95fa471e117ef15958d184761da0ad0a",
      "languages": [
       "deu_Latn",
       "spa_Latn",
@@ -1479,7 +1479,7 @@
     },
     "INN": {
      "repo": "olaverse/YellowMIST-Switch-1.0-INN",
-     "revision": "1c280c41ddf9d3d1d245e19a14685640db374a07",
+     "revision": "691c6e0480102742721ef5d30cdc010a1eb3e0e0",
      "languages": [
       "hin_Deva",
       "ben_Beng",
@@ -1509,7 +1509,7 @@
     },
     "INS": {
      "repo": "olaverse/YellowMIST-Switch-1.0-INS",
-     "revision": "5d2ca41b9a05124ceaf49e7855521db00e90df3f",
+     "revision": "9f9f95d5cc9462afe3e91d531308f5a019625893",
      "languages": [
       "tam_Taml",
       "mal_Mlym",
@@ -1521,7 +1521,7 @@
     },
     "OA": {
      "repo": "olaverse/YellowMIST-Switch-1.0-OA",
-     "revision": "f7264bd53d7bd2fd0c9cae54245b26e3b116abc5",
+     "revision": "7291ffe6426b8e7b7ab66d885e05ab28198a5a17",
      "languages": [
       "ell_Grek",
       "heb_Hebr",
@@ -1544,7 +1544,7 @@
     },
     "SEA": {
      "repo": "olaverse/YellowMIST-Switch-1.0-SEA",
-     "revision": "7d9f2fb71f9bc6573ec1f93d6b464daca05e0df6",
+     "revision": "8ddf52f8e63825ab43baf5c488fd98329e8dcf83",
      "languages": [
       "tha_Thai",
       "mya_Mymr",
@@ -1560,7 +1560,7 @@
     },
     "WA": {
      "repo": "olaverse/YellowMIST-Switch-1.0-WA",
-     "revision": "dd8b39992095b4581add96c1eee7a8056297e5d0",
+     "revision": "c71791d26ac5e62521a199694e2117db30390422",
      "languages": [
       "eng_Latn",
       "hau_Latn",
@@ -2073,7 +2073,7 @@
    "models": {
     "SEA": {
      "repo": "olaverse/YellowMIST-Segment-1.0-SEA",
-     "revision": "636065dc5a441ef49f6b81ee4363f773b42aaf66",
+     "revision": "00965038512f7c90d6167aa8a624c5efcb5cfe43",
      "languages": [
       "tha_Thai",
       "lao_Laoo",
@@ -2094,7 +2094,7 @@
    "models": {
     "AMR": {
      "repo": "olaverse/YellowMIST-Glide-1.0-AMR",
-     "revision": "3dc4a58870c243c6474586c05ec4348fbc9af323",
+     "revision": "60bed8a5be6bd182164795de13b15ff1f35bca81",
      "languages": [
       "hat_Latn",
       "pap_Latn",
@@ -2142,7 +2142,7 @@
     },
     "AP": {
      "repo": "olaverse/YellowMIST-Glide-1.0-AP",
-     "revision": "1e0f8078cdcce91e8d545e8e4c2763c5fd5c6470",
+     "revision": "cfc775e7756a2b2ac2992724404debba9e095ba2",
      "languages": [
       "vie_Latn",
       "ind_Latn",
@@ -2259,7 +2259,7 @@
     },
     "AR": {
      "repo": "olaverse/YellowMIST-Glide-1.0-AR",
-     "revision": "ef948cd8fd0c488565d8b688d638f3872a2d24e8",
+     "revision": "1269a04d29f6bae21c49d4e4366bcfe18d856fc6",
      "languages": [
       "pes_Arab",
       "arb_Arab",
@@ -2288,7 +2288,7 @@
     },
     "CY": {
      "repo": "olaverse/YellowMIST-Glide-1.0-CY",
-     "revision": "42d6c104d7e35ce72a91d0acaebaea6a9cf096cd",
+     "revision": "13595ad393e187f78ff1ccc8170ea336a65258a4",
      "languages": [
       "rus_Cyrl",
       "ukr_Cyrl",
@@ -2349,7 +2349,7 @@
     },
     "ESA": {
      "repo": "olaverse/YellowMIST-Glide-1.0-ESA",
-     "revision": "1ca10a8f8de14925551a806c65e55572b7525883",
+     "revision": "5c065def659ffc406c5b6e59b0ca94a0f1e837e8",
      "languages": [
       "afr_Latn",
       "swh_Latn",
@@ -2399,7 +2399,7 @@
     },
     "ET": {
      "repo": "olaverse/YellowMIST-Glide-1.0-ET",
-     "revision": "8133614f723c997047661b105385d1b076218a6d",
+     "revision": "c19370ba4018b5698724a7bcaaa0174da30c79bc",
      "languages": [
       "amh_Ethi",
       "tir_Ethi"
@@ -2407,7 +2407,7 @@
     },
     "EU": {
      "repo": "olaverse/YellowMIST-Glide-1.0-EU",
-     "revision": "0f804576ee36e36a39290221e1d327859a168296",
+     "revision": "2beb5959e0dd79f236e025e9e8223ce048624e33",
      "languages": [
       "deu_Latn",
       "spa_Latn",
@@ -2533,7 +2533,7 @@
     },
     "INN": {
      "repo": "olaverse/YellowMIST-Glide-1.0-INN",
-     "revision": "d7aa3ccfa888b2273f691cc9a0239710f6c55bc9",
+     "revision": "89ec215cc2f8f72ad01b3b988278ae5881e8357e",
      "languages": [
       "hin_Deva",
       "ben_Beng",
@@ -2563,7 +2563,7 @@
     },
     "INS": {
      "repo": "olaverse/YellowMIST-Glide-1.0-INS",
-     "revision": "496a8d0057abd5f944265ec9294188b3086bd059",
+     "revision": "36b041d9acfc810600b76aba7e24ebf48863969a",
      "languages": [
       "tam_Taml",
       "mal_Mlym",
@@ -2575,7 +2575,7 @@
     },
     "OA": {
      "repo": "olaverse/YellowMIST-Glide-1.0-OA",
-     "revision": "c42e08ce5a6ffe5a36b220068718649469f2030d",
+     "revision": "b74b0639924c8af47c115dfb7a83cf4ccc220e8c",
      "languages": [
       "ell_Grek",
       "heb_Hebr",
@@ -2598,7 +2598,7 @@
     },
     "SEA": {
      "repo": "olaverse/YellowMIST-Glide-1.0-SEA",
-     "revision": "8662fbc8d490061e5ce5e7ae6686472ad27ca8f6",
+     "revision": "e1418049b73ab0718e09bfaa86ab59bed39285ec",
      "languages": [
       "tha_Thai",
       "mya_Mymr",
@@ -2614,7 +2614,7 @@
     },
     "WA": {
      "repo": "olaverse/YellowMIST-Glide-1.0-WA",
-     "revision": "73e11a598134fd69e3bb74975ad4d3b80608e8b8",
+     "revision": "02f8f2d816a4e190667f31fe06f923480f8f1149",
      "languages": [
       "eng_Latn",
       "hau_Latn",
@@ -3127,7 +3127,7 @@
    "models": {
     "ALL": {
      "repo": "olaverse/YellowMIST-Mend-1.0",
-     "revision": "fed9398fbdfeb31a0dc99a22f6d3dfa9703e60a5",
+     "revision": "346064ec2c2220f76e077258f16a2a15cd531788",
      "languages": [
       "abk_Cyrl",
       "abq_Cyrl",

@@ -62,8 +62,10 @@ class MendModel:
         self.char_id = {c: i for i, c in enumerate(spec["chars"])}
         enc = {"auto": self.meta["recommended_encoder"], "int8": self.meta["files"]["encoder_int8"],
                "fp32": self.meta["files"]["encoder_fp32"]}[precision]
-        self.enc = ort.InferenceSession(str(fetch(enc)), providers=["CPUExecutionProvider"])
-        self.cand = ort.InferenceSession(str(fetch(self.meta["files"]["cand"])), providers=["CPUExecutionProvider"])
+        so = ort.SessionOptions()      # basic: same numbers on every ONNX Runtime build
+        so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+        self.enc = ort.InferenceSession(str(fetch(enc)), so, providers=["CPUExecutionProvider"])
+        self.cand = ort.InferenceSession(str(fetch(self.meta["files"]["cand"])), so, providers=["CPUExecutionProvider"])
         self.L, self.CLEN, self.MAXC = self.meta["length"], self.meta["clen"], self.meta["maxc"]
         self.fw = np.array(self.meta["feat"]["weight"], np.float32)
         self.fb = float(self.meta["feat"]["bias"])
@@ -75,7 +77,12 @@ class MendModel:
         g = lambda k, d: own.get(k, self.cal.get(k, d))
         s = {"mode": own.get("mode", "auto"), "tau": g("tau", 0.5), "margin": g("margin", 1.0),
              "min_conf": g("min_conf", 0.5), "guard": g("guard", None)}
-        s.update({k: v for k, v in (over or {}).items() if v is not None})
+        over = dict(over or {})
+        e = over.pop("eagerness", None)
+        if e is not None:
+            from ..eager import mend_settings
+            s = mend_settings(s, e)
+        s.update({k: v for k, v in over.items() if v is not None})
         return s
 
     def lexicon(self, label: str):

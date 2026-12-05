@@ -23,9 +23,23 @@ Each language has a calibrated mode:
 - **suggest:** offer the change (for example, underline the word) and let the user accept it.
 - **off:** not reliable enough for this language yet; `suggestion` is still returned for reference.
 
+## More or fewer corrections
+
+`eagerness` is one knob from 0 to 1. At 0.5 each language uses its calibrated settings; higher fixes and restores
+more, lower changes less. Above 0.75 it also stops protecting words that are common as typed, so tone marks go back
+on common unmarked words ("Mo fe lo si oja" → "Mo fẹ lọ sí ọjà"), at the cost of more mistakes.
+
+```python
+ym.mend("Mo fe lo si oja lati ra eja", "yor_Latn", eagerness=0.9)
+```
+
+```js
+await ym.mend("Toi muon di cho mua ca", "vie_Latn", { eagerness: 0.9 });
+```
+
 ## Your own settings
 
-Every calibrated setting can be overridden per call:
+Every calibrated setting can also be overridden per call (these win over `eagerness`):
 
 ```python
 ym.mend(text, "yor_Latn", mode="auto", threshold=0.4, margin=0.5, restore_confidence=0.6)
@@ -55,5 +69,4 @@ the person typed.
     per language are in the model card: `olaverse/YellowMIST-Mend-1.0`. A later release rebuilds it as one model per
     region, like next-word suggestions; the API stays the same.
 
-The first call downloads about 36 MB (the model runs in full precision: the 8-bit version changed too many
-corrections) plus that language's word list, about 1 MB.
+The first call downloads about 12 MB (8-bit model and candidate scorer) plus that language's word list, about 1 MB.

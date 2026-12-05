@@ -17,8 +17,8 @@ import { Plugin, PluginKey, TextSelection, type EditorState, type Transaction } 
 import { Decoration, DecorationSet, type EditorView } from "prosemirror-view";
 
 export interface YellowMistClient {
-  suggest(text: string, lang: string): Promise<{ text: string; source: string; score: number }>;
-  mend(text: string, lang: string): Promise<{ text: string; suggestion: string; mode: string }>;
+  suggest(text: string, lang: string, opts?: { eagerness?: number }): Promise<{ text: string; source: string; score: number }>;
+  mend(text: string, lang: string, opts?: { eagerness?: number }): Promise<{ text: string; suggestion: string; mode: string }>;
   punct(text: string, lang: string): Promise<string>;
 }
 
@@ -29,11 +29,19 @@ export interface YellowMistOptions {
   client?: YellowMistClient;
   ghostText?: boolean;
   autocorrect?: boolean;
+  /** how often suggestions and underlines appear, 0-1: 0.5 = each language's calibrated setting, higher = more,
+   * lower = fewer; a number or a function returning it per call */
+  eagerness?: number | (() => number);
   /** ms after typing stops before asking for a suggestion / checking a paragraph */
   suggestDelay?: number;
   correctDelay?: number;
   /** called with any model error (download failed, unsupported language...); default console.warn */
   onError?: (e: unknown) => void;
+}
+
+function eagerOf(o: YellowMistOptions): { eagerness?: number } {
+  const e = typeof o.eagerness === "function" ? o.eagerness() : o.eagerness;
+  return e === undefined || e === null ? {} : { eagerness: e };
 }
 
 let defaultClient: Promise<YellowMistClient> | null = null;
@@ -109,7 +117,7 @@ function ghostPlugin(o: YellowMistOptions): Plugin {
         timer = setTimeout(async () => {
           try {
             const c = o.client ?? (await loadDefault());
-            const r = await c.suggest(text, langOf(o));
+            const r = await c.suggest(text, langOf(o), eagerOf(o));
             if (my !== seq || view.state.doc !== doc || view.state.selection.from !== pos || !r.text) return;
             view.dispatch(view.state.tr.setMeta(ghostKey, { pos, text: r.text }));
           } catch (e) { (o.onError ?? console.warn)(e); }
@@ -157,7 +165,7 @@ function mendPlugin(o: YellowMistOptions): Plugin {
           const text = block.textContent;
           try {
             const c = o.client ?? (await loadDefault());
-            const r = await c.mend(text, langOf(o));
+            const r = await c.mend(text, langOf(o), eagerOf(o));
             if (my !== seq || view.state.doc !== doc) return;
             const a = words(text), b = r.suggestion.split(" ");
             const decos: Decoration[] = [];
@@ -188,17 +196,28 @@ export function yellowMistPlugins(o: YellowMistOptions): Plugin[] {
   return out;
 }
 
-/** Apply every underlined autocorrect suggestion in the document. Returns how many words changed. */
-export function applyCorrections(view: EditorView): number {
-  const set = mendKey.getState(view.state);
+/** Add every underlined autocorrect suggestion to `tr` (a transaction on `state`). Returns how many words change.
+ * For editor command chains, which dispatch their own transaction. */
+export function addCorrections(state: EditorState, tr: Transaction): number {
+  const set = mendKey.getState(state);
   if (!set) return 0;
   const fixes: Fix[] = set.find().map(d => ({ from: d.from, to: d.to, text: (d.spec?.suggestion as string) ?? "" }))
     .filter(f => f.text);
   if (!fixes.length) return 0;
-  let tr = view.state.tr;
-  for (const f of fixes.sort((x, y) => y.from - x.from)) tr = tr.insertText(f.text, f.from, f.to);
-  view.dispatch(tr.setMeta(mendKey, DecorationSet.empty));
+  for (const f of fixes.sort((x, y) => y.from - x.from)) tr.insertText(f.text, tr.mapping.map(f.from), tr.mapping.map(f.to));
+  tr.setMeta(mendKey, DecorationSet.empty);
   return fixes.length;
+}
+
+/** How many autocorrect suggestions are underlined. */
+export function mendHas(state: EditorState): number { return mendKey.getState(state)?.find().length ?? 0; }
+
+/** Apply every underlined autocorrect suggestion in the document. Returns how many words changed. */
+export function applyCorrections(view: EditorView): number {
+  const tr = view.state.tr;
+  const n = addCorrections(view.state, tr);
+  if (n) view.dispatch(tr);
+  return n;
 }
 
 /** Put back punctuation and capitals in the selection, or in the current paragraph when nothing is selected.

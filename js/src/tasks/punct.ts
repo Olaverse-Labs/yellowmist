@@ -8,6 +8,26 @@ const CLASSES = ["none", "period", "comma", "question", "exclaim"];
 
 /** Put back punctuation and capitals, in the language's own marks. `lang` is a FLORES-style label such as
  * "yor_Latn" or "hin_Deva". Existing punctuation is removed first, so the output is the model's own. */
+/** Each word comes out lowercase, Capitalised or ALL CAPS, never "HELLo" (per-character predictions can disagree
+ * inside a word). ALL CAPS needs every letter predicted upper; otherwise the first letter decides. */
+export function wordCase(p: string[], up: boolean[]): boolean[] {
+  const out = [...up], n = p.length, sep = (c: string) => c === " " || c === "-";
+  let i = 0;
+  while (i < n) {
+    if (sep(p[i])) { i++; continue; }
+    let j = i;
+    while (j < n && !sep(p[j])) j++;
+    const letters: number[] = [];
+    for (let k = i; k < j; k++) if (/\p{L}/u.test(p[k])) letters.push(k);
+    if (letters.length) {
+      const allUp = letters.length > 1 && letters.every((k) => up[k]);
+      for (const k of letters) out[k] = allUp || (k === letters[0] && up[k]);
+    }
+    i = j;
+  }
+  return out;
+}
+
 export async function punct(text: string, lang: string, opts: ModelOptions = {}): Promise<string> {
   const m = await load(pick("punct", lang, opts.model, opts.revision), opts.precision ?? "auto");
   if (!m.extra.punct) m.extra.punct = await fetchJson(m.ref, "punct.json");
@@ -25,9 +45,11 @@ export async function punct(text: string, lang: string, opts: ModelOptions = {})
   const outs = await m.run(pieces.map(p => [tag, ...m.chars(p)]));
   return pieces.map((p, i) => {
     const [pp, pc] = outs[i];
+    const chars = cps(p);
+    const up = cased ? wordCase(chars, chars.map((_, k) => argmaxRow(pc.data, k + 1, pc.k) === 1)) : chars.map(() => false);
     let buf = "";
-    cps(p).forEach((ch, k) => {
-      buf += cased && argmaxRow(pc.data, k + 1, pc.k) === 1 ? ch.toUpperCase() : ch;
+    chars.forEach((ch, k) => {
+      buf += up[k] ? ch.toUpperCase() : ch;
       const cls = argmaxRow(pp.data, k + 1, pp.k);
       if (cls) buf += glyph[cls];
     });

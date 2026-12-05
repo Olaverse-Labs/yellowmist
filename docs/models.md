@@ -9,7 +9,7 @@ All models are on Hugging Face under [olaverse](https://huggingface.co/olaverse)
 | Language of every word | `YellowMIST-Switch-1.0-<REGION>` | 475 | about 16 MB int8 |
 | Word boundaries | `YellowMIST-Segment-1.0-SEA` | 4 | about 16 MB int8 |
 | Next-word suggestions | `YellowMIST-Glide-1.0-<REGION>` | 475 | about 16 MB int8 |
-| Autocorrect and tone marks (beta) | `YellowMIST-Mend-1.0` | 307 | about 36 MB fp32, plus a word list per language |
+| Autocorrect and tone marks (beta) | `YellowMIST-Mend-1.0` | 307 | about 12 MB int8, plus a word list per language |
 
 Regions: WA (West Africa), ESA (Central, East and Southern Africa), AMR (Americas), AP (Asia-Pacific, Latin script),
 EU (Europe), AR (Arabic script), INN (North Indic), INS (South Indic), CY (Cyrillic), ET (Ethiopic), OA (Greek, Hebrew,
@@ -23,7 +23,8 @@ Georgian, Armenian, Thaana and more) and SEA (Thai, Lao, Khmer, Burmese, Tibetan
   unusual spellings, missing tone marks and typos never break a tokenizer.
 - **Exports:** fixed-length ONNX (256 characters) with a padding mask, in fp32 and int8. Each export is checked
   against PyTorch on held-out text: fp32 matches exactly, and int8 is used only where it agrees on at least 99% of
-  characters.
+  characters. The 8-bit files are weight-only (weights in 8 bits, maths in full precision), so every ONNX Runtime
+  build, in Python, the browser or on a phone, gives the same numbers.
 
 ## Benchmarks
 

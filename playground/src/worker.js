@@ -11,10 +11,10 @@ const ops = {
   tasks: () => ym.tasks(),
   languages: ({ task }) => ym.languages(task),
   punct: ({ text, lang }) => ym.punct(text, lang),
-  switch: ({ text, langs, region }) => ym.switchLangs(text, { langs: langs?.length ? langs : undefined, region: region || undefined }),
+  switch: ({ text, langs, region, sensitivity }) => ym.switchLangs(text, { langs: langs?.length ? langs : undefined, region: region || undefined, sensitivity }),
   segment: ({ text, lang }) => ym.segment(text, lang),
-  suggest: ({ text, lang }) => ym.suggest(text, lang),
-  mend: ({ text, lang }) => ym.mend(text, lang),
+  suggest: ({ text, lang, eagerness }) => ym.suggest(text, lang, { eagerness }),
+  mend: ({ text, lang, eagerness }) => ym.mend(text, lang, { eagerness }),
 };
 
 self.onmessage = async (e) => {

@@ -42,6 +42,7 @@ const state = EditorState.create({ schema, plugins: [...yellowMistPlugins(opts)]
 | `lang` | `"eng_Latn"` | the document's language label, or a function returning it |
 | `ghostText` | `true` | next-word suggestions at the cursor |
 | `autocorrect` | `true` | underline words autocorrect would change (beta) |
+| `eagerness` | `0.5` | how often suggestions and underlines appear, 0–1: higher shows more; a number or a function |
 | `suggestDelay` / `correctDelay` | `300` / `800` | ms after typing stops before each check |
 | `client` | the `yellowmist` package | where the models run; pass an object with `suggest`, `mend` and `punct` that forwards to a Web Worker |
 | `onError` | `console.warn` | model errors |

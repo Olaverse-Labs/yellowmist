@@ -212,8 +212,8 @@ def export_onnx(enc, heads, out: Path, task: str, classes: list[str], length: in
         torch.onnx.export(w, (torch.zeros(1, length, dtype=torch.long), torch.ones(1, length)), str(out / "model.onnx"),
                           input_names=["ids", "mask"], output_names=names, opset_version=17, dynamo=False,
                           dynamic_axes={"ids": {0: "batch"}, "mask": {0: "batch"}, **{n: {0: "batch"} for n in names}})
-    from onnxruntime.quantization import QuantType, quantize_dynamic
-    quantize_dynamic(str(out / "model.onnx"), str(out / "model.int8.onnx"), weight_type=QuantType.QInt8)
+    from .woq import convert
+    convert(str(out / "model.onnx"), str(out / "model.int8.onnx"))   # weight-only int8: same numbers on every runtime
     meta = {"length": length, "inputs": {"ids": "int64 [batch, length]", "mask": "float32 [batch, length]"},
             "outputs": names, "pad_id": 0, "first_token": "<eot>" if task == "Switch" else "<|lang:{label}|>",
             "files": {"fp32": "model.onnx", "int8": "model.int8.onnx"}, "recommended": "model.int8.onnx",
@@ -222,7 +222,9 @@ def export_onnx(enc, heads, out: Path, task: str, classes: list[str], length: in
         import onnxruntime as ort
         rng = np.random.default_rng(0)
         agree, n = 0, 0
-        sess = ort.InferenceSession(str(out / "model.int8.onnx"), providers=["CPUExecutionProvider"])
+        so = ort.SessionOptions()
+        so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+        sess = ort.InferenceSession(str(out / "model.int8.onnx"), so, providers=["CPUExecutionProvider"])
         V = len(encoder.vocab) if encoder else 100
         for _ in range(8):
             T = int(rng.integers(30, length))

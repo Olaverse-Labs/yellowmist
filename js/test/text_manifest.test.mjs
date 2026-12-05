@@ -3,6 +3,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { piecesAtSpaces, wordGroups, punctMap, mainScript, squash } from "../dist/text.js";
 import { setManifest, forLanguage, forLanguages, forText, YellowMistError } from "../dist/manifest.js";
+import { wordCase } from "../dist/tasks/punct.js";
+import { glideSettings, mendSettings } from "../dist/eager.js";
 
 const FAKE = { version: 1, tasks: {
   switch: { stability: "stable", home: { hin_Latn: "AP", eng_Latn: "EU", zsm_Latn: "AP", spa_Latn: "EU", rus_Cyrl: "CY", kaz_Cyrl: "CY" },
@@ -42,4 +44,23 @@ test("langs pick a shared region", () => {
 test("region from script", () => {
   assert.equal(forText("switch", "Сәлем, как дела?").region, "CY");
   assert.throws(() => forText("switch", "Niko busy sana leo"), YellowMistError);
+});
+
+test("word case: lowercase, Capitalised or ALL CAPS per word", () => {
+  const p = Array.from("hello nasa jean-pierre i");
+  const up = (s) => Array.from(s).map((c) => c === "1");
+  const flags = up("11110" + "0" + "1111" + "0" + "1000" + "0" + "100000" + "0" + "1");
+  assert.deepEqual(wordCase(p, flags), up("10000" + "0" + "1111" + "0" + "1000" + "0" + "100000" + "0" + "1"));
+});
+
+test("eagerness scales the calibrated settings like the Python package", () => {
+  const s = { glide_cutoff: 0.2, bigram_cutoff: 0.4, min_chars: 4 };
+  assert.deepEqual(glideSettings(s, 0.5), s);
+  const more = glideSettings(s, 1);
+  assert.ok(Math.abs(more.glide_cutoff - 0.05) < 1e-9);
+  assert.equal(more.min_chars, 2);
+  assert.equal(glideSettings(s, 0).min_chars, 6);
+  const m = mendSettings({ tau: 0.85, margin: 3, minConf: 0.95, guard: 0.05 }, 1);
+  assert.equal(m.guard, null); assert.equal(m.margin, 0.75);
+  assert.throws(() => glideSettings(s, 1.5));
 });

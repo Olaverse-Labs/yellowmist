@@ -6,8 +6,9 @@ import type { ModelOptions } from "../options.js";
 import { fetchBytes, fetchJson } from "../hub.js";
 import { ByteBPE } from "../bpe.js";
 import { gunzipLines } from "../gz.js";
-import type { Precision } from "../runtime.js";
+import { runSerial, type Precision } from "../runtime.js";
 import { Decoder, splitWord } from "./glide_decode.js";
+import { glideSettings } from "../eager.js";
 
 export interface Suggestion { text: string; source: "glide" | "bigram" | ""; score: number }
 
@@ -42,7 +43,7 @@ class Glide {
   async logits(ids: number[]): Promise<Float32Array> {
     const x = ids.slice(-this.ctx);
     const t = new this.o.Tensor("int64", BigInt64Array.from(x.map(BigInt)), [1, x.length]);
-    const out = await this.session.run({ ids: t });
+    const out = await runSerial(this.session, { ids: t });
     const lg = out.logits as any;
     const V = lg.dims[2], off = (x.length - 1) * V;
     return (lg.data as Float32Array).slice(off, off + V);
@@ -126,6 +127,8 @@ export interface SuggestOptions extends ModelOptions {
   bigramCutoff?: number | null;
   /** shortest suggestion worth showing, in characters; default: calibrated */
   minChars?: number;
+  /** one knob, 0-1: 0.5 = calibrated, higher = more suggestions, lower = fewer (the settings above still win) */
+  eagerness?: number;
 }
 
 /** @internal for parity checks */
@@ -147,7 +150,8 @@ export async function suggestSettings(lang: string, opts: ModelOptions = {}): Pr
  * typing, call it from a Web Worker. */
 export async function suggest(text: string, lang: string, opts: SuggestOptions = {}): Promise<Suggestion> {
   const g = await load(lang, opts);
-  const s = g.settings(lang);
+  let s = g.settings(lang);
+  if (opts.eagerness !== undefined && opts.eagerness !== null) s = glideSettings(s, opts.eagerness);
   if (opts.cutoff !== undefined) s.glide_cutoff = opts.cutoff;
   if (opts.bigramCutoff !== undefined) s.bigram_cutoff = opts.bigramCutoff;
   if (opts.minChars !== undefined) s.min_chars = opts.minChars;

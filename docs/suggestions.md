@@ -16,9 +16,22 @@ const r = await ym.suggest("Nitakupigia simu bada", "swh_Latn");
 - `source` says which made the suggestion: `"glide"` (the model) or `"bigram"` (the word list).
 - A half-typed word is finished first ("tomor" → "row"), then the next words follow while the model stays confident.
 
+## More or fewer suggestions
+
+`eagerness` is one knob from 0 to 1. At 0.5 each language uses its calibrated settings; higher shows more
+suggestions (and shorter ones), lower shows fewer, safer ones.
+
+```python
+ym.suggest(text, "hau_Latn", eagerness=0.8)
+```
+
+```js
+await ym.suggest(text, "hau_Latn", { eagerness: 0.8 });
+```
+
 ## Your own settings
 
-Every calibrated setting can be overridden per call:
+Every calibrated setting can also be overridden per call (these win over `eagerness`):
 
 ```python
 ym.suggest(text, "eng_Latn", cutoff=0.4, bigram_cutoff=None, min_chars=3)

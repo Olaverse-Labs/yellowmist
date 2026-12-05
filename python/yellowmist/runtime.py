@@ -44,7 +44,8 @@ class Model:
             name = self.meta["files"][precision]
         else:
             raise ValueError("precision must be 'auto', 'int8' or 'fp32'")
-        so = ort.SessionOptions()
+        so = ort.SessionOptions()      # basic: no kernel fusions, so every ONNX Runtime build gives the same numbers
+        so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
         if threads:
             so.intra_op_num_threads = threads
         self.session = ort.InferenceSession(str(fetch(ref, name)), so, providers=["CPUExecutionProvider"])

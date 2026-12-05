@@ -45,6 +45,7 @@ await restorePunctuation(view, opts);
 | `lang` | `"eng_Latn"` | FLORES-style label (`"yor_Latn"`, `"hin_Deva"`), or a function returning it |
 | `ghostText` | `true` | next-word suggestions at the cursor |
 | `autocorrect` | `true` | underline words autocorrect would change (beta) |
+| `eagerness` | `0.5` | how often suggestions and underlines appear, 0–1: higher shows more; a number or a function |
 | `suggestDelay` | `300` | ms after typing stops before asking for a suggestion |
 | `correctDelay` | `800` | ms after typing stops before checking the paragraph |
 | `client` | the `yellowmist` package | where the models run: pass an object with `suggest`, `mend` and `punct` that forwards to a Web Worker for the smoothest typing |

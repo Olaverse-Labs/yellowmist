@@ -3,6 +3,16 @@ import type { ModelRef } from "./manifest.js";
 import { fetchBytes, fetchJson } from "./hub.js";
 import { cps } from "./text.js";
 
+const queues = new WeakMap<object, Promise<unknown>>();
+/** Run an ONNX session, one call at a time per session: onnxruntime-web refuses a run while another is in progress
+ * ("Session already started"), which happens when typing triggers a new suggestion before the last one finishes. */
+export function runSerial(session: any, feeds: Record<string, unknown>): Promise<any> {
+  const prev = queues.get(session) ?? Promise.resolve();
+  const next = prev.catch(() => undefined).then(() => session.run(feeds));
+  queues.set(session, next.catch(() => undefined));
+  return next;
+}
+
 export type Precision = "auto" | "int8" | "fp32";
 
 let ortImpl: any = null;
@@ -29,7 +39,7 @@ export class Model {
     const vocab = await fetchJson(ref, "vocab.json");
     const file = precision === "auto" ? meta.recommended : meta.files[precision];
     const bytes = await fetchBytes(ref, file);
-    const session = await o.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+    const session = await o.InferenceSession.create(bytes, { executionProviders: ["wasm"], graphOptimizationLevel: "basic" });   // same numbers as Python
     const m = new Model(ref, meta, session, o);
     vocab.vocab.forEach((t: string, i: number) => m.ids.set(t, i));
     m.labels = meta.classes ?? vocab.labels;
@@ -58,7 +68,7 @@ export class Model {
       chunk.forEach((s, j) => {
         s.slice(0, L).forEach((v, t) => { ids[j * L + t] = BigInt(v); mask[j * L + t] = 1; });
       });
-      const res = await this.session.run({
+      const res = await runSerial(this.session, {
         ids: new this.o.Tensor("int64", ids, [chunk.length, L]),
         mask: new this.o.Tensor("float32", mask, [chunk.length, L]),
       });

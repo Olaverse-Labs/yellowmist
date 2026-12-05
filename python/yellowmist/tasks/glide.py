@@ -18,6 +18,7 @@ import numpy as np
 from .. import manifest as M
 from ..runtime import fetch
 from . import glide_decode as D
+from .. import eager as E
 
 
 @dataclass(frozen=True)
@@ -120,16 +121,20 @@ _UNSET = object()
 
 
 def suggest(text: str, lang: str, precision: str = "auto", model: str | None = None, revision: str = "main", *,
-            cutoff: float | None = None, bigram_cutoff=_UNSET, min_chars: int | None = None) -> Suggestion:
+            cutoff: float | None = None, bigram_cutoff=_UNSET, min_chars: int | None = None,
+            eagerness: float | None = None) -> Suggestion:
     """What to suggest after `text` (the text typed so far, cursor at the end), in language `lang`.
     Returns Suggestion("", "", 0.0) when nothing is confident enough to show.
 
     The language's calibrated settings apply unless you pass your own:
+      eagerness      one knob, 0-1: 0.5 = calibrated, higher = more suggestions, lower = fewer
       cutoff         Glide's confidence cutoff, 0-1 (higher: fewer, safer suggestions)
       bigram_cutoff  the word-list fallback's cutoff, 0-1; None turns the fallback off
       min_chars      shortest suggestion worth showing, in characters"""
     g = _load(M.pick("glide", lang, model, revision), precision)
     s = g.settings(lang)
+    if eagerness is not None:
+        s = E.glide_settings(s, eagerness)
     if cutoff is not None:
         s["glide_cutoff"] = cutoff
     if bigram_cutoff is not _UNSET:

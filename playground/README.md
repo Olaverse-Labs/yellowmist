@@ -2,11 +2,11 @@
 title: YellowMIST Playground
 emoji: 🌼
 colorFrom: yellow
-colorTo: purple
+colorTo: red
 sdk: static
 pinned: false
 license: apache-2.0
-short_description: Tiny on-device text models for every language, in your browser
+short_description: Tiny on-device text models for 100+ languages
 ---
 
 # YellowMIST Playground

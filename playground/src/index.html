@@ -19,10 +19,10 @@
       <p id="about" class="about"></p>
       <div class="row">
         <label for="lang">Language</label>
-        <input id="lang" list="langs" autocomplete="off" spellcheck="false">
-        <datalist id="langs"></datalist>
+        <select id="lang"></select>
         <label id="langs2-label" for="langs2" hidden>and</label>
-        <input id="langs2" list="langs" autocomplete="off" spellcheck="false" hidden>
+        <select id="langs2" hidden></select>
+        <label id="eager-label" for="eager" hidden><span id="eager-text">Suggestions</span>: fewer <input id="eager" type="range" min="0" max="1" step="0.05" value="0.5"> more</label>
       </div>
       <textarea id="input" rows="5" spellcheck="false"></textarea>
       <div class="row">
