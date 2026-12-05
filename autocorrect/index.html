@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#autocorrect-and-tone-marks-coming-soon" class="md-skip">
+        <a href="#autocorrect-and-tone-marks-beta" class="md-skip">
           Skip to content
         </a>
       
@@ -995,13 +995,7 @@
   
 
 
-<h1 id="autocorrect-and-tone-marks-coming-soon">Autocorrect and tone marks (coming soon)<a class="headerlink" href="#autocorrect-and-tone-marks-coming-soon" title="Permanent link">&para;</a></h1>
-<div class="admonition info">
-<p class="admonition-title">Not in 0.1</p>
-<p>Autocorrect is being rebuilt as one model per region, like next-word suggestions, and will arrive in a later
-release. Calling <code>mend</code> or <code>flag</code> in 0.1 raises a clear "coming in a later release" error. The API below is what
-it will look like.</p>
-</div>
+<h1 id="autocorrect-and-tone-marks-beta">Autocorrect and tone marks (beta)<a class="headerlink" href="#autocorrect-and-tone-marks-beta" title="Permanent link">&para;</a></h1>
 <p>Fixes typos and real-word errors, and puts back missing tone marks and accents, in 307 languages, with one model.</p>
 <div class="highlight"><pre><span></span><code><span class="n">r</span> <span class="o">=</span> <span class="n">ym</span><span class="o">.</span><span class="n">mend</span><span class="p">(</span><span class="s2">"Mo fe lo si oja lati ra eja"</span><span class="p">,</span> <span class="s2">"yor_Latn"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">suggestion</span><span class="p">)</span>   <span class="c1"># the corrected text</span>
@@ -1027,8 +1021,11 @@ the person typed.</p>
 <div class="admonition warning">
 <p class="admonition-title">Beta</p>
 <p>Mend is calibrated to break very few correct words, so it fixes fewer than a heavier spell checker would. Results
-per language are in the model card: <code>olaverse/YellowMIST-Mend-1.0</code>.</p>
+per language are in the model card: <code>olaverse/YellowMIST-Mend-1.0</code>. A later release rebuilds it as one model per
+region, like next-word suggestions; the API stays the same.</p>
 </div>
+<p>The first call downloads about 36 MB (the model runs in full precision: the 8-bit version changed too many
+corrections) plus that language's word list, about 1 MB.</p>
 
 
 
