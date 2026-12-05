@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/assets/yellowmist-banner.png" alt="YellowMIST: tiny on-device text models for every language" width="100%"></p>
+
 # YellowMIST
 
 Tiny on-device text models for every language your users type. Punctuation and capitals, the language of every word
