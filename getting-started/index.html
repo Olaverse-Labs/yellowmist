@@ -1156,8 +1156,8 @@ The library picks the region from the language label.</p>
 <div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">preload</span><span class="p">(</span><span class="s2">"punct"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"yor_Latn"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="precision">Precision<a class="headerlink" href="#precision" title="Permanent link">&para;</a></h2>
-<p>Models run in int8 by default where it matches the full-precision model on at least 99% of characters (all but one
-model at release). Pass <code>precision="fp32"</code> to force full precision, or <code>"int8"</code> to force the smaller file.</p>
+<p>Models run in int8 by default: at release, every model's int8 file matches the full-precision model on at least 99%
+of characters. Pass <code>precision="fp32"</code> to force full precision, or <code>"int8"</code> to force the smaller file.</p>
 <h2 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
 <p>Each release pins the exact model versions it was tested with, so results do not change under you. Upgrading the
 package brings the newest models.</p>
