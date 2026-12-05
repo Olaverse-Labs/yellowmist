@@ -1068,8 +1068,8 @@ go in a final object (<code>{ langs, precision, model }</code>).</p>
 <td><code>Suggestion(text, source, score)</code></td>
 </tr>
 <tr>
-<td><code>mend(text, lang, restore=True)</code></td>
-<td><code>mend(text, lang, { restore })</code></td>
+<td><code>mend(text, lang, restore=True, ...)</code></td>
+<td><code>mend(text, lang, { restore, ... })</code></td>
 <td><code>MendResult(text, suggestion, mode)</code> (beta)</td>
 </tr>
 <tr>
@@ -1106,6 +1106,40 @@ go in a final object (<code>{ langs, precision, model }</code>).</p>
 </tr>
 </tbody>
 </table>
+<p>Task settings (each defaults to the language's calibrated value; see the task pages):</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>suggest</code></td>
+<td><code>cutoff</code>, <code>bigram_cutoff</code>, <code>min_chars</code></td>
+<td><code>cutoff</code>, <code>bigramCutoff</code>, <code>minChars</code></td>
+</tr>
+<tr>
+<td><code>mend</code></td>
+<td><code>mode</code>, <code>threshold</code>, <code>margin</code>, <code>restore_confidence</code>, <code>restore</code></td>
+<td><code>mode</code>, <code>threshold</code>, <code>margin</code>, <code>restoreConfidence</code>, <code>restore</code></td>
+</tr>
+<tr>
+<td><code>flag</code></td>
+<td><code>threshold</code></td>
+<td><code>threshold</code></td>
+</tr>
+<tr>
+<td><code>switch</code></td>
+<td><code>langs</code>, <code>region</code></td>
+<td><code>langs</code>, <code>region</code></td>
+</tr>
+</tbody>
+</table>
+<p>Punctuation and word boundaries have no thresholds; <code>switch</code> returns a score for every word, so you can set your own
+bar on it.</p>
 <h2 id="helpers">Helpers<a class="headerlink" href="#helpers" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1125,6 +1159,11 @@ go in a final object (<code>{ langs, precision, model }</code>).</p>
 <td><code>tasks()</code></td>
 <td><code>tasks()</code></td>
 <td><code>{task: stability}</code> for this version</td>
+</tr>
+<tr>
+<td><code>suggest_settings(lang)</code></td>
+<td><code>suggestSettings(lang)</code></td>
+<td>the calibrated suggestion settings for a language</td>
 </tr>
 <tr>
 <td><code>preload(task, lang=..., region=..., model=...)</code></td>

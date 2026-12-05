@@ -739,6 +739,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#your-own-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -965,6 +976,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#your-own-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1013,6 +1035,39 @@
 <li><strong>suggest:</strong> offer the change (for example, underline the word) and let the user accept it.</li>
 <li><strong>off:</strong> not reliable enough for this language yet; <code>suggestion</code> is still returned for reference.</li>
 </ul>
+<h2 id="your-own-settings">Your own settings<a class="headerlink" href="#your-own-settings" title="Permanent link">&para;</a></h2>
+<p>Every calibrated setting can be overridden per call:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">mend</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"yor_Latn"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">restore_confidence</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">flag</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"deu_Latn"</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">mend</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">mode</span><span class="o">:</span><span class="w"> </span><span class="s2">"auto"</span><span class="p">,</span><span class="w"> </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="nx">margin</span><span class="o">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="nx">restoreConfidence</span><span class="o">:</span><span class="w"> </span><span class="mf">0.6</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>"auto"</code>, <code>"suggest"</code> or <code>"off"</code>: whether <code>text</code> shows the correction</td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td>how sure the model must be that a word is wrong before trying to fix it, 0–1</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>how much better a fix must score than the typed word: higher means fewer, safer changes</td>
+</tr>
+<tr>
+<td><code>restore_confidence</code> / <code>restoreConfidence</code></td>
+<td>how sure the model must be before adding a tone mark or accent, 0–1</td>
+</tr>
+</tbody>
+</table>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
 <p>The model flags words that look wrong, scores nearby words from the language's word list (edit distance up to 2),
 and changes a word only when the best candidate clearly beats what was typed. Words that are a common spelling as

@@ -700,6 +700,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#your-own-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-good-is-it" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -943,6 +954,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#your-own-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-good-is-it" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -984,14 +1006,45 @@
 <li>Each language has calibrated settings, tuned on held-out text to save the most keystrokes while at least half of
   the suggestions shown are right. When the model has nothing confident to say, a word-list fallback may.</li>
 <li><code>source</code> says which made the suggestion: <code>"glide"</code> (the model) or <code>"bigram"</code> (the word list).</li>
+<li>A half-typed word is finished first ("tomor" → "row"), then the next words follow while the model stays confident.</li>
 </ul>
+<h2 id="your-own-settings">Your own settings<a class="headerlink" href="#your-own-settings" title="Permanent link">&para;</a></h2>
+<p>Every calibrated setting can be overridden per call:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">suggest</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"eng_Latn"</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">bigram_cutoff</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">min_chars</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">suggest_settings</span><span class="p">(</span><span class="s2">"eng_Latn"</span><span class="p">)</span>      <span class="c1"># the calibrated values</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">suggest</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span><span class="w"> </span><span class="s2">"eng_Latn"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">cutoff</span><span class="o">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="nx">bigramCutoff</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nx">minChars</span><span class="o">:</span><span class="w"> </span><span class="mf">3</span><span class="w"> </span><span class="p">});</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">suggestSettings</span><span class="p">(</span><span class="s2">"eng_Latn"</span><span class="p">);</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cutoff</code></td>
+<td>the model's confidence cutoff, 0–1: higher shows fewer, safer suggestions</td>
+</tr>
+<tr>
+<td><code>bigram_cutoff</code> / <code>bigramCutoff</code></td>
+<td>the word-list fallback's cutoff, 0–1; <code>None</code> / <code>null</code> turns the fallback off</td>
+</tr>
+<tr>
+<td><code>min_chars</code> / <code>minChars</code></td>
+<td>the shortest suggestion worth showing, in characters</td>
+</tr>
+</tbody>
+</table>
 <h2 id="how-good-is-it">How good is it<a class="headerlink" href="#how-good-is-it" title="Permanent link">&para;</a></h2>
 <p>Share of keystrokes saved on held-out typed text varies a lot by language: about a third for English, a tenth for
 Hausa, and a few percent for languages with little web text. Every model card lists its languages:
 <code>olaverse/YellowMIST-Glide-1.0-&lt;REGION&gt;</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Beta</p>
-<p>Good on written text, weaker on chat. Each suggestion can run the model up to 8 times, so in a browser call it from
+<p>Good on written text, weaker on chat. Each suggestion runs the model several times, so in a browser call it from
 a Web Worker; speed on phones has not been measured yet.</p>
 </div>
 
