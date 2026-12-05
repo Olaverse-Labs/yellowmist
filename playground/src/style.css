@@ -44,8 +44,6 @@ button:disabled { opacity: .6; cursor: wait; }
 mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 2px; }
 .ghosttext { color: var(--dim); opacity: .7; }
 .note { font-size: 13px; color: var(--dim); }
-details.dev { margin-top: 18px; color: var(--dim); font-size: 14px; }
-details.dev input { width: 100%; max-width: 420px; margin-top: 6px; }
 footer { margin-top: 28px; font-size: 13px; color: var(--dim); }
 footer a { color: inherit; }
 code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--line); padding: 1px 5px; border-radius: 4px; }

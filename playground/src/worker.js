@@ -7,7 +7,6 @@ ort.env.wasm.numThreads = 1;               // static Spaces are not cross-origin
 ym.configure({ ort });
 
 const ops = {
-  config: ({ token }) => { ym.configure({ hfToken: token || undefined }); return true; },
   tasks: () => ym.tasks(),
   languages: ({ task }) => ym.languages(task),
   punct: ({ text, lang }) => ym.punct(text, lang),

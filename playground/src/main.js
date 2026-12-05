@@ -162,6 +162,4 @@ $("lang").addEventListener("change", () => {
   if (T.live) runSuggest();
 });
 $("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); });
-$("token").value = localStorage.getItem("ym-token") ?? "";
-$("token").addEventListener("change", () => { localStorage.setItem("ym-token", $("token").value.trim()); call("config", { token: $("token").value.trim() }); });
-call("config", { token: $("token").value.trim() }).then(() => selectTask("punct"));
+selectTask("punct");
