@@ -23,6 +23,26 @@ Each language has a calibrated mode:
 - **suggest:** offer the change (for example, underline the word) and let the user accept it.
 - **off:** not reliable enough for this language yet; `suggestion` is still returned for reference.
 
+## Your own settings
+
+Every calibrated setting can be overridden per call:
+
+```python
+ym.mend(text, "yor_Latn", mode="auto", threshold=0.4, margin=0.5, restore_confidence=0.6)
+ym.flag(text, "deu_Latn", threshold=0.4)
+```
+
+```js
+await ym.mend(text, "yor_Latn", { mode: "auto", threshold: 0.4, margin: 0.5, restoreConfidence: 0.6 });
+```
+
+| Setting | What it does |
+|---|---|
+| `mode` | `"auto"`, `"suggest"` or `"off"`: whether `text` shows the correction |
+| `threshold` | how sure the model must be that a word is wrong before trying to fix it, 0–1 |
+| `margin` | how much better a fix must score than the typed word: higher means fewer, safer changes |
+| `restore_confidence` / `restoreConfidence` | how sure the model must be before adding a tone mark or accent, 0–1 |
+
 ## How it works
 
 The model flags words that look wrong, scores nearby words from the language's word list (edit distance up to 2),

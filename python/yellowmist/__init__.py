@@ -20,11 +20,12 @@ from .tasks.punct import punct
 from .tasks.segment import segment
 from .tasks.switch import Word, switch
 from .tasks.glide import Suggestion, suggest
+from .tasks.glide import settings as suggest_settings
 from .tasks.mend import flag, mend
 from .mend.system import MendResult
 
 __version__ = "0.1.0"
-__all__ = ["punct", "switch", "segment", "suggest", "mend", "flag", "Word", "Suggestion", "MendResult", "languages", "register", "preload", "tasks", "YellowMistError", "__version__"]
+__all__ = ["punct", "switch", "segment", "suggest", "suggest_settings", "mend", "flag", "Word", "Suggestion", "MendResult", "languages", "register", "preload", "tasks", "YellowMistError", "__version__"]
 
 
 def tasks() -> dict:

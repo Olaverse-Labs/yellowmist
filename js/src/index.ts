@@ -19,8 +19,8 @@ import { load, setOrt, type Precision } from "./runtime.js";
 import { punct } from "./tasks/punct.js";
 import { segment } from "./tasks/segment.js";
 import { switchLangs, type SwitchOptions, type Word } from "./tasks/switch.js";
-import { setGlideOrt, suggest, type Suggestion } from "./tasks/glide.js";
-import { flag, mend, setMendOrt } from "./tasks/mend.js";
+import { setGlideOrt, suggest, suggestSettings, type Suggestion, type SuggestOptions } from "./tasks/glide.js";
+import { flag, mend, setMendOrt, type MendOptions } from "./tasks/mend.js";
 import type { MendResult } from "./mend/system.js";
 
 export const version = "0.1.0";
@@ -70,5 +70,5 @@ export async function register(task: string, source: string, opts: { languages?:
   return langs!;
 }
 
-export { punct, segment, switchLangs, switchLangs as switch, suggest, mend, flag, languages, YellowMistError };
-export type { Word, SwitchOptions, Precision, Config, Suggestion, MendResult, ModelOptions };
+export { punct, segment, switchLangs, switchLangs as switch, suggest, suggestSettings, mend, flag, languages, YellowMistError };
+export type { Word, SwitchOptions, Precision, Config, Suggestion, SuggestOptions, MendResult, MendOptions, ModelOptions };

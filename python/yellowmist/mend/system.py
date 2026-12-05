@@ -70,11 +70,13 @@ class MendModel:
         self._lex: dict = {}
 
     # --- per language -------------------------------------------------------------------------
-    def settings(self, label: str) -> dict:
+    def settings(self, label: str, over: dict | None = None) -> dict:
         own = self.cal.get("per_lang", {}).get(label, {})
         g = lambda k, d: own.get(k, self.cal.get(k, d))
-        return {"mode": own.get("mode", "auto"), "tau": g("tau", 0.5), "margin": g("margin", 1.0),
-                "min_conf": g("min_conf", 0.5), "guard": g("guard", None)}
+        s = {"mode": own.get("mode", "auto"), "tau": g("tau", 0.5), "margin": g("margin", 1.0),
+             "min_conf": g("min_conf", 0.5), "guard": g("guard", None)}
+        s.update({k: v for k, v in (over or {}).items() if v is not None})
+        return s
 
     def lexicon(self, label: str):
         if label not in self._lex:
@@ -127,8 +129,8 @@ class MendModel:
             ids.extend(self.char_id.get(ud.normalize("NFC", c), 1) for c in fx)
         return toks, ids, ends
 
-    def flag(self, text: str, label: str) -> list[bool]:
-        s, script = self.settings(label), label.split("_")[1]
+    def flag(self, text: str, label: str, over: dict | None = None) -> list[bool]:
+        s, script = self.settings(label, over), label.split("_")[1]
         toks, ids, ends = self._encode(text, script)
         if len(ids) > self.L:
             return [False] * len(toks)
@@ -136,8 +138,8 @@ class MendModel:
         p = 1 / (1 + np.exp(-det))
         return [e >= 0 and float(p[e]) >= s["tau"] for e in ends]
 
-    def fix(self, text: str, label: str, restore: bool = True) -> str:
-        s, script = self.settings(label), label.split("_")[1]
+    def fix(self, text: str, label: str, restore: bool = True, over: dict | None = None) -> str:
+        s, script = self.settings(label, over), label.split("_")[1]
         lex = self.lexicon(label)
         toks, ids, ends = self._encode(text, script)
         if len(ids) > self.L or lex is None:

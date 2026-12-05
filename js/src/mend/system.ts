@@ -59,10 +59,12 @@ export class MendModel {
     return m;
   }
 
-  settings(label: string) {
+  settings(label: string, over: Record<string, any> = {}) {
     const own = this.cal.per_lang?.[label] ?? {};
     const g = (k: string, d: any) => (k in own ? own[k] : k in this.cal ? this.cal[k] : d);
-    return { mode: own.mode ?? "auto", tau: g("tau", 0.5), margin: g("margin", 1.0), minConf: g("min_conf", 0.5), guard: g("guard", null) };
+    const s: Record<string, any> = { mode: own.mode ?? "auto", tau: g("tau", 0.5), margin: g("margin", 1.0), minConf: g("min_conf", 0.5), guard: g("guard", null) };
+    for (const [k, v] of Object.entries(over)) if (v !== undefined && v !== null) s[k] = v;
+    return s;
   }
 
   lexicon(label: string): Promise<Lexicon | null> {
@@ -117,16 +119,16 @@ export class MendModel {
     return [toks, ids, ends];
   }
 
-  async flag(text: string, label: string): Promise<boolean[]> {
-    const s = this.settings(label), script = label.split("_")[1];
+  async flag(text: string, label: string, over: Record<string, any> = {}): Promise<boolean[]> {
+    const s = this.settings(label, over), script = label.split("_")[1];
     const [toks, ids, ends] = this.encode(text, script);
     if (ids.length > this.L) return toks.map(() => false);
     const { det } = await this.encoder(ids, label);
     return ends.map(e => e >= 0 && 1 / (1 + Math.exp(-det[e])) >= s.tau);
   }
 
-  async fix(text: string, label: string, restore = true): Promise<string> {
-    const s = this.settings(label), script = label.split("_")[1];
+  async fix(text: string, label: string, restore = true, over: Record<string, any> = {}): Promise<string> {
+    const s = this.settings(label, over), script = label.split("_")[1];
     const lex = await this.lexicon(label);
     const [toks, ids, ends] = this.encode(text, script);
     if (ids.length > this.L || !lex) return text;

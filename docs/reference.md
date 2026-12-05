@@ -11,7 +11,7 @@ go in a final object (`{ langs, precision, model }`).
 | `switch(text, langs=None, region=None)` | `switch(text, { langs, region })` / `switchLangs` | `[Word(text, lang, score)]` |
 | `segment(text, lang)` | `segment(text, lang, opts)` | `[word, ...]` |
 | `suggest(text, lang)` | `suggest(text, lang, opts)` | `Suggestion(text, source, score)` |
-| `mend(text, lang, restore=True)` | `mend(text, lang, { restore })` | `MendResult(text, suggestion, mode)` (beta) |
+| `mend(text, lang, restore=True, ...)` | `mend(text, lang, { restore, ... })` | `MendResult(text, suggestion, mode)` (beta) |
 | `flag(text, lang)` | `flag(text, lang, opts)` | `[(word, flagged), ...]` (beta) |
 
 Every task also takes:
@@ -22,12 +22,25 @@ Every task also takes:
 | `model` | built-in | your own model: Hub repo id, local folder (Python) or base URL (JavaScript) |
 | `revision` | `"main"` | Hub revision of `model` |
 
+Task settings (each defaults to the language's calibrated value; see the task pages):
+
+| Task | Python | JavaScript |
+|---|---|---|
+| `suggest` | `cutoff`, `bigram_cutoff`, `min_chars` | `cutoff`, `bigramCutoff`, `minChars` |
+| `mend` | `mode`, `threshold`, `margin`, `restore_confidence`, `restore` | `mode`, `threshold`, `margin`, `restoreConfidence`, `restore` |
+| `flag` | `threshold` | `threshold` |
+| `switch` | `langs`, `region` | `langs`, `region` |
+
+Punctuation and word boundaries have no thresholds; `switch` returns a score for every word, so you can set your own
+bar on it.
+
 ## Helpers
 
 | Python | JavaScript | What it does |
 |---|---|---|
 | `languages(task)` | `languages(task)` | every language label a task supports |
 | `tasks()` | `tasks()` | `{task: stability}` for this version |
+| `suggest_settings(lang)` | `suggestSettings(lang)` | the calibrated suggestion settings for a language |
 | `preload(task, lang=..., region=..., model=...)` | `preload(task, { lang, region, model })` | download and load ahead of time |
 | `register(task, source, languages=None)` | `register(task, source, { languages })` | use your own model for its languages |
 | | `configure({ ort, host, store, fetch })` | runtime options |

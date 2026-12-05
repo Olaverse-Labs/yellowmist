@@ -7,6 +7,7 @@ import { fetchBytes, fetchJson } from "../hub.js";
 import { ByteBPE } from "../bpe.js";
 import { gunzipLines } from "../gz.js";
 import type { Precision } from "../runtime.js";
+import { Decoder, splitWord } from "./glide_decode.js";
 
 export interface Suggestion { text: string; source: "glide" | "bigram" | ""; score: number }
 
@@ -15,7 +16,7 @@ export function setGlideOrt(o: any) { ortImpl = o; }
 
 class Glide {
   cfg: any; cal: any; tok!: ByteBPE; session: any; o: any;
-  strs: string[] = []; special = new Set<number>(); ctx = 512;
+  strs: string[] = []; special = new Set<number>(); ctx = 512; decoder!: Decoder;
   bigrams = new Map<string, { bi: Map<string, Map<string, number>>; byPrefix: Map<string, [string, number][]> } | null>();
   constructor(public ref: ModelRef) {}
 
@@ -26,72 +27,34 @@ class Glide {
     g.cal = await fetchJson(ref, "calibration.json");
     g.tok = new ByteBPE(await fetchJson(ref, "tokenizer.json"));
     const file = precision === "fp32" ? "model.onnx" : "model.int8.onnx";
-    g.session = await g.o.InferenceSession.create(await fetchBytes(ref, file), { executionProviders: ["wasm"] });
+    g.session = await g.o.InferenceSession.create(await fetchBytes(ref, file), { executionProviders: ["wasm"], graphOptimizationLevel: "basic" });   // no fusions: same numbers as Python
     for (let i = 0; i < g.tok.size; i++) g.strs.push(g.tok.decodeOne(i));
     const eot = g.tok.tokenToId(g.cfg.eot_token ?? "<|endoftext|>");
     if (eot !== undefined) g.special.add(eot);
     g.strs.forEach((s, i) => { if (s === "") g.special.add(i); });
     g.ctx = g.cfg.ctx ?? 512;
+    g.decoder = new Decoder((ids) => g.logits(ids), g.strs.map((t, i) => (g.special.has(i) ? "" : t)), g.special);
     return g;
   }
 
   settings(lang: string): any { return { ...(this.cal.default ?? {}), ...(this.cal.per_lang?.[lang] ?? {}) }; }
 
-  async probs(ids: number[]): Promise<Float64Array> {
-    const t = new this.o.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]);
+  async logits(ids: number[]): Promise<Float32Array> {
+    const x = ids.slice(-this.ctx);
+    const t = new this.o.Tensor("int64", BigInt64Array.from(x.map(BigInt)), [1, x.length]);
     const out = await this.session.run({ ids: t });
     const lg = out.logits as any;
-    const V = lg.dims[2], off = (ids.length - 1) * V, d = lg.data as Float32Array;
-    let mx = -Infinity;
-    for (let i = 0; i < V; i++) mx = Math.max(mx, d[off + i]);
-    const p = new Float64Array(V);
-    let z = 0;
-    for (let i = 0; i < V; i++) { p[i] = Math.exp(d[off + i] - mx); z += p[i]; }
-    for (let i = 0; i < V; i++) p[i] /= z;
-    return p;
+    const V = lg.dims[2], off = (x.length - 1) * V;
+    return (lg.data as Float32Array).slice(off, off + V);
   }
 
-  async glide(context: string, lang: string, th: number, minChars: number, maxTokens = 8, maxChars = 1500): Promise<[string, number]> {
-    const ctxCps = Array.from(context);
-    const c = ctxCps.slice(-maxChars).join("");
-    const sp = c.lastIndexOf(" ");
-    const head = sp >= 0 ? c.slice(0, sp) : "";
-    const partial = sp >= 0 ? c.slice(sp) : c;            // keep the space: byte-level tokens carry it
+  async glide(context: string, lang: string, th: number, minChars: number): Promise<[string, number]> {
+    const [stem, need] = splitWord(context);
     const lt = this.tok.tokenToId(String(this.cfg.language_token).replace("{label}", lang))!;
-    let ids = [lt, ...this.tok.encode(head)];
-    ids = ids.slice(-(this.ctx - maxTokens));
-    let remaining = partial, out = "", pTotal = 1, cleanEnd = false;
-    for (let step = 0; step < maxTokens; step++) {
-      const probs = await this.probs(ids);
-      let nxt: number, p: number;
-      if (remaining) {
-        let best = -1, bp = -1, sum = 0;
-        for (let i = 0; i < this.strs.length; i++) {
-          const s = this.strs[i];
-          if (this.special.has(i) || !s || !(s.startsWith(remaining) || remaining.startsWith(s))) continue;
-          sum += probs[i];
-          if (probs[i] > bp) { bp = probs[i]; best = i; }
-        }
-        if (best < 0) return ["", 0];
-        nxt = best; p = bp / sum;
-      } else {
-        nxt = 0;
-        for (let i = 1; i < probs.length; i++) if (probs[i] > probs[nxt]) nxt = i;
-        p = probs[nxt];
-        if (this.special.has(nxt) || this.strs[nxt].includes("\n")) { cleanEnd = true; break; }
-      }
-      if (pTotal * p < th) break;
-      pTotal *= p;
-      const s = this.strs[nxt];
-      remaining = remaining.startsWith(s) ? remaining.slice(s.length) : "";
-      ids.push(nxt);
-      out += s;
-    }
-    if (remaining || !out.startsWith(partial)) return ["", 0];
-    let sugg = out.slice(partial.length);
-    if (sugg.trim().includes(" ") && !cleanEnd) sugg = sugg.slice(0, sugg.trimEnd().lastIndexOf(" "));
-    sugg = sugg.trimEnd();
-    return Array.from(sugg.trim()).length >= minChars ? [sugg, pTotal] : ["", 0];
+    const cands = await this.decoder.candidates([lt, ...this.tok.encode(stem)], need, th);
+    let best: [string, number] = ["", 0];
+    for (const [text, c] of cands) if (c >= th) best = [text.trimEnd(), c];
+    return Array.from(best[0]).length >= minChars ? best : ["", 0];
   }
 
   async bigramTable(lang: string) {
@@ -156,15 +119,38 @@ class Glide {
 
 const cache = new Map<string, Promise<Glide>>();
 
-/** What to suggest after `text` (typed so far, cursor at the end) in language `lang`. text is "" when nothing is
- * confident enough to show. Runs the network up to 8 times; for live typing, call it from a Web Worker. */
-export async function suggest(text: string, lang: string, opts: ModelOptions = {}): Promise<Suggestion> {
+export interface SuggestOptions extends ModelOptions {
+  /** Glide's confidence cutoff, 0-1 (higher: fewer, safer suggestions); default: the language's calibrated value */
+  cutoff?: number;
+  /** the word-list fallback's cutoff, 0-1; null turns the fallback off; default: calibrated */
+  bigramCutoff?: number | null;
+  /** shortest suggestion worth showing, in characters; default: calibrated */
+  minChars?: number;
+}
+
+/** @internal for parity checks */
+export async function load(lang: string, opts: ModelOptions): Promise<Glide> {
   const r = pick("glide", lang, opts.model, opts.revision);
-  const key = `${r.repo}:${opts.precision ?? "auto"}`;
+  const key = `${r.repo}@${r.revision}:${opts.precision ?? "auto"}`;
   let p = cache.get(key);
   if (!p) { p = Glide.load(r, opts.precision ?? "auto"); cache.set(key, p); p.catch(() => cache.delete(key)); }
-  const g = await p;
+  return p;
+}
+
+/** The calibrated settings `suggest` uses for `lang` (glide_cutoff, bigram_cutoff, min_chars, ...). */
+export async function suggestSettings(lang: string, opts: ModelOptions = {}): Promise<Record<string, any>> {
+  return (await load(lang, opts)).settings(lang);
+}
+
+/** What to suggest after `text` (typed so far, cursor at the end) in language `lang`. text is "" when nothing is
+ * confident enough to show. Each setting can be overridden in `opts`. Runs the network several times; for live
+ * typing, call it from a Web Worker. */
+export async function suggest(text: string, lang: string, opts: SuggestOptions = {}): Promise<Suggestion> {
+  const g = await load(lang, opts);
   const s = g.settings(lang);
+  if (opts.cutoff !== undefined) s.glide_cutoff = opts.cutoff;
+  if (opts.bigramCutoff !== undefined) s.bigram_cutoff = opts.bigramCutoff;
+  if (opts.minChars !== undefined) s.min_chars = opts.minChars;
   const mc = Number(s.min_chars ?? 4);
   if (s.glide_cutoff !== null && s.glide_cutoff !== undefined) {
     const [t, sc] = await g.glide(text, lang, Number(s.glide_cutoff), mc);

@@ -1,8 +1,9 @@
 """Next-word and phrase suggestions (YellowMIST Glide), with each language's calibrated settings.
 
-Glide suggests while its confidence (the product of token probabilities) stays above the language's cutoff; when it
-has nothing confident to say, a word-list bigram fallback may. Settings come from calibration.json in each model
-repo, tuned on held-out text to save the most keystrokes while at least half of the suggestions are right.
+Glide finishes the word being typed (a small beam search over the pieces that spell it), then suggests while its
+confidence stays above the language's cutoff; when it has nothing confident to say, a word-list bigram fallback may.
+Settings come from calibration.json in each model repo, tuned on held-out text to save the most keystrokes while at
+least half of the suggestions are right. Every setting can be overridden per call.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ import numpy as np
 
 from .. import manifest as M
 from ..runtime import fetch
+from . import glide_decode as D
 
 
 @dataclass(frozen=True)
@@ -34,61 +36,33 @@ class _Glide:
         self.cal = json.load(open(fetch(ref, "calibration.json"), encoding="utf-8"))
         self.tok = Tokenizer.from_file(str(fetch(ref, "tokenizer.json")))
         name = "model.onnx" if precision == "fp32" else "model.int8.onnx"
-        self.sess = ort.InferenceSession(str(fetch(ref, name)), providers=["CPUExecutionProvider"])
+        so = ort.SessionOptions()      # basic: no kernel fusions, so every ONNX Runtime build gives the same numbers
+        so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+        self.sess = ort.InferenceSession(str(fetch(ref, name)), so, providers=["CPUExecutionProvider"])
         V = self.tok.get_vocab_size()
         self.strs = [self.tok.decode([i]) for i in range(V)]
         eot = self.tok.token_to_id(self.cfg.get("eot_token", "<|endoftext|>"))
         self.special = {eot} | {i for i in range(V) if self.strs[i] == ""}
         self.ctx = int(self.cfg.get("ctx", 512))
+        self.decoder = D.Decoder(self.logits, [s if i not in self.special else "" for i, s in enumerate(self.strs)], self.special)
         self._bigrams: dict = {}
 
     def settings(self, lang: str) -> dict:
         return {**self.cal.get("default", {}), **self.cal.get("per_lang", {}).get(lang, {})}
 
     def logits(self, ids: list[int]) -> np.ndarray:
+        ids = ids[-self.ctx:]
         return self.sess.run(None, {"ids": np.array([ids], dtype=np.int64)})[0][0, -1]
 
-    def glide(self, context: str, lang: str, th: float, min_chars: int, max_tokens: int = 8) -> tuple[str, float]:
-        ctx = context[-1500:]
-        head, sep, word = ctx.rpartition(" ")
-        if not sep:
-            head, word = "", ctx
-        base, partial = head, sep + word              # back off the partial word (byte-level tokens carry the space)
+    def glide(self, context: str, lang: str, th: float, min_chars: int) -> tuple[str, float]:
+        stem, need = D.split_word(context)
         lt = self.tok.token_to_id(self.cfg["language_token"].format(label=lang))
-        ids = ([lt] + self.tok.encode(base).ids)[-(self.ctx - max_tokens):]
-        remaining, out, p_total, clean_end = partial, "", 1.0, False
-        for _ in range(max_tokens):
-            lg = self.logits(ids).astype(np.float64)
-            probs = np.exp(lg - lg.max())
-            probs /= probs.sum()
-            if remaining:
-                allowed = [i for i, s in enumerate(self.strs) if i not in self.special and s and
-                           (s.startswith(remaining) or remaining.startswith(s))]
-                if not allowed:
-                    return "", 0.0
-                sub = probs[allowed]
-                j = int(sub.argmax())
-                nxt, p = allowed[j], float(sub[j] / sub.sum())
-            else:
-                nxt = int(probs.argmax())
-                p = float(probs[nxt])
-                if nxt in self.special or "\n" in self.strs[nxt]:
-                    clean_end = True
-                    break
-            if p_total * p < th:
-                break
-            p_total *= p
-            s_ = self.strs[nxt]
-            remaining = remaining[len(s_):] if remaining.startswith(s_) else ""
-            ids.append(nxt)
-            out += s_
-        if remaining or not out.startswith(partial):
-            return "", 0.0
-        sugg = out[len(partial):]
-        if " " in sugg.strip() and not clean_end:
-            sugg = sugg[:sugg.rstrip().rfind(" ")]      # whole words only
-        sugg = sugg.rstrip()
-        return (sugg, p_total) if len(sugg.strip()) >= min_chars else ("", 0.0)
+        cands = self.decoder.candidates([lt] + self.tok.encode(stem).ids, need, th)
+        best = ("", 0.0)
+        for text, c in cands:
+            if c >= th:
+                best = (text.rstrip(), c)
+        return best if len(best[0]) >= min_chars else ("", 0.0)
 
     def bigram_table(self, lang: str):
         if lang not in self._bigrams:
@@ -142,11 +116,26 @@ def _load(ref, precision: str) -> _Glide:
     return _Glide(ref, precision)
 
 
-def suggest(text: str, lang: str, precision: str = "auto", model: str | None = None, revision: str = "main") -> Suggestion:
+_UNSET = object()
+
+
+def suggest(text: str, lang: str, precision: str = "auto", model: str | None = None, revision: str = "main", *,
+            cutoff: float | None = None, bigram_cutoff=_UNSET, min_chars: int | None = None) -> Suggestion:
     """What to suggest after `text` (the text typed so far, cursor at the end), in language `lang`.
-    Returns Suggestion("", "", 0.0) when nothing is confident enough to show."""
+    Returns Suggestion("", "", 0.0) when nothing is confident enough to show.
+
+    The language's calibrated settings apply unless you pass your own:
+      cutoff         Glide's confidence cutoff, 0-1 (higher: fewer, safer suggestions)
+      bigram_cutoff  the word-list fallback's cutoff, 0-1; None turns the fallback off
+      min_chars      shortest suggestion worth showing, in characters"""
     g = _load(M.pick("glide", lang, model, revision), precision)
     s = g.settings(lang)
+    if cutoff is not None:
+        s["glide_cutoff"] = cutoff
+    if bigram_cutoff is not _UNSET:
+        s["bigram_cutoff"] = bigram_cutoff
+    if min_chars is not None:
+        s["min_chars"] = min_chars
     mc = int(s.get("min_chars", 4))
     if s.get("glide_cutoff") is not None:
         t, p = g.glide(text, lang, float(s["glide_cutoff"]), mc)
@@ -157,3 +146,9 @@ def suggest(text: str, lang: str, precision: str = "auto", model: str | None = N
         if t:
             return Suggestion(t, "bigram", p)
     return Suggestion("", "", 0.0)
+
+
+def settings(lang: str, model: str | None = None, revision: str = "main") -> dict:
+    """The calibrated settings `suggest` uses for `lang` (glide_cutoff, bigram_cutoff, min_chars, ...)."""
+    g = _load(M.pick("glide", lang, model, revision), "auto")
+    return g.settings(lang)
