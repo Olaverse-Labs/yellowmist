@@ -44,10 +44,19 @@
     "@tiptap/core": "^2.10.0",
     "@tiptap/starter-kit": "^2.10.0",
     "esbuild": "^0.24.0",
+    "onnxruntime-web": "^1.31.1",
     "prosemirror-model": "^1.24.0",
     "prosemirror-state": "^1.4.3",
     "prosemirror-view": "^1.37.0",
-    "typescript": "^5.6.0",
-    "onnxruntime-web": "^1.31.1"
+    "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Olaverse-Labs/yellowmist.git",
+    "directory": "plugins/tiptap"
+  },
+  "homepage": "https://olaverse-labs.github.io/yellowmist/editor-plugins/",
+  "bugs": {
+    "url": "https://github.com/Olaverse-Labs/yellowmist/issues"
   }
 }

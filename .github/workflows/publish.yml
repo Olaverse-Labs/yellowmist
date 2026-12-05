@@ -1,0 +1,104 @@
+# Publishes the YellowMIST libraries when a vX.Y.Z tag is pushed (or a GitHub release is published):
+#   yellowmist         -> PyPI   (python/)
+#   yellowmist         -> npm    (js/)
+#   yellowmist-tiptap  -> npm    (plugins/tiptap/)
+# The tag must match the version in all three packages. Each publish skips a version that is already out, so a
+# failed run can simply be re-run.
+#
+# One-time setup
+#   PyPI: add a trusted publisher (pypi.org -> Your projects -> Publishing, or a "pending publisher" before the first
+#         release): owner Olaverse-Labs, repo yellowmist, workflow publish.yml, environment pypi. Then create the
+#         GitHub environment "pypi" (Settings -> Environments).
+#   npm:  trusted publishing can only be added once a package exists, so the first release uses a token: add an npm
+#         granular token with publish rights as the repo secret NPM_TOKEN. After the first release, add
+#         Olaverse-Labs/yellowmist + publish.yml as trusted publisher on both packages and delete the secret.
+#
+# Release:  bump the version in python/pyproject.toml, python/yellowmist/__init__.py, js/package.json and
+#           plugins/tiptap/package.json, commit, then  git tag v0.1.0 && git push origin v0.1.0
+
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        name: Versions must match the tag
+        run: |
+          py=$(python3 -c "import tomllib; print(tomllib.load(open('python/pyproject.toml','rb'))['project']['version'])")
+          init=$(python3 -c "import re; print(re.search(r'__version__ = \"(.+?)\"', open('python/yellowmist/__init__.py').read()).group(1))")
+          js=$(node -p "require('./js/package.json').version")
+          tt=$(node -p "require('./plugins/tiptap/package.json').version")
+          echo "python $py / __init__ $init / js $js / tiptap $tt"
+          [ "$py" = "$init" ] && [ "$py" = "$js" ] && [ "$py" = "$tt" ] || { echo "::error::package versions differ"; exit 1; }
+          ref="${GITHUB_REF_NAME#v}"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "$ref" != "$py" ]; then echo "::error::tag v$ref does not match version $py"; exit 1; fi
+          echo "version=$py" >> "$GITHUB_OUTPUT"
+
+  pypi:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write   # PyPI trusted publishing (OIDC)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test, then build sdist and wheel
+        working-directory: python
+        run: |
+          python -m pip install --upgrade pip build
+          pip install -e ".[dev]"
+          python -m pytest -q
+          python -m build
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist/
+          skip-existing: true
+
+  npm:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # npm provenance and trusted publishing
+      contents: read
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          registry-url: "https://registry.npmjs.org"
+      - name: npm with trusted publishing support
+        run: npm install -g npm@latest
+      - name: Token (first release only)
+        run: '[ -z "$NPM_TOKEN" ] || npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"'
+      - name: yellowmist
+        working-directory: js
+        run: |
+          npm ci && npm run build && npm test
+          if npm view "yellowmist@$VERSION" version >/dev/null 2>&1; then echo "yellowmist@$VERSION already published"
+          else npm publish --provenance --access public; fi
+      - name: yellowmist-tiptap
+        working-directory: plugins/tiptap
+        run: |
+          npm ci && npm run build
+          # the repo links the local package for development; the published plugin depends on the released one
+          npm pkg set "dependencies.yellowmist=^$VERSION"
+          if npm view "yellowmist-tiptap@$VERSION" version >/dev/null 2>&1; then echo "yellowmist-tiptap@$VERSION already published"
+          else npm publish --provenance --access public; fi

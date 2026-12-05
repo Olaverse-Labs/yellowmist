@@ -28,6 +28,9 @@ yellowmist = "yellowmist.cli:main"
 
 [project.urls]
 Homepage = "https://huggingface.co/olaverse"
+Documentation = "https://olaverse-labs.github.io/yellowmist/"
+Repository = "https://github.com/Olaverse-Labs/yellowmist"
+Issues = "https://github.com/Olaverse-Labs/yellowmist/issues"
 
 [tool.setuptools.packages.find]
 include = ["yellowmist*"]
