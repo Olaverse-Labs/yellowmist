@@ -58,3 +58,38 @@ walks through the whole thing on a free Colab GPU in about 20 minutes.
 !!! tip "More text helps most"
     Going from 2M to 20M characters per language lifted one of our punctuation models by 7 points on average, and up
     to 15 for some languages.
+
+## Keeping your model private
+
+Your model does not have to be public, or on Hugging Face at all. `T.push_to_hub(...)` creates a **private** repo
+by default; pass `private=False` only when you want anyone to be able to use it.
+
+| Where your code runs | How to load a private model |
+|---|---|
+| Python (server, desktop, notebook) | A private Hub repo id works as is: the library uses your Hugging Face login (`huggingface-cli login` or the `HF_TOKEN` environment variable). |
+| Python, no Hugging Face | Save the model and point at the folder: `ym.register("punct", "./my-punct")`. Nothing is uploaded. |
+| Node (server) | A private Hub repo id with `HF_TOKEN` set, or `ym.configure({ hfToken })`. |
+| Browser or mobile app | Host the model's files yourself and pass their base URL (below). |
+
+!!! warning "Never put a Hugging Face token in a web page or app"
+    Anyone can read a token shipped to a browser or inside an app, and use it to read, or with a write token change,
+    everything in your account. For code that runs on users' devices, host the files instead.
+
+**Hosting the files yourself.** Upload the folder `model.save(...)` wrote, with its file names unchanged, to any
+web server, CDN or storage bucket, and use its address:
+
+```js
+await ym.register("punct", "https://cdn.example.com/my-punct");   // loads https://cdn.example.com/my-punct/<file>
+```
+
+The server must send the files with cross-origin access allowed (CORS, e.g. `Access-Control-Allow-Origin` for your
+site), as browsers block downloads from another site otherwise.
+
+To keep the files behind your own sign-in, give the library a `fetch` that adds your app's credentials for users who
+are already signed in, for example a short-lived token from your backend:
+
+```js
+ym.configure({
+  fetch: (url, init) => fetch(url, { ...init, headers: { ...init?.headers, Authorization: `Bearer ${sessionToken}` } }),
+});
+```
