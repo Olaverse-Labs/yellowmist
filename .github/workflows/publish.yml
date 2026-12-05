@@ -79,6 +79,8 @@ jobs:
     env:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       VERSION: ${{ needs.check.outputs.version }}
+      # npm only accepts provenance from public repositories: on while the repo is public, off while it is private
+      PROVENANCE: ${{ github.event.repository.private && '' || '--provenance' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -94,7 +96,7 @@ jobs:
         run: |
           npm ci && npm run build && npm test
           if npm view "yellowmist@$VERSION" version >/dev/null 2>&1; then echo "yellowmist@$VERSION already published"
-          else npm publish --provenance --access public; fi
+          else npm publish $PROVENANCE --access public; fi
       - name: yellowmist-tiptap
         working-directory: plugins/tiptap
         run: |
@@ -102,4 +104,4 @@ jobs:
           # the repo links the local package for development; the published plugin depends on the released one
           npm pkg set "dependencies.yellowmist=^$VERSION"
           if npm view "yellowmist-tiptap@$VERSION" version >/dev/null 2>&1; then echo "yellowmist-tiptap@$VERSION already published"
-          else npm publish --provenance --access public; fi
+          else npm publish $PROVENANCE --access public; fi
