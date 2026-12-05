@@ -1,7 +1,6 @@
-<div class="ov-hero">
-  <div class="ov-hero-badge">v0.1</div>
-  <h1 class="ov-hero-title">YellowMIST</h1>
-  <p class="ov-hero-sub">Tiny on-device text models for every language your users type. They run inside your app, in the browser or on the phone: no server, no API key, and the text never leaves the device.</p>
+<div class="ov-hero ov-hero--banner">
+  <img class="ov-hero-banner" src="assets/yellowmist-banner.png" alt="YellowMIST: tiny text models for every language your users type. They run inside your app: no server, and the text never leaves the device.">
+  <h1 class="ov-hero-title ov-sr">YellowMIST</h1>
   <div class="ov-hero-install">
     <span class="ov-hero-install-label">pip install yellowmist</span>
   </div>
