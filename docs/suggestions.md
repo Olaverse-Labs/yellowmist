@@ -57,4 +57,4 @@ Hausa, and a few percent for languages with little web text. Every model card li
 
 !!! warning "Beta"
     Good on written text, weaker on chat. Each suggestion runs the model several times, so in a browser call it from
-    a Web Worker; speed on phones has not been measured yet.
+    a Web Worker.

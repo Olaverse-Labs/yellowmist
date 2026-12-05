@@ -36,4 +36,4 @@ The task pages have the details:
 - [Suggestions](suggestions.md): beta; per-language results in the model cards.
 - [Autocorrect](autocorrect.md): beta; per-language modes and results in the model card.
 
-All scores are on held-out text the models never saw in training. Speed on phones has not been measured yet.
+All scores are on held-out text the models never saw in training.
