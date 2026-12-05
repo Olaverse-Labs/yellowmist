@@ -902,6 +902,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#keeping-your-model-private" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping your model private
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1086,6 +1097,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#keeping-your-model-private" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping your model private
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1146,6 +1168,52 @@ walks through the whole thing on a free Colab GPU in about 20 minutes.</p>
 <p>Going from 2M to 20M characters per language lifted one of our punctuation models by 7 points on average, and up
 to 15 for some languages.</p>
 </div>
+<h2 id="keeping-your-model-private">Keeping your model private<a class="headerlink" href="#keeping-your-model-private" title="Permanent link">&para;</a></h2>
+<p>Your model does not have to be public, or on Hugging Face at all. <code>T.push_to_hub(...)</code> creates a <strong>private</strong> repo
+by default; pass <code>private=False</code> only when you want anyone to be able to use it.</p>
+<table>
+<thead>
+<tr>
+<th>Where your code runs</th>
+<th>How to load a private model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python (server, desktop, notebook)</td>
+<td>A private Hub repo id works as is: the library uses your Hugging Face login (<code>huggingface-cli login</code> or the <code>HF_TOKEN</code> environment variable).</td>
+</tr>
+<tr>
+<td>Python, no Hugging Face</td>
+<td>Save the model and point at the folder: <code>ym.register("punct", "./my-punct")</code>. Nothing is uploaded.</td>
+</tr>
+<tr>
+<td>Node (server)</td>
+<td>A private Hub repo id with <code>HF_TOKEN</code> set, or <code>ym.configure({ hfToken })</code>.</td>
+</tr>
+<tr>
+<td>Browser or mobile app</td>
+<td>Host the model's files yourself and pass their base URL (below).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Never put a Hugging Face token in a web page or app</p>
+<p>Anyone can read a token shipped to a browser or inside an app, and use it to read, or with a write token change,
+everything in your account. For code that runs on users' devices, host the files instead.</p>
+</div>
+<p><strong>Hosting the files yourself.</strong> Upload the folder <code>model.save(...)</code> wrote, with its file names unchanged, to any
+web server, CDN or storage bucket, and use its address:</p>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s2">"punct"</span><span class="p">,</span><span class="w"> </span><span class="s2">"https://cdn.example.com/my-punct"</span><span class="p">);</span><span class="w">   </span><span class="c1">// loads https://cdn.example.com/my-punct/&lt;file&gt;</span>
+</code></pre></div>
+<p>The server must send the files with cross-origin access allowed (CORS, e.g. <code>Access-Control-Allow-Origin</code> for your
+site), as browsers block downloads from another site otherwise.</p>
+<p>To keep the files behind your own sign-in, give the library a <code>fetch</code> that adds your app's credentials for users who
+are already signed in, for example a short-lived token from your backend:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">ym</span><span class="p">.</span><span class="nx">configure</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">fetch</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="nx">init</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">init</span><span class="p">,</span><span class="w"> </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">init</span><span class="o">?</span><span class="p">.</span><span class="nx">headers</span><span class="p">,</span><span class="w"> </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">sessionToken</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}),</span>
+<span class="p">});</span>
+</code></pre></div>
 
 
 
