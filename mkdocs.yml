@@ -8,7 +8,7 @@ theme:
   name: material
   custom_dir: docs/overrides
   logo: assets/logo.png
-  favicon: assets/logo.png
+  favicon: assets/favicon.png
   font:
     text: IBM Plex Sans
     code: IBM Plex Mono
@@ -27,14 +27,14 @@ theme:
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: white
-      accent: deep purple
+      accent: amber
       toggle:
         icon: material/weather-sunny
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: black
-      accent: deep purple
+      accent: amber
       toggle:
         icon: material/weather-night
         name: Switch to light mode
