@@ -2094,7 +2094,7 @@
    "models": {
     "AMR": {
      "repo": "olaverse/YellowMIST-Glide-1.0-AMR",
-     "revision": "60bed8a5be6bd182164795de13b15ff1f35bca81",
+     "revision": "e88cdaa94b96503e2829d87fb9d02e194fc9ebcd",
      "languages": [
       "hat_Latn",
       "pap_Latn",
@@ -2753,7 +2753,7 @@
     "ell_Latn": "EU",
     "eml_Latn": "EU",
     "emp_Latn": "AMR",
-    "eng_Latn": "EU",
+    "eng_Latn": "AMR",
     "epo_Latn": "EU",
     "eus_Latn": "EU",
     "ewe_Latn": "WA",
