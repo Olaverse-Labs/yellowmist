@@ -928,6 +928,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#choosing-a-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a region
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-the-models-are-built" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1038,6 +1049,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#choosing-a-region" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a region
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-the-models-are-built" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1132,6 +1154,26 @@
 <p>Regions: WA (West Africa), ESA (Central, East and Southern Africa), AMR (Americas), AP (Asia-Pacific, Latin script),
 EU (Europe), AR (Arabic script), INN (North Indic), INS (South Indic), CY (Cyrillic), ET (Ethiopic), OA (Greek, Hebrew,
 Georgian, Armenian, Thaana and more) and SEA (Thai, Lao, Khmer, Burmese, Tibetan).</p>
+<h2 id="choosing-a-region">Choosing a region<a class="headerlink" href="#choosing-a-region" title="Permanent link">&para;</a></h2>
+<p>Many languages are in more than one regional model. English, for example, is in five: West Africa, Central, East
+and Southern Africa, the Americas, Asia-Pacific and Europe. The library serves each language from the region where it
+does best on our benchmarks (English suggestions come from the Americas model). You can choose another, for example
+the region your users write in, so the model also knows the languages they mix with English:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">suggest</span><span class="p">(</span><span class="s2">"I go see you for "</span><span class="p">,</span> <span class="s2">"eng_Latn"</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">"WA"</span><span class="p">)</span>     <span class="c1"># one call</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">prefer</span><span class="p">(</span><span class="s2">"eng_Latn"</span><span class="p">,</span> <span class="s2">"WA"</span><span class="p">)</span>                                  <span class="c1"># from now on, for every task whose WA model has English</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">prefer</span><span class="p">(</span><span class="s2">"eng_Latn"</span><span class="p">,</span> <span class="s2">"WA"</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">"glide"</span><span class="p">)</span>                    <span class="c1"># ... or for one task</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">prefer</span><span class="p">(</span><span class="s2">"eng_Latn"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>                                  <span class="c1"># back to the default</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">suggest</span><span class="p">(</span><span class="s2">"I go see you for "</span><span class="p">,</span><span class="w"> </span><span class="s2">"eng_Latn"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">region</span><span class="o">:</span><span class="w"> </span><span class="s2">"WA"</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">ym</span><span class="p">.</span><span class="nx">prefer</span><span class="p">(</span><span class="s2">"eng_Latn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"WA"</span><span class="p">);</span>
+<span class="nx">ym</span><span class="p">.</span><span class="nx">prefer</span><span class="p">(</span><span class="s2">"eng_Latn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"WA"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">task</span><span class="o">:</span><span class="w"> </span><span class="s2">"glide"</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">ym</span><span class="p">.</span><span class="nx">prefer</span><span class="p">(</span><span class="s2">"eng_Latn"</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+</code></pre></div>
+<p>Task names for <code>task</code>: <code>punct</code>, <code>switch</code>, <code>segment</code>, <code>glide</code> (suggestions) and <code>mend</code> (autocorrect).
+<code>ym.languages(task)</code> lists each task's languages, and a region that does not cover a language gives an error naming
+its default. A language served from another region uses that model's calibrated settings for it where there are
+some, and the model's defaults otherwise, so check the results on your own text. <code>model=</code> (your own model) wins
+over both.</p>
 <h2 id="how-the-models-are-built">How the models are built<a class="headerlink" href="#how-the-models-are-built" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Encoders:</strong> a 15M-parameter character model per region (the Dew hybrid: Gated DeltaNet and attention layers),

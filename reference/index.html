@@ -1193,6 +1193,11 @@ go in a final object (<code>{ langs, precision, model }</code>).</p>
 <td><code>"main"</code></td>
 <td>Hub revision of <code>model</code></td>
 </tr>
+<tr>
+<td><code>region</code></td>
+<td>the language's default</td>
+<td>a region code (<code>"WA"</code>, <code>"EU"</code>, ...) whose model should serve this call; see <a href="../models/#choosing-a-region">Choosing a region</a></td>
+</tr>
 </tbody>
 </table>
 <p>Task settings (each defaults to the language's calibrated value; see the task pages):</p>
@@ -1264,6 +1269,16 @@ bar on it.</p>
 <td><code>register(task, source, languages=None)</code></td>
 <td><code>register(task, source, { languages })</code></td>
 <td>use your own model for its languages</td>
+</tr>
+<tr>
+<td><code>prefer(lang, region, task=None)</code></td>
+<td><code>prefer(lang, region, { task })</code></td>
+<td>serve a language from another region from now on (<code>None</code>/<code>null</code> undoes it)</td>
+</tr>
+<tr>
+<td><code>preferences()</code></td>
+<td><code>preferences()</code></td>
+<td>the choices made with <code>prefer</code>: <code>{task: {lang: region}}</code></td>
 </tr>
 <tr>
 <td></td>
