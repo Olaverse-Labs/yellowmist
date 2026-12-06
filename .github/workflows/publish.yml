@@ -1,8 +1,9 @@
-# Publishes the YellowMIST libraries when a vX.Y.Z tag is pushed (or a GitHub release is published):
+# Publishes the YellowMIST libraries on every push to main, as 0.1.N where N is the number of commits on main
+# (so every commit gets its own, always higher, version), and when a vX.Y.Z tag is pushed (or a release published):
 #   yellowmist         -> PyPI   (python/)
 #   yellowmist         -> npm    (js/)
 #   yellowmist-tiptap  -> npm    (plugins/tiptap/)
-# The tag must match the version in all three packages. Each publish skips a version that is already out, so a
+# A tag must match the version in all three packages. Each publish skips a version that is already out, so a
 # failed run can simply be re-run.
 #
 # One-time setup
@@ -13,17 +14,22 @@
 #         granular token with publish rights as the repo secret NPM_TOKEN. After the first release, add
 #         Olaverse-Labs/yellowmist + publish.yml as trusted publisher on both packages and delete the secret.
 #
-# Release:  bump the version in python/pyproject.toml, python/yellowmist/__init__.py, js/package.json and
-#           plugins/tiptap/package.json, commit, then  git tag v0.1.0 && git push origin v0.1.0
+# Release:  push to main. The version files in the repo stay at the last tagged version; the build stamps 0.1.N
+#           (.github/scripts/set_version.py). For a new minor/major line, bump the files and push a vX.Y.0 tag.
 
 name: Publish
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   release:
     types: [published]
   workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -32,6 +38,8 @@ jobs:
       version: ${{ steps.v.outputs.version }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the commit count is the patch number
       - id: v
         name: Versions must match the tag
         run: |
@@ -43,6 +51,10 @@ jobs:
           [ "$py" = "$init" ] && [ "$py" = "$js" ] && [ "$py" = "$tt" ] || { echo "::error::package versions differ"; exit 1; }
           ref="${GITHUB_REF_NAME#v}"
           if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "$ref" != "$py" ]; then echo "::error::tag v$ref does not match version $py"; exit 1; fi
+          if [ "${GITHUB_REF_TYPE}" = "branch" ]; then
+            py="${py%.*}.$(git rev-list --count HEAD)"
+          fi
+          echo "publishing $py"
           echo "version=$py" >> "$GITHUB_OUTPUT"
 
   pypi:
@@ -57,6 +69,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Stamp the version
+        run: python3 .github/scripts/set_version.py "${{ needs.check.outputs.version }}"
       - name: Test, then build sdist and wheel
         working-directory: python
         run: |
@@ -87,6 +101,8 @@ jobs:
         with:
           node-version: "lts/*"
           registry-url: "https://registry.npmjs.org"
+      - name: Stamp the version
+        run: python3 .github/scripts/set_version.py "$VERSION"
       - name: npm with trusted publishing support
         run: npm install -g npm@latest
       - name: Token (first release only)
