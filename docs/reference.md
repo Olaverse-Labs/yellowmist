@@ -21,6 +21,7 @@ Every task also takes:
 | `precision` | `"auto"` | `"auto"`, `"int8"` or `"fp32"` |
 | `model` | built-in | your own model: Hub repo id, local folder (Python) or base URL (JavaScript) |
 | `revision` | `"main"` | Hub revision of `model` |
+| `region` | the language's default | a region code (`"WA"`, `"EU"`, ...) whose model should serve this call; see [Choosing a region](models.md#choosing-a-region) |
 
 Task settings (each defaults to the language's calibrated value; see the task pages):
 
@@ -44,6 +45,8 @@ bar on it.
 | `suggest_settings(lang)` | `suggestSettings(lang)` | the calibrated suggestion settings for a language |
 | `preload(task, lang=..., region=..., model=...)` | `preload(task, { lang, region, model })` | download and load ahead of time |
 | `register(task, source, languages=None)` | `register(task, source, { languages })` | use your own model for its languages |
+| `prefer(lang, region, task=None)` | `prefer(lang, region, { task })` | serve a language from another region from now on (`None`/`null` undoes it) |
+| `preferences()` | `preferences()` | the choices made with `prefer`: `{task: {lang: region}}` |
 | | `configure({ ort, host, store, fetch })` | runtime options |
 
 ## Command line

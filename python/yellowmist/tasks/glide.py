@@ -122,7 +122,7 @@ _UNSET = object()
 
 def suggest(text: str, lang: str, precision: str = "auto", model: str | None = None, revision: str = "main", *,
             cutoff: float | None = None, bigram_cutoff=_UNSET, min_chars: int | None = None,
-            eagerness: float | None = None) -> Suggestion:
+            eagerness: float | None = None, region: str | None = None) -> Suggestion:
     """What to suggest after `text` (the text typed so far, cursor at the end), in language `lang`.
     Returns Suggestion("", "", 0.0) when nothing is confident enough to show.
 
@@ -130,8 +130,9 @@ def suggest(text: str, lang: str, precision: str = "auto", model: str | None = N
       eagerness      one knob, 0-1: 0.5 = calibrated, higher = more suggestions, lower = fewer
       cutoff         Glide's confidence cutoff, 0-1 (higher: fewer, safer suggestions)
       bigram_cutoff  the word-list fallback's cutoff, 0-1; None turns the fallback off
-      min_chars      shortest suggestion worth showing, in characters"""
-    g = _load(M.pick("glide", lang, model, revision), precision)
+      min_chars      shortest suggestion worth showing, in characters
+      region         a region code (e.g. "WA") to use instead of the language's default (see yellowmist.prefer)"""
+    g = _load(M.pick("glide", lang, model, revision, region), precision)
     s = g.settings(lang)
     if eagerness is not None:
         s = E.glide_settings(s, eagerness)
@@ -153,7 +154,7 @@ def suggest(text: str, lang: str, precision: str = "auto", model: str | None = N
     return Suggestion("", "", 0.0)
 
 
-def settings(lang: str, model: str | None = None, revision: str = "main") -> dict:
+def settings(lang: str, model: str | None = None, revision: str = "main", region: str | None = None) -> dict:
     """The calibrated settings `suggest` uses for `lang` (glide_cutoff, bigram_cutoff, min_chars, ...)."""
-    g = _load(M.pick("glide", lang, model, revision), "auto")
+    g = _load(M.pick("glide", lang, model, revision, region), "auto")
     return g.settings(lang)

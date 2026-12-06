@@ -6,7 +6,7 @@ import { cps, nfc, piecesAtSpaces } from "../text.js";
 /** Split text into words. lang: "tha_Thai", "lao_Laoo", "khm_Khmr" or "mya_Mymr". Thai keeps its spaces as word
  * breaks; for the other scripts spaces are removed first, as in training. */
 export async function segment(text: string, lang: string, opts: ModelOptions = {}): Promise<string[]> {
-  const m = await load(pick("segment", lang, opts.model, opts.revision), opts.precision ?? "auto");
+  const m = await load(pick("segment", lang, opts.model, opts.revision, opts.region), opts.precision ?? "auto");
   let t = nfc(text);
   if (lang !== "tha_Thai") t = t.replace(/ /g, "");
   if (!t.trim()) return [];

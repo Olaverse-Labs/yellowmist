@@ -15,6 +15,33 @@ Regions: WA (West Africa), ESA (Central, East and Southern Africa), AMR (America
 EU (Europe), AR (Arabic script), INN (North Indic), INS (South Indic), CY (Cyrillic), ET (Ethiopic), OA (Greek, Hebrew,
 Georgian, Armenian, Thaana and more) and SEA (Thai, Lao, Khmer, Burmese, Tibetan).
 
+## Choosing a region
+
+Many languages are in more than one regional model. English, for example, is in five: West Africa, Central, East
+and Southern Africa, the Americas, Asia-Pacific and Europe. The library serves each language from the region where it
+does best on our benchmarks (English suggestions come from the Americas model). You can choose another, for example
+the region your users write in, so the model also knows the languages they mix with English:
+
+```python
+ym.suggest("I go see you for ", "eng_Latn", region="WA")     # one call
+ym.prefer("eng_Latn", "WA")                                  # from now on, for every task whose WA model has English
+ym.prefer("eng_Latn", "WA", task="glide")                    # ... or for one task
+ym.prefer("eng_Latn", None)                                  # back to the default
+```
+
+```js
+await ym.suggest("I go see you for ", "eng_Latn", { region: "WA" });
+ym.prefer("eng_Latn", "WA");
+ym.prefer("eng_Latn", "WA", { task: "glide" });
+ym.prefer("eng_Latn", null);
+```
+
+Task names for `task`: `punct`, `switch`, `segment`, `glide` (suggestions) and `mend` (autocorrect).
+`ym.languages(task)` lists each task's languages, and a region that does not cover a language gives an error naming
+its default. A language served from another region uses that model's calibrated settings for it where there are
+some, and the model's defaults otherwise, so check the results on your own text. `model=` (your own model) wins
+over both.
+
 ## How the models are built
 
 - **Encoders:** a 15M-parameter character model per region (the Dew hybrid: Gated DeltaNet and attention layers),

@@ -29,7 +29,7 @@ export function wordCase(p: string[], up: boolean[]): boolean[] {
 }
 
 export async function punct(text: string, lang: string, opts: ModelOptions = {}): Promise<string> {
-  const m = await load(pick("punct", lang, opts.model, opts.revision), opts.precision ?? "auto");
+  const m = await load(pick("punct", lang, opts.model, opts.revision, opts.region), opts.precision ?? "auto");
   if (!m.extra.punct) m.extra.punct = await fetchJson(m.ref, "punct.json");
   const meta = m.extra.punct;
   const pm = punctMap(lang);

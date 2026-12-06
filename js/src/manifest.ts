@@ -40,9 +40,52 @@ function suggest(t: string, lang: string): string {
     `see languages("${t}").` + (near.length ? ` Did you mean one of: ${near.join(", ")}?` : "");
 }
 
-/** The model that serves `lang` for task `t` (the region where that language has the most training text). */
+const preferred = new Map<string, string>();       // "task\u0000lang" -> region chosen with prefer()
+const key = (t: string, lang: string) => `${t}\u0000${lang}`;
+
+/**
+ * Serve `lang` from `region` from now on, instead of its default region (e.g. prefer("eng_Latn", "WA")).
+ * `task`: only this task; default every task with a `region` model that covers `lang`. `region` null goes back
+ * to the default. Returns the tasks it applies to. A language served from another region uses that model's
+ * settings for it, or the model's defaults where it has none.
+ */
+export function prefer(lang: string, region: string | null, opts: { task?: string } = {}): string[] {
+  const names = opts.task ? [opts.task] : Object.keys(current.tasks ?? {});
+  if (region === null) { for (const t of names) preferred.delete(key(t, lang)); return names; }
+  const done: string[] = [];
+  for (const t of names) {
+    const m = task(t).models[region];
+    if (m && m.languages.includes(lang)) { preferred.set(key(t, lang), region); done.push(t); }
+    else if (opts.task) {
+      ref(t, region);                                   // unknown region: says which ones exist
+      throw new YellowMistError(`the ${t} model for region "${region}" does not cover "${lang}"`);
+    }
+  }
+  if (!done.length) throw new YellowMistError(`no model for region "${region}" covers "${lang}"`);
+  return done;
+}
+
+/** The choices made with prefer(): {task: {lang: region}}. */
+export function preferences(): Record<string, Record<string, string>> {
+  const out: Record<string, Record<string, string>> = {};
+  for (const [k, r] of preferred) { const [t, l] = k.split("\u0000"); (out[t] ??= {})[l] = r; }
+  return out;
+}
+
+function home(t: string, lang: string): string | undefined { return preferred.get(key(t, lang)) ?? task(t).home[lang]; }
+
+/** The `region` model for task `t`, checked to cover `lang`. */
+export function forRegion(t: string, lang: string, region: string): ModelRef {
+  const r = ref(t, region);
+  if (!r.languages.includes(lang)) {
+    throw new YellowMistError(`the ${t} model for region "${region}" does not cover "${lang}"; its default region is "${task(t).home[lang]}"`);
+  }
+  return r;
+}
+
+/** The model that serves `lang` for task `t`: the region chosen with prefer(), else the region where that language does best. */
 export function forLanguage(t: string, lang: string): ModelRef {
-  const region = task(t).home[lang];
+  const region = home(t, lang);
   if (!region) throw new YellowMistError(suggest(t, lang));
   return ref(t, region);
 }
@@ -51,7 +94,7 @@ export function forLanguage(t: string, lang: string): ModelRef {
 export function forLanguages(t: string, langs: string[]): ModelRef {
   const x = task(t);
   for (const l of langs) if (!x.home[l]) throw new YellowMistError(suggest(t, l));
-  const pref = [...langs.filter(l => !l.startsWith("eng_")).map(l => x.home[l]), ...langs.map(l => x.home[l])];
+  const pref = [...langs.filter(l => !l.startsWith("eng_")).map(l => home(t, l)!), ...langs.map(l => home(t, l)!)];
   for (const region of new Set(pref)) {
     const have = new Set(x.models[region].languages);
     if (langs.every(l => have.has(l))) return ref(t, region);
@@ -75,8 +118,9 @@ export function customRef(t: string, model: string, revision = "main"): ModelRef
   return { task: t, region: "CUSTOM", repo: model, revision, languages: [], stability: "custom" };
 }
 
-export function pick(t: string, lang: string, model?: string, revision?: string): ModelRef {
-  return model ? customRef(t, model, revision) : forLanguage(t, lang);
+export function pick(t: string, lang: string, model?: string, revision?: string, region?: string): ModelRef {
+  if (model) return customRef(t, model, revision);
+  return region ? forRegion(t, lang, region) : forLanguage(t, lang);
 }
 
 /** Use your own model (e.g. one made with yellowmist.train) for `t`'s languages, ahead of the built-in models. */
@@ -85,6 +129,6 @@ export function registerModel(t: string, source: string, languages: string[], re
   const x = (current.tasks[t] ??= { stability: "custom", models: {}, home: {} });
   const region = `CUSTOM${Object.keys(x.models).filter(k => k.startsWith("CUSTOM")).length + 1}`;
   x.models[region] = { repo: source, revision, languages };
-  for (const l of languages) x.home[l] = region;
+  for (const l of languages) { x.home[l] = region; preferred.delete(key(t, l)); }   // the newest choice wins
   return ref(t, region);
 }

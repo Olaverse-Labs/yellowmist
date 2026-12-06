@@ -11,7 +11,7 @@ export function setMendOrt(o: any) { ortImpl = o; }
 const cache = new Map<string, Promise<MendModel>>();
 
 async function model(lang: string, precision: Precision, opts: ModelOptions = {}): Promise<MendModel> {
-  const r = pick("mend", lang, opts.model, opts.revision);
+  const r = pick("mend", lang, opts.model, opts.revision, opts.region);
   const key = `${r.repo}:${precision}`;
   let p = cache.get(key);
   if (!p) {

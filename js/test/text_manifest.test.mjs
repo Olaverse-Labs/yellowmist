@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { piecesAtSpaces, wordGroups, punctMap, mainScript, squash } from "../dist/text.js";
-import { setManifest, forLanguage, forLanguages, forText, YellowMistError } from "../dist/manifest.js";
+import { setManifest, forLanguage, forLanguages, forText, pick, prefer, preferences, YellowMistError } from "../dist/manifest.js";
 import { wordCase } from "../dist/tasks/punct.js";
 import { glideSettings, mendSettings } from "../dist/eager.js";
 
@@ -46,6 +46,21 @@ test("region from script", () => {
   assert.throws(() => forText("switch", "Niko busy sana leo"), YellowMistError);
 });
 
+test("region for one call, and prefer", () => {
+  assert.equal(forLanguage("switch", "eng_Latn").region, "EU");
+  assert.equal(pick("switch", "eng_Latn", undefined, undefined, "AP").region, "AP");
+  assert.throws(() => pick("switch", "spa_Latn", undefined, undefined, "AP"), /does not cover/);
+  assert.throws(() => pick("switch", "eng_Latn", undefined, undefined, "XX"), /available/);
+  assert.deepEqual(prefer("eng_Latn", "AP"), ["switch"]);
+  assert.equal(forLanguage("switch", "eng_Latn").region, "AP");
+  assert.deepEqual(preferences(), { switch: { eng_Latn: "AP" } });
+  assert.equal(forLanguages("switch", ["eng_Latn", "spa_Latn"]).region, "EU");
+  assert.equal(pick("switch", "eng_Latn", "you/m").region, "CUSTOM");
+  prefer("eng_Latn", null);
+  assert.equal(forLanguage("switch", "eng_Latn").region, "EU");
+  assert.throws(() => prefer("yor_Latn", "AP", { task: "switch" }), /does not cover/);
+  assert.throws(() => prefer("yor_Latn", "CY"), /no model/);
+});
 test("word case: lowercase, Capitalised or ALL CAPS per word", () => {
   const p = Array.from("hello nasa jean-pierre i");
   const up = (s) => Array.from(s).map((c) => c === "1");

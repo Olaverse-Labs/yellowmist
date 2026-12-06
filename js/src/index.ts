@@ -12,7 +12,7 @@
  * in Node). Everything runs locally with ONNX Runtime; no text leaves the device.
  */
 import { config, type Config } from "./hub.js";
-import { YellowMistError, customRef, forLanguage, languages, manifest, ref, registerModel, setManifest } from "./manifest.js";
+import { YellowMistError, customRef, forLanguage, languages, manifest, prefer, preferences, ref, registerModel, setManifest } from "./manifest.js";
 import { fetchJson } from "./hub.js";
 import type { ModelOptions } from "./options.js";
 import { load, setOrt, type Precision } from "./runtime.js";
@@ -70,5 +70,5 @@ export async function register(task: string, source: string, opts: { languages?:
   return langs!;
 }
 
-export { punct, segment, switchLangs, switchLangs as switch, suggest, suggestSettings, mend, flag, languages, YellowMistError };
+export { punct, segment, switchLangs, switchLangs as switch, suggest, suggestSettings, mend, flag, languages, prefer, preferences, YellowMistError };
 export type { Word, SwitchOptions, Precision, Config, Suggestion, SuggestOptions, MendResult, MendOptions, ModelOptions };

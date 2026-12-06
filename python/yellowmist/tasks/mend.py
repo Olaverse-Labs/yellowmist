@@ -14,8 +14,8 @@ def _load(ref, precision: str) -> MendModel:
     return MendModel(lambda f: fetch(ref, f), precision)
 
 
-def _model(lang: str, precision: str, model: str | None = None, revision: str = "main") -> MendModel:
-    return _load(M.pick("mend", lang, model, revision), precision)
+def _model(lang: str, precision: str, model: str | None = None, revision: str = "main", region: str | None = None) -> MendModel:
+    return _load(M.pick("mend", lang, model, revision, region), precision)
 
 
 def _over(mode, threshold, margin, restore_confidence, eagerness=None) -> dict:
@@ -26,7 +26,7 @@ def _over(mode, threshold, margin, restore_confidence, eagerness=None) -> dict:
 
 def mend(text: str, lang: str, restore: bool = True, precision: str = "auto", model: str | None = None, revision: str = "main",
          *, mode: str | None = None, threshold: float | None = None, margin: float | None = None,
-         restore_confidence: float | None = None, eagerness: float | None = None) -> MendResult:
+         restore_confidence: float | None = None, eagerness: float | None = None, region: str | None = None) -> MendResult:
     """Fix typos and real-word errors, and put back missing tone marks and accents.
 
     Returns MendResult(text, suggestion, mode). `suggestion` is the corrected text. `text` is what to show:
@@ -40,7 +40,7 @@ def mend(text: str, lang: str, restore: bool = True, precision: str = "auto", mo
       threshold           how sure the model must be that a word is wrong before trying to fix it, 0-1
       margin              how much better a fix must score than the typed word (higher: fewer, safer changes)
       restore_confidence  how sure the model must be before adding a tone mark or accent, 0-1"""
-    m = _model(lang, precision, model, revision)
+    m = _model(lang, precision, model, revision, region)
     over = _over(mode, threshold, margin, restore_confidence, eagerness)
     mode = m.settings(lang, over)["mode"]
     pieces = pieces_at_spaces(" ".join(nfc(text).split(" ")), m.L - 6)
@@ -49,10 +49,10 @@ def mend(text: str, lang: str, restore: bool = True, precision: str = "auto", mo
 
 
 def flag(text: str, lang: str, precision: str = "auto", model: str | None = None, revision: str = "main", *,
-         threshold: float | None = None, eagerness: float | None = None) -> list[tuple[str, bool]]:
+         threshold: float | None = None, eagerness: float | None = None, region: str | None = None) -> list[tuple[str, bool]]:
     """Spell-check view: every whitespace word with True where the model thinks it is wrong (`threshold`: how sure
     it must be, 0-1; default calibrated)."""
-    m = _model(lang, precision, model, revision)
+    m = _model(lang, precision, model, revision, region)
     out = []
     for p in pieces_at_spaces(" ".join(nfc(text).split(" ")), m.L - 6):
         out += list(zip(p.split(" "), m.flag(p, lang, {"tau": threshold, "eagerness": eagerness})))

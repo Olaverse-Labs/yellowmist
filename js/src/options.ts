@@ -6,4 +6,6 @@ export interface ModelOptions {
   model?: string;
   /** Hub revision (branch, tag or commit) of `model`; default "main" */
   revision?: string;
+  /** a region code (e.g. "WA") to use instead of the language's default region (see prefer) */
+  region?: string;
 }

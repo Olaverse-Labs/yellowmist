@@ -6,6 +6,7 @@
     ym.segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai")              # word boundaries
     ym.suggest("Nitakupigia simu bada", "swh_Latn")                  # next-word / phrase suggestion (beta)
     ym.mend("Mo fe lo si oja", "yor_Latn").suggestion                 # autocorrect + tone marks (beta)
+    ym.prefer("eng_Latn", "WA")                                      # serve a language from another region
 
 Models download from the Hugging Face Hub on first use and are cached (set YELLOWMIST_CACHE to choose where;
 HF_HUB_OFFLINE=1 to run offline afterwards). Everything runs locally with onnxruntime; no text leaves the machine.
@@ -13,7 +14,7 @@ Languages are FLORES-style labels: three-letter language code + script, e.g. "sw
 """
 from __future__ import annotations
 
-from .manifest import YellowMistError, languages, register
+from .manifest import YellowMistError, languages, prefer, preferences, register
 from .manifest import manifest as _manifest   # keep yellowmist.manifest = the module
 from .runtime import load
 from .tasks.punct import punct
@@ -25,7 +26,7 @@ from .tasks.mend import flag, mend
 from .mend.system import MendResult
 
 __version__ = "0.1.0"
-__all__ = ["punct", "switch", "segment", "suggest", "suggest_settings", "mend", "flag", "Word", "Suggestion", "MendResult", "languages", "register", "preload", "tasks", "YellowMistError", "__version__"]
+__all__ = ["punct", "switch", "segment", "suggest", "suggest_settings", "mend", "flag", "Word", "Suggestion", "MendResult", "languages", "register", "prefer", "preferences", "preload", "tasks", "YellowMistError", "__version__"]
 
 
 def tasks() -> dict:

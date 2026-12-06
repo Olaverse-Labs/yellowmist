@@ -22,7 +22,9 @@ def fake_manifest(tmp_path, monkeypatch):
     p.write_text(json.dumps(FAKE))
     monkeypatch.setenv("YELLOWMIST_MANIFEST", str(p))
     M.manifest.cache_clear()
+    M._PREFER.clear()
     yield
+    M._PREFER.clear()
     M.manifest.cache_clear()
 
 
@@ -83,6 +85,26 @@ def test_model_override_and_register(tmp_path):
     ref = M.register("switch", str(d))
     assert ref.region.startswith("CUSTOM") and set(ref.languages) == {"yor_Latn", "eng_Latn"}
     assert M.for_languages("switch", ["yor_Latn", "eng_Latn"]).repo == str(d)
+
+
+def test_region_and_prefer():
+    assert M.for_language("switch", "eng_Latn").region == "EU"
+    assert M.pick("switch", "eng_Latn", None, region="AP").region == "AP"          # one call
+    with pytest.raises(M.YellowMistError, match="does not cover"):
+        M.pick("switch", "spa_Latn", None, region="AP")
+    with pytest.raises(M.YellowMistError, match="available"):
+        M.pick("switch", "eng_Latn", None, region="XX")
+    assert M.prefer("eng_Latn", "AP") == ["switch"]                                # every task whose AP model has it
+    assert M.for_language("switch", "eng_Latn").region == "AP"
+    assert M.preferences() == {"switch": {"eng_Latn": "AP"}}
+    assert M.for_languages("switch", ["eng_Latn", "spa_Latn"]).region == "EU"      # still needs a shared model
+    assert M.pick("switch", "eng_Latn", "you/m").region == "CUSTOM"                 # model= still wins
+    M.prefer("eng_Latn", None)
+    assert M.for_language("switch", "eng_Latn").region == "EU"
+    with pytest.raises(M.YellowMistError, match="does not cover"):
+        M.prefer("yor_Latn", "AP", task="switch")
+    with pytest.raises(M.YellowMistError, match="no model"):
+        M.prefer("yor_Latn", "CY")
 
 
 def test_word_case():

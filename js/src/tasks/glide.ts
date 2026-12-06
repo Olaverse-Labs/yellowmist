@@ -133,7 +133,7 @@ export interface SuggestOptions extends ModelOptions {
 
 /** @internal for parity checks */
 export async function load(lang: string, opts: ModelOptions): Promise<Glide> {
-  const r = pick("glide", lang, opts.model, opts.revision);
+  const r = pick("glide", lang, opts.model, opts.revision, opts.region);
   const key = `${r.repo}@${r.revision}:${opts.precision ?? "auto"}`;
   let p = cache.get(key);
   if (!p) { p = Glide.load(r, opts.precision ?? "auto"); cache.set(key, p); p.catch(() => cache.delete(key)); }

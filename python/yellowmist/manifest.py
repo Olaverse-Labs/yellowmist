@@ -62,9 +62,61 @@ def _suggest(task: str, lang: str) -> str:
             f"'hin_Deva'; see yellowmist.languages({task!r}).{hint}")
 
 
+_PREFER: dict[tuple[str, str], str] = {}      # (task, lang) -> region chosen with prefer()
+
+
+def prefer(lang: str, region: str | None, task: str | None = None) -> list[str]:
+    """Serve `lang` from `region` from now on, instead of its default region (e.g. prefer("eng_Latn", "WA")).
+
+    task:   only this task ("punct", "switch", "glide", "mend", "segment"); default every task with a `region`
+            model that covers `lang`.
+    region: None goes back to the default region.
+    Returns the tasks it applies to. A language served from another region uses that model's settings for it,
+    or the model's defaults where it has none."""
+    names = [task] if task else list(manifest()["tasks"])
+    if region is None:
+        for t in names:
+            _PREFER.pop((t, lang), None)
+        return names
+    done = []
+    for t in names:
+        m = _task(t)["models"].get(region)
+        if m is not None and lang in m["languages"]:
+            _PREFER[(t, lang)] = region
+            done.append(t)
+        elif task:
+            ref(t, region)                                  # unknown region: says which ones exist
+            raise YellowMistError(f"the {t} model for region {region!r} does not cover {lang!r}")
+    if not done:
+        raise YellowMistError(f"no model for region {region!r} covers {lang!r}")
+    return done
+
+
+def preferences() -> dict:
+    """The choices made with prefer(): {task: {lang: region}}."""
+    out: dict = {}
+    for (t, l), r in _PREFER.items():
+        out.setdefault(t, {})[l] = r
+    return out
+
+
+def _home(task: str, lang: str) -> str | None:
+    return _PREFER.get((task, lang)) or _task(task)["home"].get(lang)
+
+
+def for_region(task: str, lang: str, region: str) -> ModelRef:
+    """The `region` model for `task`, checked to cover `lang`."""
+    r = ref(task, region)
+    if lang not in r.languages:
+        raise YellowMistError(f"the {task} model for region {region!r} does not cover {lang!r}; "
+                              f"its default region is {_task(task)['home'].get(lang)!r}")
+    return r
+
+
 def for_language(task: str, lang: str) -> ModelRef:
-    """The model that serves `lang` for `task` (the region where that language has the most training text)."""
-    region = _task(task)["home"].get(lang)
+    """The model that serves `lang` for `task`: the region chosen with prefer(), else the region where that
+    language does best."""
+    region = _home(task, lang)
     if region is None:
         raise YellowMistError(_suggest(task, lang))
     return ref(task, region)
@@ -76,7 +128,7 @@ def for_languages(task: str, langs: list[str]) -> ModelRef:
     for l in langs:
         if l not in t["home"]:
             raise YellowMistError(_suggest(task, l))
-    pref = [t["home"][l] for l in langs if not l.startswith("eng_")] + [t["home"][l] for l in langs]
+    pref = [_home(task, l) for l in langs if not l.startswith("eng_")] + [_home(task, l) for l in langs]
     for region in dict.fromkeys(pref):
         if set(langs) <= set(t["models"][region]["languages"]):
             return ref(task, region)
@@ -119,6 +171,7 @@ def register(task: str, source: str, languages: list[str] | None = None, revisio
     t["models"][region] = {"repo": source, "revision": revision, "languages": list(languages)}
     for l in languages:
         t["home"][l] = region
+        _PREFER.pop((task, l), None)               # the newest choice wins
     return ref(task, region)
 
 
@@ -127,5 +180,7 @@ def custom_ref(task: str, model: str, revision: str = "main") -> ModelRef:
     return ModelRef(task, "CUSTOM", model, revision, (), "custom")
 
 
-def pick(task: str, lang: str | None, model: str | None, revision: str = "main") -> ModelRef:
-    return custom_ref(task, model, revision) if model else for_language(task, lang)
+def pick(task: str, lang: str | None, model: str | None, revision: str = "main", region: str | None = None) -> ModelRef:
+    if model:
+        return custom_ref(task, model, revision)
+    return for_region(task, lang, region) if region else for_language(task, lang)

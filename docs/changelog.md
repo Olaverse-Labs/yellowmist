@@ -1,6 +1,18 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+Every change to the main branch is released as `0.1.N` on PyPI and npm.
+
+## 0.1.23 and later
+
+- `region=` on every task, and `prefer(lang, region)` to serve a language from another region from now on
+  ([Choosing a region](models.md#choosing-a-region)).
+
+## 0.1.22
+
+- English suggestions come from the Americas model, with settings tuned on it: 38% of keystrokes saved on typed
+  English and 12% on chat messages in our benchmark, up from 22% and 3% with the Europe model.
+
+## 0.1.0
 
 First release.
 
