@@ -1148,6 +1148,9 @@
   <div class="ov-hero-install">
     <span class="ov-hero-install-label">npm install yellowmist</span>
   </div>
+  <div class="ov-hero-install">
+    <span class="ov-hero-install-label">cargo add yellowmist</span>
+  </div>
   <div class="ov-hero-links">
     <a href="getting-started/" class="md-button md-button--primary">Get started</a>
     <a href="models/" class="md-button">Models and benchmarks</a>
@@ -1202,7 +1205,7 @@
 <p>Each model is about 16 MB, downloads the first time you use it, and runs on an ordinary CPU.</p>
 <hr />
 <h2 id="try-it">Try it<a class="headerlink" href="#try-it" title="Permanent link">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">JavaScript</label><label for="__tabbed_1_3">Command line</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">JavaScript</label><label for="__tabbed_1_3">Rust</label><label for="__tabbed_1_4">Command line</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">yellowmist</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ym</span>
@@ -1222,6 +1225,12 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">yellowmist</span><span class="p">::</span><span class="n">punct</span><span class="p">(</span><span class="s">"e kaaro bawo ni ise ati ebi re"</span><span class="p">,</span><span class="w"> </span><span class="s">"yor_Latn"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="n">yellowmist</span><span class="p">::</span><span class="n">switch_langs</span><span class="p">(</span><span class="s">"Yaar aaj office mein bahut meetings thi"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="s">"hin_Latn"</span><span class="p">,</span><span class="w"> </span><span class="s">"eng_Latn"</span><span class="p">])</span><span class="o">?</span><span class="p">;</span>
+<span class="n">yellowmist</span><span class="p">::</span><span class="n">segment</span><span class="p">(</span><span class="s">"ภาษาไทยไม่มีช่องว่างระหว่างคำ"</span><span class="p">,</span><span class="w"> </span><span class="s">"tha_Thai"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>yellowmist<span class="w"> </span>punct<span class="w"> </span><span class="s2">"sannu da zuwa yaya aiki"</span><span class="w"> </span>--lang<span class="w"> </span>hau_Latn
 yellowmist<span class="w"> </span>switch<span class="w"> </span><span class="s2">"Niko busy sana leo"</span><span class="w"> </span>--langs<span class="w"> </span>swh_Latn,eng_Latn
 </code></pre></div>
@@ -1234,8 +1243,8 @@ yellowmist<span class="w"> </span>switch<span class="w"> </span><span class="s2"
 <li><strong>Every language, not just the big ones.</strong> Hundreds of languages across Africa, Asia, the Americas, Europe and the
   Pacific, grouped into 12 regions so an app downloads only what its users need.</li>
 <li><strong>On the device.</strong> ONNX models of about 16 MB (int8). Private by design, free at runtime, and they work offline.</li>
-<li><strong>Everywhere you write code.</strong> The same API in Python and JavaScript (browser and Node), plus an editor plugin for
-  TipTap and ProseMirror.</li>
+<li><strong>Everywhere you write code.</strong> The same models and results in Python, JavaScript (browser and Node) and Rust,
+  plus an editor plugin for TipTap and ProseMirror.</li>
 <li><strong>Honest numbers.</strong> Every model card reports its results on held-out text, including where it is weak, and how it
   compares with a much larger model.</li>
 <li><strong>Make it yours.</strong> Fine-tune the YellowMIST models on your own text with <a href="notebook/">one notebook</a>, and use the
