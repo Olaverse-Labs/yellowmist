@@ -15,13 +15,13 @@ import { config, type Config } from "./hub.js";
 import { YellowMistError, customRef, forLanguage, languages, manifest, prefer, preferences, ref, registerModel, setManifest } from "./manifest.js";
 import { fetchJson } from "./hub.js";
 import type { ModelOptions } from "./options.js";
-import { load, setOrt, type Precision } from "./runtime.js";
+import { load, setOrt, unloadModels, type Precision } from "./runtime.js";
 import { punct } from "./tasks/punct.js";
 import { segment } from "./tasks/segment.js";
 import { switchLangs, type SwitchOptions, type Word } from "./tasks/switch.js";
-import { setGlideOrt, suggest, suggestSettings, type Suggestion, type SuggestOptions } from "./tasks/glide.js";
-import { flag, mend, setMendOrt, type MendOptions } from "./tasks/mend.js";
-import type { MendResult } from "./mend/system.js";
+import { setGlideOrt, suggest, suggestSettings, unloadGlide, type Suggestion, type SuggestOptions } from "./tasks/glide.js";
+import { apply, check, flag, ignore, ignored, mend, setMendOrt, unignore, unloadMend, type CheckOptions, type Fix, type MendOptions } from "./tasks/mend.js";
+import type { Kind, MendResult } from "./mend/system.js";
 
 export const version = "0.1.0";
 
@@ -70,5 +70,10 @@ export async function register(task: string, source: string, opts: { languages?:
   return langs!;
 }
 
-export { punct, segment, switchLangs, switchLangs as switch, suggest, suggestSettings, mend, flag, languages, prefer, preferences, YellowMistError };
-export type { Word, SwitchOptions, Precision, Config, Suggestion, SuggestOptions, MendResult, MendOptions, ModelOptions };
+/** Free every loaded model (they load again on the next call). */
+export async function unload(): Promise<void> {
+  await Promise.all([unloadModels(), unloadGlide(), unloadMend()]);
+}
+
+export { punct, segment, switchLangs, switchLangs as switch, suggest, suggestSettings, mend, flag, check, apply, ignore, unignore, ignored, languages, prefer, preferences, YellowMistError };
+export type { Word, SwitchOptions, Precision, Config, Suggestion, SuggestOptions, MendResult, MendOptions, CheckOptions, Fix, Kind, ModelOptions };

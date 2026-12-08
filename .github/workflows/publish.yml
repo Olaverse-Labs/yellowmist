@@ -3,7 +3,8 @@
 #   yellowmist         -> PyPI   (python/)
 #   yellowmist         -> npm    (js/)
 #   yellowmist-tiptap  -> npm    (plugins/tiptap/)
-# A tag must match the version in all three packages. Each publish skips a version that is already out, so a
+#   yellowmist         -> crates.io (rust/)
+# A tag must match the version in all four packages. Each publish skips a version that is already out, so a
 # failed run can simply be re-run.
 #
 # One-time setup
@@ -13,6 +14,9 @@
 #   npm:  trusted publishing can only be added once a package exists, so the first release uses a token: add an npm
 #         granular token with publish rights as the repo secret NPM_TOKEN. After the first release, add
 #         Olaverse-Labs/yellowmist + publish.yml as trusted publisher on both packages and delete the secret.
+#   crates.io: the same: publish the first version by hand (cd rust && cargo publish) or with a crates.io API token as
+#         the repo secret CARGO_REGISTRY_TOKEN; then add Olaverse-Labs/yellowmist + publish.yml as trusted publisher
+#         (crates.io -> the crate -> Settings -> Trusted Publishing) and delete the secret.
 #
 # Release:  push to main. The version files in the repo stay at the last tagged version; the build stamps 0.1.N
 #           (.github/scripts/set_version.py). For a new minor/major line, bump the files and push a vX.Y.0 tag.
@@ -47,8 +51,9 @@ jobs:
           init=$(python3 -c "import re; print(re.search(r'__version__ = \"(.+?)\"', open('python/yellowmist/__init__.py').read()).group(1))")
           js=$(node -p "require('./js/package.json').version")
           tt=$(node -p "require('./plugins/tiptap/package.json').version")
-          echo "python $py / __init__ $init / js $js / tiptap $tt"
-          [ "$py" = "$init" ] && [ "$py" = "$js" ] && [ "$py" = "$tt" ] || { echo "::error::package versions differ"; exit 1; }
+          rs=$(python3 -c "import tomllib; print(tomllib.load(open('rust/Cargo.toml','rb'))['package']['version'])")
+          echo "python $py / __init__ $init / js $js / tiptap $tt / rust $rs"
+          [ "$py" = "$init" ] && [ "$py" = "$js" ] && [ "$py" = "$tt" ] && [ "$py" = "$rs" ] || { echo "::error::package versions differ"; exit 1; }
           ref="${GITHUB_REF_NAME#v}"
           if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "$ref" != "$py" ]; then echo "::error::tag v$ref does not match version $py"; exit 1; fi
           if [ "${GITHUB_REF_TYPE}" = "branch" ]; then
@@ -121,3 +126,39 @@ jobs:
           npm pkg set "dependencies.yellowmist=^$VERSION"
           if npm view "yellowmist-tiptap@$VERSION" version >/dev/null 2>&1; then echo "yellowmist-tiptap@$VERSION already published"
           else npm publish $PROVENANCE --access public; fi
+
+  crates:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # crates.io trusted publishing (OIDC)
+      contents: read
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      CARGO_TOKEN_SECRET: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Stamp the version, copy the manifest
+        run: |
+          python3 .github/scripts/set_version.py "$VERSION"
+          sh rust/scripts/copy-manifest.sh
+      - name: Already published?
+        id: out
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -A "yellowmist-release (github actions)" "https://crates.io/api/v1/crates/yellowmist/$VERSION")
+          echo "exists=$([ "$code" = 200 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Build and test
+        if: steps.out.outputs.exists != 'true'
+        working-directory: rust
+        run: cargo test --release && cargo build --release --example parity
+      - name: Trusted publishing token
+        id: auth
+        if: steps.out.outputs.exists != 'true' && env.CARGO_TOKEN_SECRET == ''
+        uses: rust-lang/crates-io-auth-action@v1
+      - name: Publish to crates.io
+        if: steps.out.outputs.exists != 'true'
+        working-directory: rust
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ env.CARGO_TOKEN_SECRET || steps.auth.outputs.token }}
+        run: cargo publish --allow-dirty

@@ -37,6 +37,28 @@ export function piecesAtSpaces(text: string, limit: number): string[] {
   return out;
 }
 
+/** Exactly piecesAtSpaces(tokens.join(" "), limit), each piece with the index of each token it holds (-1 for a piece
+ * of a token longer than `limit`, which is never changed). */
+export function piecesWithTokens(tokens: string[], limit: number): [string, number[]][] {
+  const out: [string, number[]][] = [];
+  let cur: string[] = [], idx: number[] = [];
+  tokens.forEach((word, i) => {
+    let w = cps(word);
+    const whole = w.length <= limit;
+    while (w.length > limit) {
+      if (cur.length) { out.push([cur.join(""), idx]); cur = []; idx = []; }
+      out.push([w.slice(0, limit).join(""), [-1]]);
+      w = w.slice(limit);
+    }
+    const t = whole ? i : -1;
+    if (cur.length && cur.length + 1 + w.length > limit) { out.push([cur.join(""), idx]); cur = w; idx = [t]; }
+    else if (cur.length) { cur = [...cur, " ", ...w]; idx = [...idx, t]; }
+    else { cur = w; idx = [t]; }
+  });
+  if (cur.length) out.push([cur.join(""), idx]);
+  return out;
+}
+
 /** Group whole words so each group joined by spaces fits in `limit` code points (a longer word is cut). */
 export function wordGroups(words: string[], limit: number): string[][] {
   const groups: string[][] = [];

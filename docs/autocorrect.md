@@ -15,6 +15,103 @@ ym.flag("Ich freue mich sehr, Sie heute zu sehn", "deu_Latn")   # spell-check vi
 const r = await ym.mend("Toi muon di cho mua ca", "vie_Latn");
 ```
 
+## Fixes one by one, for editors
+
+`check` returns the fixes as edits, in order and never overlapping, so an editor can underline each one and let the
+person accept or reject it. `apply` makes the accepted ones.
+
+```python
+fixes = ym.check("I recieve teh letter yesterday", "eng_Latn")
+# [Fix(start=2, end=9, before='recieve', after='receive', kind='spelling'), ...]
+ym.apply("I recieve teh letter yesterday", fixes)          # make them all, or pass only the accepted ones
+```
+
+```js
+const fixes = await ym.check(text, "eng_Latn");
+const fixed = ym.apply(text, fixes.filter(f => accepted(f)));
+```
+
+```rust
+let fixes = yellowmist::check(text, "eng_Latn")?;
+let fixed = yellowmist::apply(text, &fixes);
+```
+
+Each fix has `start` and `end` (where it is in your text), `before`, `after` and `kind`:
+
+| `kind` | What changed |
+|---|---|
+| `"spelling"` | a word that is not a word (a typo) |
+| `"context"` | a real word used wrongly |
+| `"accents"` | tone marks or accents put back |
+
+Offsets are each language's own string positions: characters (code points) in Python, string indices in
+JavaScript (what editors such as ProseMirror use), byte offsets in Rust. `apply` skips a fix whose `before` no longer
+matches the text at its place, so fixes from an older version of the text are never applied in the wrong spot.
+
+### Only part of the text
+
+`range` checks only the words overlapping it (for example the sentence being typed), while the model still reads
+the rest of the text as context. Parts of a long document far from the range are skipped, which is faster.
+
+```python
+ym.check(text, "yor_Latn", range=(120, 180))
+```
+
+```js
+await ym.check(text, "yor_Latn", { range: [120, 180] });
+```
+
+### Only some kinds of fix
+
+`kinds` limits the fixes to some kinds, in `check` and in `mend`. For example, only put back tone marks, never
+change spellings:
+
+```python
+ym.check(text, "yor_Latn", kinds=["accents"])
+ym.mend(text, "yor_Latn", kinds=["spelling", "context"])     # corrections only, no tone marks
+```
+
+```js
+await ym.check(text, "yor_Latn", { kinds: ["accents"] });
+```
+
+### Words never changed
+
+Names, slang and brand names can be corrected again and again. `ignore` keeps them as typed in `check`, `mend` and
+`flag`: no correction, no tone marks added. Case does not matter.
+
+```python
+ym.ignore("Olumide", "Naija")                    # every language
+ym.ignore("oja", lang="yor_Latn")                # one language
+ym.unignore("Naija")
+ym.ignored("yor_Latn")                           # the list: every-language words plus this language's
+```
+
+```js
+ym.ignore(["Olumide", "Naija"]);
+ym.ignore("oja", "yor_Latn");
+```
+
+```rust
+yellowmist::ignore(&["Olumide", "Naija"], None);
+yellowmist::ignore(&["oja"], Some("yor_Latn"));
+```
+
+The list lives in memory: save `ignored()` and pass it to `ignore` when your app starts.
+
+## Freeing memory
+
+`unload()` frees every loaded model (they load again on the next call). It is useful in the browser and on phones
+when autocorrect or suggestions are switched off.
+
+```python
+ym.unload()
+```
+
+```js
+await ym.unload();
+```
+
 ## Modes
 
 Each language has a calibrated mode:

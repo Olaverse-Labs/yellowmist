@@ -26,6 +26,7 @@ class ModelRef:
     revision: str
     languages: tuple
     stability: str
+    subfolder: str = ""      # the model's folder inside the repo ("" = the repo root)
 
 
 @lru_cache(maxsize=1)
@@ -46,7 +47,8 @@ def ref(task: str, region: str) -> ModelRef:
     m = t["models"].get(region)
     if m is None:
         raise YellowMistError(f"no {task} model for region {region!r}; available: {', '.join(t['models'])}")
-    return ModelRef(task, region, m["repo"], m["revision"], tuple(m["languages"]), t.get("stability", "stable"))
+    return ModelRef(task, region, m["repo"], m["revision"], tuple(m["languages"]), t.get("stability", "stable"),
+                    m.get("subfolder", ""))
 
 
 def languages(task: str) -> list[str]:

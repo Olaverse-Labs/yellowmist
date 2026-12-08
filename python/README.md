@@ -44,7 +44,7 @@ regional model is chosen from the label, downloaded once (about 15 MB) and cache
 | `punct` | punctuation and capitals for lowercased, unpunctuated text | stable |
 | `switch` | the language of every word | stable |
 | `segment` | word boundaries for Thai, Lao, Khmer, Burmese | stable |
-| `suggest` | next-word and phrase suggestions for the text typed so far | beta: good on written text, weak on chat |
+| `suggest` | next-word and phrase suggestions for the text typed so far | stable |
 
 ## Tips
 

@@ -40,6 +40,32 @@ def pieces_at_spaces(text: str, limit: int) -> list[str]:
     return out
 
 
+def pieces_with_tokens(tokens: list[str], limit: int) -> list[tuple[str, list[int]]]:
+    """Exactly pieces_at_spaces(" ".join(tokens), limit), each piece with the index of each token it holds (-1 for a
+    piece of a token longer than `limit`, which is never changed)."""
+    out: list[tuple[str, list[int]]] = []
+    cur, idx = "", []
+    for i, w in enumerate(tokens):
+        whole = len(w) <= limit
+        while len(w) > limit:
+            if cur:
+                out.append((cur, idx))
+                cur, idx = "", []
+            out.append((w[:limit], [-1]))
+            w = w[limit:]
+        t = i if whole else -1
+        if cur and len(cur) + 1 + len(w) > limit:
+            out.append((cur, idx))
+            cur, idx = w, [t]
+        elif cur:
+            cur, idx = f"{cur} {w}", idx + [t]
+        else:
+            cur, idx = w, [t]
+    if cur:
+        out.append((cur, idx))
+    return out
+
+
 def word_groups(words: list[str], limit: int) -> list[list[str]]:
     """Group whole words so that each group joined by spaces fits in `limit` characters (a longer word is cut)."""
     groups, cur, n = [], [], 0

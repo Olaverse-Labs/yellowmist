@@ -20,10 +20,11 @@ def cache_dir() -> str | None:
 
 def fetch(ref: ModelRef, filename: str) -> Path:
     """One file of a model repo, downloaded once and cached (offline afterwards: HF_HUB_OFFLINE=1)."""
+    sub = getattr(ref, "subfolder", "")
     if Path(ref.repo).is_dir():                              # a local model folder (ym.register)
-        return Path(ref.repo) / filename
+        return Path(ref.repo) / sub / filename
     from huggingface_hub import hf_hub_download
-    return Path(hf_hub_download(ref.repo, filename, revision=ref.revision, cache_dir=cache_dir()))
+    return Path(hf_hub_download(ref.repo, filename, subfolder=sub or None, revision=ref.revision, cache_dir=cache_dir()))
 
 
 class Model:

@@ -1,4 +1,4 @@
-# Next-word suggestions (beta)
+# Next-word suggestions
 
 Suggests the next word or phrase for the text typed so far, as a keyboard does, in 475 languages.
 
@@ -47,14 +47,32 @@ await ym.suggestSettings("eng_Latn");
 |---|---|
 | `cutoff` | the model's confidence cutoff, 0–1: higher shows fewer, safer suggestions |
 | `bigram_cutoff` / `bigramCutoff` | the word-list fallback's cutoff, 0–1; `None` / `null` turns the fallback off |
+| `fallback` | `False` / `false`: only the model's own suggestions, never the word-list fallback (default on) |
+
+To show only the model's own suggestions, with no word-list fallback:
+
+```python
+ym.suggest(text, "eng_Latn", fallback=False)
+```
+
+```js
+await ym.suggest(text, "eng_Latn", { fallback: false });
+```
+
+```rust
+yellowmist::suggest_with(text, "eng_Latn", &SuggestOptions { fallback: Some(false), ..Default::default() })?;
+```
 | `min_chars` / `minChars` | the shortest suggestion worth showing, in characters |
 
 ## How good is it
 
-Share of keystrokes saved on held-out typed text varies a lot by language: about a third for English, a tenth for
-Hausa, and a few percent for languages with little web text. Every model card lists its languages:
-`olaverse/YellowMIST-Glide-1.0-<REGION>`.
+Share of keystrokes saved on held-out typed text varies a lot by language: about 40% for English, 17% for Hausa,
+and a few percent for languages with little web text. Most languages use Glide 1.1
+([`olaverse/YellowMIST-Glide-1.1`](https://huggingface.co/olaverse/YellowMIST-Glide-1.1), a folder per region);
+the 48 where Glide 1.0 still does clearly better use it
+([`olaverse/YellowMIST-Glide-1.0`](https://huggingface.co/olaverse/YellowMIST-Glide-1.0)). The model cards list the
+languages and their results.
 
-!!! warning "Beta"
-    Good on written text, weaker on chat. Each suggestion runs the model several times, so in a browser call it from
-    a Web Worker.
+!!! tip "In the browser"
+    Each suggestion runs the model several times (about 30 ms per keystroke on one CPU core), so in a browser call
+    it from a Web Worker to keep typing smooth.

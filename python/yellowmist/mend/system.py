@@ -21,6 +21,7 @@ from . import lexicon as LX
 from . import marks as M
 
 PUNCT = ".,;:!?\"'()[]«»“”‘’…"
+KINDS = ("spelling", "context", "accents")
 
 
 def split_core(tok: str) -> tuple[str, str, str]:
@@ -39,6 +40,15 @@ def match_case(src: str, w: str) -> str:
     if src[:1].isupper():
         return w[:1].upper() + w[1:]
     return w
+
+
+@dataclass(frozen=True)
+class Fix:
+    start: int          # where the change starts in the text you passed (a character offset)
+    end: int            # where it ends (exclusive)
+    before: str         # the text there now
+    after: str          # what it becomes
+    kind: str           # "spelling" (not a word), "context" (a real word used wrongly) or "accents" (marks put back)
 
 
 @dataclass(frozen=True)
@@ -136,31 +146,47 @@ class MendModel:
             ids.extend(self.char_id.get(ud.normalize("NFC", c), 1) for c in fx)
         return toks, ids, ends
 
-    def flag(self, text: str, label: str, over: dict | None = None) -> list[bool]:
+    def flag(self, text: str, label: str, over: dict | None = None, ignore=frozenset()) -> list[bool]:
         s, script = self.settings(label, over), label.split("_")[1]
         toks, ids, ends = self._encode(text, script)
         if len(ids) > self.L:
             return [False] * len(toks)
         _, det, _ = self._encoder(ids, label)
         p = 1 / (1 + np.exp(-det))
-        return [e >= 0 and float(p[e]) >= s["tau"] for e in ends]
+        return [e >= 0 and float(p[e]) >= s["tau"] and not (ignore and ud.normalize("NFC", split_core(t)[1].lower()) in ignore)
+                for t, e in zip(toks, ends)]
 
     def fix(self, text: str, label: str, restore: bool = True, over: dict | None = None) -> str:
+        return " ".join(self.fix_detail(text, label, restore=restore, over=over)[0])
+
+    def fix_detail(self, text: str, label: str, restore: bool = True, over: dict | None = None, kinds=None,
+                   ignore=frozenset(), active=None) -> tuple[list[str], list[str | None]]:
+        """The space-separated tokens after fixing, and per token what changed it: "spelling" (not a word),
+        "context" (a real word used wrongly), "accents" (tone marks or accents put back) or None.
+        kinds: the kinds of fix to make (default all). ignore: lowercased NFC words never changed.
+        active: per token, False = read as context only, never changed."""
+        kinds = set(kinds or KINDS)
         s, script = self.settings(label, over), label.split("_")[1]
         lex = self.lexicon(label)
         toks, ids, ends = self._encode(text, script)
+        tags: list[str | None] = [None] * len(toks)
         if len(ids) > self.L or lex is None:
-            return text
+            return toks, tags
+        skip = [bool(ignore) and ud.normalize("NFC", split_core(t)[1].lower()) in ignore or
+                (active is not None and not active[k]) for k, t in enumerate(toks)]
         _, det, qh = self._encoder(ids, label)
         pdet = 1 / (1 + np.exp(-det))
         out_toks = list(toks)
         for k, (tok, e) in enumerate(zip(toks, ends)):
-            if e < 0 or float(pdet[e]) < s["tau"]:
+            if e < 0 or float(pdet[e]) < s["tau"] or skip[k]:
                 continue
             a, core, b = split_core(tok)
             if len(core) < 2 or not core.isalpha():
                 continue
             tf = LX.fold_word(core, script)
+            kind = "context" if lex.known(tf) else "spelling"
+            if kind not in kinds:
+                continue
             nb = lex.neighbours(tf, max_distance=2, limit=self.MAXC - 1)
             if not nb:
                 continue
@@ -179,12 +205,19 @@ class MendModel:
             need = s["margin"] + (self.meta["guard_extra_margin"] if self.valid_as_typed(core, lex, script, s["guard"]) else 0.0)
             if j != 0 and float(sc[j] - sc[0]) >= need:
                 out_toks[k] = a + match_case(core, lex.best_form(names[j])) + b
+                tags[k] = kind
         text2 = " ".join(out_toks)
-        if not restore or script not in M.RESTORE_SCRIPTS or label not in self.legal:
-            return text2
-        return self._restore(text2, out_toks, label, script, s, lex)
+        if not restore or "accents" not in kinds or script not in M.RESTORE_SCRIPTS or label not in self.legal:
+            return out_toks, tags
+        final = self._restore(text2, out_toks, label, script, s, lex, skip).split(" ")
+        if len(final) != len(out_toks):
+            return out_toks, tags
+        for k in range(len(final)):
+            if tags[k] is None and final[k] != out_toks[k]:
+                tags[k] = "accents"
+        return final, tags
 
-    def _restore(self, text2: str, out_toks: list[str], label: str, script: str, s: dict, lex) -> str:
+    def _restore(self, text2: str, out_toks: list[str], label: str, script: str, s: dict, lex, skip=None) -> str:
         typed = M.graphemes(text2, script)
         f, labs = M.pairs(M.fold_text(text2, script), script)
         f = f[:self.L]
@@ -194,7 +227,7 @@ class MendModel:
         cand = [legal.get(c, [0]) for c in f]
         ids2 = [self.char_id.get(c, 1) for c in f]
         frozen = [False] * len(typed)                       # words valid as typed keep their marks
-        if s["guard"] is not None:
+        if s["guard"] is not None or (skip and any(skip)):  # so do ignored words and words outside the range
             spans, pos = [], 0
             for k, tok in enumerate(out_toks):
                 if k:
@@ -203,8 +236,8 @@ class MendModel:
                 spans.append((pos, pos + n_g, tok))
                 pos += n_g
             if pos == len(typed):
-                for a0, b0, tok in spans:
-                    if self.valid_as_typed(split_core(tok)[1], lex, script, s["guard"]):
+                for k, (a0, b0, tok) in enumerate(spans):
+                    if (skip and skip[k]) or self.valid_as_typed(split_core(tok)[1], lex, script, s["guard"]):
                         frozen[a0:b0] = [True] * (b0 - a0)
         logits, _, _ = self._encoder(ids2, label)
         out = []

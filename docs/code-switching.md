@@ -55,4 +55,4 @@ On short hand-written messages of the kind people send, mostly a local language 
 (word accuracy with the languages named): North Indic 98.2%, Europe 92.3%, Cyrillic 91.3%, West Africa 88.2%,
 Central, East and Southern Africa 84.9%. These test sets are small, so treat a few points as noise.
 
-Each model card gives the full results: `olaverse/YellowMIST-Switch-1.0-<REGION>`.
+The model card gives the full results, per region: `olaverse/YellowMIST-Switch-1.0`.

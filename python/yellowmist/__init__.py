@@ -4,7 +4,7 @@
     ym.punct("e kaaro bawo ni", "yor_Latn")                          # punctuation + capitals, in the language's marks
     ym.switch("Yaar aaj office mein meetings thi", langs=["hin_Latn", "eng_Latn"])   # language of every word
     ym.segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai")              # word boundaries
-    ym.suggest("Nitakupigia simu bada", "swh_Latn")                  # next-word / phrase suggestion (beta)
+    ym.suggest("Nitakupigia simu bada", "swh_Latn")                  # next-word / phrase suggestion
     ym.mend("Mo fe lo si oja", "yor_Latn").suggestion                 # autocorrect + tone marks (beta)
     ym.prefer("eng_Latn", "WA")                                      # serve a language from another region
 
@@ -22,11 +22,11 @@ from .tasks.segment import segment
 from .tasks.switch import Word, switch
 from .tasks.glide import Suggestion, suggest
 from .tasks.glide import settings as suggest_settings
-from .tasks.mend import flag, mend
-from .mend.system import MendResult
+from .tasks.mend import apply, check, flag, ignore, ignored, mend, unignore
+from .mend.system import Fix, MendResult
 
 __version__ = "0.1.0"
-__all__ = ["punct", "switch", "segment", "suggest", "suggest_settings", "mend", "flag", "Word", "Suggestion", "MendResult", "languages", "register", "prefer", "preferences", "preload", "tasks", "YellowMistError", "__version__"]
+__all__ = ["punct", "switch", "segment", "suggest", "suggest_settings", "mend", "flag", "check", "apply", "ignore", "unignore", "ignored", "unload", "Word", "Suggestion", "MendResult", "Fix", "languages", "register", "prefer", "preferences", "preload", "tasks", "YellowMistError", "__version__"]
 
 
 def tasks() -> dict:
@@ -47,3 +47,14 @@ def preload(task: str, lang: str | None = None, region: str | None = None, preci
     else:
         raise YellowMistError("preload needs lang=... or region=...")
     load(r, precision)
+
+
+def unload() -> None:
+    """Free every loaded model (they load again on the next call)."""
+    import gc
+    from . import runtime
+    from .tasks import glide as _g, mend as _m
+    runtime.load.cache_clear()
+    _g._load.cache_clear()
+    _m._load.cache_clear()
+    gc.collect()

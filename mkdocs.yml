@@ -82,6 +82,7 @@ nav:
       - Next-word suggestions: suggestions.md
       - Autocorrect and tone marks: autocorrect.md
   - JavaScript and the browser: javascript.md
+  - Rust: rust.md
   - Editor plugins: editor-plugins.md
   - Your own models:
       - Fine-tune and register: custom-models.md

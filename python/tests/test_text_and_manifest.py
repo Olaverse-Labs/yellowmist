@@ -128,3 +128,31 @@ def test_eagerness():
     assert m["guard"] is None and m["margin"] == 0.75
     with pytest.raises(ValueError):
         E.factor(1.5)
+
+
+def test_pieces_with_tokens_matches_pieces_at_spaces():
+    import random
+    from yellowmist.text import pieces_at_spaces, pieces_with_tokens
+    rnd = random.Random(1)
+    for _ in range(500):
+        toks = [rnd.choice(["", "a", "bb", "ccc", "dddddddddd", "x" * 25]) for _ in range(rnd.randint(1, 12))]
+        limit = rnd.choice([5, 8, 12, 30])
+        got = pieces_with_tokens(toks, limit)
+        assert [p for p, _ in got] == pieces_at_spaces(" ".join(toks), limit)
+        assert all(len(p.split(" ")) == len(i) for p, i in got)
+
+
+def test_apply_and_ignore():
+    import yellowmist as ym
+    from yellowmist import Fix
+    t = "Mo fe lo si oja lola"
+    fixes = [Fix(16, 20, "lola", "lọ́la", "accents"), Fix(3, 5, "fe", "fẹ́", "accents"), Fix(0, 2, "XX", "no", "spelling"),
+             Fix(4, 5, "e", "z", "spelling")]
+    assert ym.apply(t, fixes) == "Mo fẹ́ lo si oja lọ́la"          # stale and overlapping fixes are skipped
+    ym.ignore("Olumide", " NAIJA ")
+    ym.ignore("oja", lang="yor_Latn")
+    assert ym.ignored("yor_Latn") == ["naija", "oja", "olumide"] and ym.ignored() == ["naija", "olumide"]
+    ym.unignore("naija")
+    ym.unignore("oja", lang="yor_Latn")
+    ym.unignore("olumide")
+    assert ym.ignored("yor_Latn") == []

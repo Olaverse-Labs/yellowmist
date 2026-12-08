@@ -2,13 +2,13 @@
 
 All models are on Hugging Face under [olaverse](https://huggingface.co/olaverse), Apache-2.0.
 
-| Model | Repos | Languages | Size |
+| Model | Repo | Languages | Size |
 |---|---|---|---|
 | Encoder (to fine-tune) | `YellowMIST-Encoder-15M-<REGION>` | 12 regions | 15M parameters |
-| Punctuation and capitals | `YellowMIST-Punct-1.0-<REGION>` | 356 | about 16 MB int8 |
-| Language of every word | `YellowMIST-Switch-1.0-<REGION>` | 475 | about 16 MB int8 |
+| Punctuation and capitals | `YellowMIST-Punct-1.0` (a folder per region) | 356 | about 16 MB int8 |
+| Language of every word | `YellowMIST-Switch-1.0` (a folder per region) | 475 | about 16 MB int8 |
 | Word boundaries | `YellowMIST-Segment-1.0-SEA` | 4 | about 16 MB int8 |
-| Next-word suggestions | `YellowMIST-Glide-1.0-<REGION>` | 475 | about 16 MB int8 |
+| Next-word suggestions | `YellowMIST-Glide-1.1` (a folder per region); `YellowMIST-Glide-1.0` for 48 languages | 475 | about 21 MB int8 |
 | Autocorrect and tone marks (beta) | `YellowMIST-Mend-1.0` | 307 | about 12 MB int8, plus a word list per language |
 
 Regions: WA (West Africa), ESA (Central, East and Southern Africa), AMR (Americas), AP (Asia-Pacific, Latin script),
@@ -60,7 +60,7 @@ The task pages have the details:
 - [Punctuation](punctuation.md): ahead of an XLM-RoBERTa model 18 times larger in 8 of 10 regions it covers.
 - [Language of every word](code-switching.md): 95.2% on LinCE Spanish–English and 94.1% on Hindi–English.
 - [Word boundaries](segmentation.md): level with the standard open tools for Thai, Lao and Burmese.
-- [Suggestions](suggestions.md): beta; per-language results in the model cards.
+- [Suggestions](suggestions.md): stable; per-language results in the model cards.
 - [Autocorrect](autocorrect.md): beta; per-language modes and results in the model card.
 
 All scores are on held-out text the models never saw in training.

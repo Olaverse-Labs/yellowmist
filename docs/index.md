@@ -23,7 +23,7 @@
 | Punctuation and capitals | Puts back punctuation and capitals in text that has none (speech-to-text, chat), in each language's own marks: । for Hindi, ። for Amharic, ، and ؟ for Arabic script. | stable | [Punctuation](punctuation.md) |
 | Language of every word | Tells you the language of every word in mixed text: Hinglish, Taglish, Sheng, Spanglish, Yoruba–English and more. | stable | [Code-switching](code-switching.md) |
 | Word boundaries | Finds the words in Thai, Lao, Khmer and Burmese, which are written without spaces. | stable | [Segmentation](segmentation.md) |
-| Next-word suggestions | Suggests the next word or phrase as someone types, in 475 languages. | beta | [Suggestions](suggestions.md) |
+| Next-word suggestions | Suggests the next word or phrase as someone types, in 475 languages. | stable | [Suggestions](suggestions.md) |
 | Autocorrect and tone marks | Fixes typos and real-word errors, and puts back missing tone marks and accents, in 307 languages. | beta | [Autocorrect](autocorrect.md) |
 
 Each model is about 16 MB, downloads the first time you use it, and runs on an ordinary CPU.

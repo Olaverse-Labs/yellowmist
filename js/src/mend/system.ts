@@ -5,11 +5,14 @@ import { fetchBytes, fetchJson } from "../hub.js";
 import { gunzipLines } from "../gz.js";
 import * as M from "./marks.js";
 import { Lexicon, foldWord } from "./lexicon.js";
-import { runSerial } from "../runtime.js";
+import { createSession, runSerial } from "../runtime.js";
 import { mendSettings } from "../eager.js";
 
 const PUNCT = new Set(Array.from(".,;:!?\"'()[]«»“”‘’…"));
 const ALPHA = /^\p{L}+$/u;
+export const KINDS = ["spelling", "context", "accents"] as const;
+export type Kind = typeof KINDS[number];
+const ignoredTok = (tok: string, ignore: Set<string>) => ignore.size > 0 && ignore.has(splitCore(tok)[1].toLowerCase().normalize("NFC"));
 
 export function splitCore(tok: string): [string, string, string] {
   const c = Array.from(tok);
@@ -54,8 +57,8 @@ export class MendModel {
     (spec.chars as string[]).forEach((c, i) => m.charId.set(c, i));
     const encFile = precision === "fp32" ? m.meta.files.encoder_fp32 : precision === "int8" ? m.meta.files.encoder_int8
       : m.meta.recommended_encoder;
-    m.enc = await ort.InferenceSession.create(await fetchBytes(ref, encFile), { executionProviders: ["wasm"], graphOptimizationLevel: "basic" });
-    m.cand = await ort.InferenceSession.create(await fetchBytes(ref, m.meta.files.cand), { executionProviders: ["wasm"], graphOptimizationLevel: "basic" });
+    m.enc = await createSession(ort, await fetchBytes(ref, encFile));
+    m.cand = await createSession(ort, await fetchBytes(ref, m.meta.files.cand));
     m.L = m.meta.length; m.CLEN = m.meta.clen; m.MAXC = m.meta.maxc;
     m.fw = m.meta.feat.weight; m.fb = m.meta.feat.bias;
     return m;
@@ -123,27 +126,45 @@ export class MendModel {
     return [toks, ids, ends];
   }
 
-  async flag(text: string, label: string, over: Record<string, any> = {}): Promise<boolean[]> {
+  /** Free the ONNX sessions. */
+  async release(): Promise<void> {
+    await this.enc?.release?.();
+    await this.cand?.release?.();
+  }
+
+  async flag(text: string, label: string, over: Record<string, any> = {}, ignore: Set<string> = new Set()): Promise<boolean[]> {
     const s = this.settings(label, over), script = label.split("_")[1];
     const [toks, ids, ends] = this.encode(text, script);
     if (ids.length > this.L) return toks.map(() => false);
     const { det } = await this.encoder(ids, label);
-    return ends.map(e => e >= 0 && 1 / (1 + Math.exp(-det[e])) >= s.tau);
+    return ends.map((e, k) => e >= 0 && 1 / (1 + Math.exp(-det[e])) >= s.tau && !ignoredTok(toks[k], ignore));
   }
 
   async fix(text: string, label: string, restore = true, over: Record<string, any> = {}): Promise<string> {
+    return (await this.fixDetail(text, label, restore, over))[0].join(" ");
+  }
+
+  /** The space-separated tokens after fixing, and per token what changed it ("spelling", "context", "accents") or
+   * null. kinds: the kinds of fix to make; ignore: lowercased NFC words never changed; active: per token, false =
+   * read as context only, never changed. */
+  async fixDetail(text: string, label: string, restore = true, over: Record<string, any> = {},
+                  kinds: readonly Kind[] = KINDS, ignore: Set<string> = new Set(), active: boolean[] | null = null): Promise<[string[], (Kind | null)[]]> {
     const s = this.settings(label, over), script = label.split("_")[1];
     const lex = await this.lexicon(label);
     const [toks, ids, ends] = this.encode(text, script);
-    if (ids.length > this.L || !lex) return text;
+    const tags: (Kind | null)[] = toks.map(() => null);
+    if (ids.length > this.L || !lex) return [toks, tags];
+    const skip = toks.map((t, k) => ignoredTok(t, ignore) || (active !== null && !active[k]));
     const { det, qh, dq } = await this.encoder(ids, label);
     const outToks = [...toks];
     for (let k = 0; k < toks.length; k++) {
       const e = ends[k];
-      if (e < 0 || 1 / (1 + Math.exp(-det[e])) < s.tau) continue;
+      if (e < 0 || 1 / (1 + Math.exp(-det[e])) < s.tau || skip[k]) continue;
       const [a, core, b] = splitCore(toks[k]);
       if (Array.from(core).length < 2 || !ALPHA.test(core)) continue;
       const tf = foldWord(core, script);
+      const kind: Kind = lex.known(tf) ? "context" : "spelling";
+      if (!kinds.includes(kind)) continue;
       const nb = lex.neighbours(tf, 2, this.MAXC - 1);
       if (!nb.length) continue;
       const names = [tf, ...nb.map(([w]) => w)];
@@ -163,14 +184,17 @@ export class MendModel {
       let j = 0;
       for (let i = 1; i < sc.length; i++) if (sc[i] > sc[j]) j = i;
       const need = s.margin + (this.validAsTyped(core, lex, script, s.guard) ? this.meta.guard_extra_margin : 0);
-      if (j !== 0 && sc[j] - sc[0] >= need) outToks[k] = a + matchCase(core, lex.bestForm(names[j])) + b;
+      if (j !== 0 && sc[j] - sc[0] >= need) { outToks[k] = a + matchCase(core, lex.bestForm(names[j])) + b; tags[k] = kind; }
     }
     const text2 = outToks.join(" ");
-    if (!restore || !M.RESTORE_SCRIPTS.has(script) || !(label in this.legal)) return text2;
-    return this.restore(text2, outToks, label, script, s, lex);
+    if (!restore || !kinds.includes("accents") || !M.RESTORE_SCRIPTS.has(script) || !(label in this.legal)) return [outToks, tags];
+    const fin = (await this.restore(text2, outToks, label, script, s, lex, skip)).split(" ");
+    if (fin.length !== outToks.length) return [outToks, tags];
+    fin.forEach((t, k) => { if (tags[k] === null && t !== outToks[k]) tags[k] = "accents"; });
+    return [fin, tags];
   }
 
-  private async restore(text2: string, outToks: string[], label: string, script: string, s: any, lex: Lexicon): Promise<string> {
+  private async restore(text2: string, outToks: string[], label: string, script: string, s: any, lex: Lexicon, skip: boolean[] | null = null): Promise<string> {
     const typed = M.graphemes(text2, script);
     let [f] = M.pairs(M.foldText(text2, script), script);
     f = f.slice(0, this.L);
@@ -179,11 +203,13 @@ export class MendModel {
     const cand = f.map(c => legal[c] ?? [0]);
     const ids2 = f.map(c => this.charId.get(c) ?? 1);
     const frozen = new Array(typed.length).fill(false);
-    if (s.guard !== null) {
+    if (s.guard !== null || (skip && skip.some(x => x))) {   // so do ignored words and words outside the range
       const spans: [number, number, string][] = [];
       let pos = 0;
       outToks.forEach((tok, k) => { if (k) pos += 1; const n = M.graphemes(tok, script).length; spans.push([pos, pos + n, tok]); pos += n; });
-      if (pos === typed.length) for (const [a0, b0, tok] of spans) if (this.validAsTyped(splitCore(tok)[1], lex, script, s.guard)) frozen.fill(true, a0, b0);
+      if (pos === typed.length) spans.forEach(([a0, b0, tok], k) => {
+        if ((skip && skip[k]) || this.validAsTyped(splitCore(tok)[1], lex, script, s.guard)) frozen.fill(true, a0, b0);
+      });
     }
     const { cl, nl } = await this.encoder(ids2, label);
     const out: string[] = [];

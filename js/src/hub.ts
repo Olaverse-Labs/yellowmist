@@ -83,6 +83,7 @@ const inflight = new Map<string, Promise<Uint8Array>>();
 
 /** One file of a model repo as bytes (cached after the first download). */
 export function fetchBytes(ref: ModelRef, file: string): Promise<Uint8Array> {
+  if (ref.subfolder) file = `${ref.subfolder.replace(/\/$/, "")}/${file}`;
   const host = (config.host ?? "https://huggingface.co").replace(/\/$/, "");
   const url = /^https?:\/\//.test(ref.repo) ? `${ref.repo.replace(/\/$/, "")}/${file}`       // your own server
     : `${host}/${ref.repo}/resolve/${ref.revision}/${file}`;

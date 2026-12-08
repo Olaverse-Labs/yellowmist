@@ -13,6 +13,17 @@ export function runSerial(session: any, feeds: Record<string, unknown>): Promise
   return next;
 }
 
+/** A session with basic graph optimisations only (no kernel fusions: the same numbers as Python). onnxruntime-web
+ * runs on its "wasm" backend; onnxruntime-node (passed with configure({ ort })) has "cpu" instead. */
+export async function createSession(o: any, bytes: Uint8Array): Promise<any> {
+  try {
+    return await o.InferenceSession.create(bytes, { executionProviders: ["wasm"], graphOptimizationLevel: "basic" });
+  } catch (e) {
+    if (!/backend/i.test(String((e as any)?.message ?? e))) throw e;
+    return await o.InferenceSession.create(bytes, { executionProviders: ["cpu"], graphOptimizationLevel: "basic" });
+  }
+}
+
 export type Precision = "auto" | "int8" | "fp32";
 
 let ortImpl: any = null;
@@ -39,7 +50,7 @@ export class Model {
     const vocab = await fetchJson(ref, "vocab.json");
     const file = precision === "auto" ? meta.recommended : meta.files[precision];
     const bytes = await fetchBytes(ref, file);
-    const session = await o.InferenceSession.create(bytes, { executionProviders: ["wasm"], graphOptimizationLevel: "basic" });   // same numbers as Python
+    const session = await createSession(o, bytes);
     const m = new Model(ref, meta, session, o);
     vocab.vocab.forEach((t: string, i: number) => m.ids.set(t, i));
     m.labels = meta.classes ?? vocab.labels;
@@ -88,8 +99,15 @@ export class Model {
 
 const cache = new Map<string, Promise<Model>>();
 
+/** Free the loaded task models (punctuation, language of every word, word boundaries). */
+export async function unloadModels(): Promise<void> {
+  const all = [...cache.values()];
+  cache.clear();
+  for (const p of all) { try { await (await p as any).session?.release?.(); } catch { /* already gone */ } }
+}
+
 export function load(ref: ModelRef, precision: Precision = "auto"): Promise<Model> {
-  const key = `${ref.repo}@${ref.revision}:${precision}`;
+  const key = `${ref.repo}@${ref.revision}/${ref.subfolder ?? ""}:${precision}`;   // one repo can hold a model per region
   let p = cache.get(key);
   if (!p) { p = Model.load(ref, precision); cache.set(key, p); p.catch(() => cache.delete(key)); }
   return p;

@@ -13,6 +13,10 @@ go in a final object (`{ langs, precision, model }`).
 | `suggest(text, lang)` | `suggest(text, lang, opts)` | `Suggestion(text, source, score)` |
 | `mend(text, lang, restore=True, ...)` | `mend(text, lang, { restore, ... })` | `MendResult(text, suggestion, mode)` (beta) |
 | `flag(text, lang)` | `flag(text, lang, opts)` | `[(word, flagged), ...]` (beta) |
+| `check(text, lang, kinds=..., range=...)` | `check(text, lang, { kinds, range, ... })` | `[Fix(start, end, before, after, kind), ...]` (beta) |
+| `apply(text, fixes)` | `apply(text, fixes)` | the text with those fixes made |
+| `ignore(*words, lang=None)`, `unignore(...)`, `ignored(lang=None)` | `ignore(words, lang?)`, `unignore(...)`, `ignored(lang?)` | words autocorrect never changes |
+| `unload()` | `unload()` | frees every loaded model |
 
 Every task also takes:
 
@@ -27,8 +31,9 @@ Task settings (each defaults to the language's calibrated value; see the task pa
 
 | Task | Python | JavaScript |
 |---|---|---|
-| `suggest` | `eagerness`, `cutoff`, `bigram_cutoff`, `min_chars` | `eagerness`, `cutoff`, `bigramCutoff`, `minChars` |
-| `mend` | `eagerness`, `mode`, `threshold`, `margin`, `restore_confidence`, `restore` | `eagerness`, `mode`, `threshold`, `margin`, `restoreConfidence`, `restore` |
+| `suggest` | `eagerness`, `cutoff`, `bigram_cutoff`, `min_chars`, `fallback` | `eagerness`, `cutoff`, `bigramCutoff`, `minChars`, `fallback` |
+| `mend` | `eagerness`, `mode`, `threshold`, `margin`, `restore_confidence`, `restore`, `kinds` | `eagerness`, `mode`, `threshold`, `margin`, `restoreConfidence`, `restore`, `kinds` |
+| `check` | `kinds`, `range`, `eagerness`, `threshold`, `margin`, `restore_confidence` | `kinds`, `range`, `eagerness`, `threshold`, `margin`, `restoreConfidence` |
 | `flag` | `eagerness`, `threshold` | `eagerness`, `threshold` |
 | `switch` | `langs`, `region`, `sensitivity` | `langs`, `region`, `sensitivity` |
 

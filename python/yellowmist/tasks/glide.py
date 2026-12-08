@@ -18,6 +18,7 @@ import numpy as np
 from .. import manifest as M
 from ..runtime import fetch
 from . import glide_decode as D
+from .glide_steps import Steps
 from .. import eager as E
 
 
@@ -40,6 +41,7 @@ class _Glide:
         so = ort.SessionOptions()      # basic: no kernel fusions, so every ONNX Runtime build gives the same numbers
         so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
         self.sess = ort.InferenceSession(str(fetch(ref, name)), so, providers=["CPUExecutionProvider"])
+        self.step = Steps(self.sess) if self.cfg.get("runtime") == "step" else None    # Glide 1.1 (Dew): one token per call
         V = self.tok.get_vocab_size()
         self.strs = [self.tok.decode([i]) for i in range(V)]
         eot = self.tok.token_to_id(self.cfg.get("eot_token", "<|endoftext|>"))
@@ -53,12 +55,17 @@ class _Glide:
 
     def logits(self, ids: list[int]) -> np.ndarray:
         ids = ids[-self.ctx:]
+        if self.step is not None:
+            return self.step.logits(ids)
         return self.sess.run(None, {"ids": np.array([ids], dtype=np.int64)})[0][0, -1]
 
     def glide(self, context: str, lang: str, th: float, min_chars: int) -> tuple[str, float]:
         stem, need = D.split_word(context)
         lt = self.tok.token_to_id(self.cfg["language_token"].format(label=lang))
-        cands = self.decoder.candidates([lt] + self.tok.encode(stem).ids, need, th)
+        prompt = [lt] + self.tok.encode(stem).ids
+        if self.step is not None:
+            self.step.context(prompt[-self.ctx:])
+        cands = self.decoder.candidates(prompt, need, th)
         best = ("", 0.0)
         for text, c in cands:
             if c >= th:
@@ -122,7 +129,7 @@ _UNSET = object()
 
 def suggest(text: str, lang: str, precision: str = "auto", model: str | None = None, revision: str = "main", *,
             cutoff: float | None = None, bigram_cutoff=_UNSET, min_chars: int | None = None,
-            eagerness: float | None = None, region: str | None = None) -> Suggestion:
+            eagerness: float | None = None, region: str | None = None, fallback: bool = True) -> Suggestion:
     """What to suggest after `text` (the text typed so far, cursor at the end), in language `lang`.
     Returns Suggestion("", "", 0.0) when nothing is confident enough to show.
 
@@ -131,7 +138,8 @@ def suggest(text: str, lang: str, precision: str = "auto", model: str | None = N
       cutoff         Glide's confidence cutoff, 0-1 (higher: fewer, safer suggestions)
       bigram_cutoff  the word-list fallback's cutoff, 0-1; None turns the fallback off
       min_chars      shortest suggestion worth showing, in characters
-      region         a region code (e.g. "WA") to use instead of the language's default (see yellowmist.prefer)"""
+      region         a region code (e.g. "WA") to use instead of the language's default (see yellowmist.prefer)
+      fallback       False: only the model's own suggestions, never the word-list bigram fallback"""
     g = _load(M.pick("glide", lang, model, revision, region), precision)
     s = g.settings(lang)
     if eagerness is not None:
@@ -147,7 +155,7 @@ def suggest(text: str, lang: str, precision: str = "auto", model: str | None = N
         t, p = g.glide(text, lang, float(s["glide_cutoff"]), mc)
         if t:
             return Suggestion(t, "glide", p)
-    if s.get("bigram_cutoff") is not None:
+    if fallback and s.get("bigram_cutoff") is not None:
         t, p = g.bigram(text, lang, float(s["bigram_cutoff"]), mc)
         if t:
             return Suggestion(t, "bigram", p)

@@ -52,14 +52,18 @@ class Encoder:
 
     @classmethod
     def load(cls, region_or_path: str, revision: str | None = None) -> "Encoder":
-        """A region code ("WA", "EU", ...), a Hub repo id, or a local folder (config.json, model.safetensors,
-        vocab.json)."""
+        """A region code ("WA", "EU", ...), a Hub repo id, a folder inside a Hub repo ("org/repo/WA", as in the
+        one-repo releases), or a local folder (config.json, model.safetensors, vocab.json)."""
         from dew import DewForMaskedLM
         p = Path(region_or_path)
         if not p.is_dir():
             from huggingface_hub import snapshot_download
             repo = region_or_path if "/" in region_or_path else f"{ORG}/YellowMIST-Encoder-15M-{region_or_path}"
-            p = Path(snapshot_download(repo, revision=revision, allow_patterns=["config.json", "model.safetensors", "vocab.json"]))
+            org, name, *sub = repo.split("/")
+            pre = "/".join(sub) + "/" if sub else ""
+            p = Path(snapshot_download(f"{org}/{name}", revision=revision,
+                                       allow_patterns=[pre + f for f in ("config.json", "model.safetensors", "vocab.json")]))
+            p = p / pre if pre else p
         model = DewForMaskedLM.from_pretrained(p)
         v = json.load(open(p / "vocab.json", encoding="utf-8"))
         return cls(model, list(v["vocab"]), list(v["labels"]), str(region_or_path))

@@ -9,6 +9,7 @@ export class YellowMistError extends Error {
 
 export interface ModelRef {
   task: string; region: string; repo: string; revision: string; languages: string[]; stability: string;
+  subfolder?: string;   // the model's folder inside the repo (none = the repo root)
 }
 
 let current: any = builtin;
@@ -27,7 +28,7 @@ export function ref(t: string, region: string): ModelRef {
   const x = task(t);
   const m = x.models[region];
   if (!m) throw new YellowMistError(`no ${t} model for region "${region}"; available: ${Object.keys(x.models).join(", ")}`);
-  return { task: t, region, repo: m.repo, revision: m.revision, languages: m.languages, stability: x.stability ?? "stable" };
+  return { task: t, region, repo: m.repo, revision: m.revision, languages: m.languages, stability: x.stability ?? "stable", subfolder: m.subfolder };
 }
 
 /** Every language label a task supports, e.g. languages("punct"). */

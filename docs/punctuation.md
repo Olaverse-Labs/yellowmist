@@ -45,4 +45,4 @@ on more text and will ship in an update.
     Capitals F1 is .60 to .79 depending on the region. The test text is web pages, with titles, lists and names in
     mixed case, and the larger model also falls short on it. Treat capitals as a helpful guess.
 
-Per-language scores are in each model card: `olaverse/YellowMIST-Punct-1.0-<REGION>`.
+Per-language scores are in the model card, per region: `olaverse/YellowMIST-Punct-1.0`.

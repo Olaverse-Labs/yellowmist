@@ -79,3 +79,32 @@ test("eagerness scales the calibrated settings like the Python package", () => {
   assert.equal(m.guard, null); assert.equal(m.margin, 0.75);
   assert.throws(() => glideSettings(s, 1.5));
 });
+
+test("piecesWithTokens matches piecesAtSpaces", async () => {
+  const { piecesAtSpaces, piecesWithTokens } = await import("../dist/text.js");
+  let seed = 1;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  for (let n = 0; n < 500; n++) {
+    const toks = Array.from({ length: 1 + Math.floor(rnd() * 12) }, () => pick(["", "a", "bb", "ccc", "dddddddddd", "x".repeat(25)]));
+    const limit = pick([5, 8, 12, 30]);
+    const got = piecesWithTokens(toks, limit);
+    assert.deepEqual(got.map(([p]) => p), piecesAtSpaces(toks.join(" "), limit));
+    for (const [p, i] of got) assert.equal(p.split(" ").length, i.length);
+  }
+});
+
+test("apply and ignore", async () => {
+  const ym = await import("../dist/index.js");
+  const t = "Mo fe lo si oja lola";
+  const fixes = [{ start: 16, end: 20, before: "lola", after: "lọ́la", kind: "accents" }, { start: 3, end: 5, before: "fe", after: "fẹ́", kind: "accents" },
+                 { start: 0, end: 2, before: "XX", after: "no", kind: "spelling" }, { start: 4, end: 5, before: "e", after: "z", kind: "spelling" }];
+  assert.equal(ym.apply(t, fixes), "Mo fẹ́ lo si oja lọ́la");
+  ym.ignore(["Olumide", " NAIJA "]);
+  ym.ignore("oja", "yor_Latn");
+  assert.deepEqual(ym.ignored("yor_Latn"), ["naija", "oja", "olumide"]);
+  assert.deepEqual(ym.ignored(), ["naija", "olumide"]);
+  ym.unignore(["naija", "olumide"]);
+  ym.unignore("oja", "yor_Latn");
+  assert.deepEqual(ym.ignored("yor_Latn"), []);
+});

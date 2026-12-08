@@ -33,7 +33,7 @@ npm install yellowmist        # JavaScript: browser and Node
 | **Punctuation and capitals** | Puts back punctuation and capitals in text that has none, in each language's own marks (`।` for Hindi, `።` for Amharic, `؟` for Arabic script) | 475 | stable |
 | **Language of every word** | Tags each word of mixed text with its language: Hinglish, Taglish, Sheng, Spanglish, Yoruba–English and more | 475 | stable |
 | **Word boundaries** | Finds the words in Thai, Lao, Khmer and Burmese, which are written without spaces | 4 | stable |
-| **Next-word suggestions** | Finishes the word being typed and suggests the next words, as a keyboard does | 475 | beta |
+| **Next-word suggestions** | Finishes the word being typed and suggests the next words, as a keyboard does | 475 | stable |
 | **Autocorrect and tone marks** | Fixes typos and puts back missing tone marks and accents (`Mo fe lo si oja` → `Mo fẹ lọ sí ọjà`) | 307 | beta |
 
 Every model is about 16 MB (8-bit), downloads the first time it is used, and gives the same results in Python, the

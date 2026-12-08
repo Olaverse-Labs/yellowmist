@@ -2,6 +2,31 @@
 
 Every change to the main branch is released as `0.1.N` on PyPI and npm.
 
+## Next release
+
+- Next-word suggestions are now **stable**.
+- **Glide 1.1:** next-word suggestions from the YellowMIST Decoder bases, for 427 languages, in one repo
+  ([`olaverse/YellowMIST-Glide-1.1`](https://huggingface.co/olaverse/YellowMIST-Glide-1.1)). In our benchmark it
+  saves more keystrokes than Glide 1.0 in most languages: 64 of 93 on chat messages, 146 of 269 on typed web text
+  (median 4.4% vs 4.0% and 6.2% vs 6.0%). The 48 languages where Glide 1.0 still does clearly better stay on it.
+- Faster suggestions: Glide 1.1 reads only the new text at each keystroke instead of the whole text again (about
+  28 ms per keystroke on one CPU thread in our test, 2–3 times faster than Glide 1.0). Its 8-bit file is the same
+  size as before and gives the same keystrokes saved as full precision.
+- `fallback=False` (`{ fallback: false }`) turns off the word-list fallback for suggestions.
+- Autocorrect for editors ([Fixes one by one](autocorrect.md#fixes-one-by-one-for-editors)):
+    - `check(text, lang)` returns each fix with its position, before and after, and kind (`spelling`, `context`,
+      `accents`); `apply(text, fixes)` makes the accepted ones.
+    - `range` checks only part of the text, still reading the rest as context.
+    - `kinds` limits the fixes to some kinds, in `check` and `mend` (for example tone marks only).
+    - `ignore(word)` keeps names, slang and brand names as typed; `unignore` and `ignored` manage the list.
+- `unload()` frees every loaded model.
+- **Rust crate** (`yellowmist` on crates.io): suggestions, punctuation, language of every word, word boundaries and
+  autocorrect with tone marks, with the same models and results as the Python and JavaScript packages ([Rust](rust.md)).
+- One repo per model family: Switch, Punct and Glide 1.0 each moved from twelve repos (one per region) into one repo
+  with a folder per region, e.g. [`olaverse/YellowMIST-Switch-1.0`](https://huggingface.co/olaverse/YellowMIST-Switch-1.0).
+  The files are unchanged; older versions of the packages keep working.
+- `yellowmist.train.Encoder.load` accepts a folder inside a repo, e.g. `"olaverse/YellowMIST-Switch-1.0/WA"`.
+
 ## 0.1.23 and later
 
 - `region=` on every task, and `prefer(lang, region)` to serve a language from another region from now on

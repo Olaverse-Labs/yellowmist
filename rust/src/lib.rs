@@ -1,0 +1,64 @@
+//! # yellowmist
+//!
+//! Tiny on-device text models for hundreds of languages, run with ONNX Runtime: next-word and phrase suggestions
+//! (Glide), punctuation and capitals (Punct), the language of every word in mixed text (Switch) and word boundaries
+//! for Thai, Lao, Khmer and Burmese (Segment). Models download once from the Hugging Face Hub, at the revision this
+//! crate pins, and run on the device afterwards. The same models and settings as the Python and JavaScript packages.
+//!
+//! ```no_run
+//! let s = yellowmist::suggest("I will see you at the", "eng_Latn")?;
+//! let p = yellowmist::punct("how are you doing today i hope all is well", "eng_Latn")?;
+//! let w = yellowmist::switch_langs("I dey come, abeg wait small", &["pcm_Latn", "eng_Latn"])?;
+//! let t = yellowmist::segment("สวัสดีครับวันนี้อากาศดี", "tha_Thai")?;
+//! # Ok::<(), yellowmist::Error>(())
+//! ```
+//!
+//! Autocorrect with tone marks and accents (Mend): [`mend`] and [`flag`].
+//!
+//! Languages use FLORES-style labels ("yor_Latn", "hin_Deva"); see [`languages`].
+
+mod eager;
+mod error;
+mod hub;
+pub mod manifest;
+pub mod mend;
+mod runtime;
+pub mod tasks;
+pub mod text;
+
+pub use error::{Error, Result};
+pub use manifest::{languages, prefer, preferences, ModelRef};
+pub use runtime::Precision;
+pub use tasks::glide::{suggest, suggest_settings, suggest_with, SuggestOptions, Suggestion};
+pub use mend::{Kind, MendResult};
+pub use tasks::mend::{apply, check, check_with, flag, flag_with, ignore, ignored, mend, mend_with, unignore, Fix, MendOptions};
+pub use tasks::punct::{punct, punct_with};
+pub use tasks::segment::{segment, segment_with};
+pub use tasks::switch::{switch, switch_langs, switch_with, SwitchOptions, Word};
+
+/// Options for `punct_with` and `segment_with`.
+#[derive(Debug, Clone, Default)]
+pub struct Options {
+    pub precision: Precision,
+    /// A region code (e.g. "WA") instead of the language's default (see [`prefer`]).
+    pub region: Option<String>,
+    /// Your own model for this call: a Hub repo id or a local folder.
+    pub model: Option<String>,
+    pub revision: Option<String>,
+}
+
+impl Options {
+    pub(crate) fn revision(&self) -> String {
+        self.revision.clone().unwrap_or_else(|| "main".into())
+    }
+}
+
+/// Free every loaded model (each is freed once no call is still using it; they load again on the next call).
+pub fn unload() {
+    runtime::unload_models();
+    tasks::glide::unload_glide();
+    tasks::mend::unload_mend();
+}
+
+/// The crate version.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
