@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#next-word-suggestions-beta" class="md-skip">
+        <a href="#next-word-suggestions" class="md-skip">
           Skip to content
         </a>
       
@@ -293,6 +293,25 @@
     
   
   JavaScript and the browser
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../rust/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Rust
 
       </a>
     </li>
@@ -811,6 +830,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../editor-plugins/" class="md-nav__link">
         
   
@@ -851,10 +897,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -872,8 +918,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1106,7 +1152,7 @@
   
 
 
-<h1 id="next-word-suggestions-beta">Next-word suggestions (beta)<a class="headerlink" href="#next-word-suggestions-beta" title="Permanent link">&para;</a></h1>
+<h1 id="next-word-suggestions">Next-word suggestions<a class="headerlink" href="#next-word-suggestions" title="Permanent link">&para;</a></h1>
 <p>Suggests the next word or phrase for the text typed so far, as a keyboard does, in 475 languages.</p>
 <div class="highlight"><pre><span></span><code><span class="n">r</span> <span class="o">=</span> <span class="n">ym</span><span class="o">.</span><span class="n">suggest</span><span class="p">(</span><span class="s2">"Thank you very much for your"</span><span class="p">,</span> <span class="s2">"eng_Latn"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">score</span><span class="p">)</span>    <span class="c1"># text is "" when nothing is confident enough to show</span>
@@ -1151,19 +1197,30 @@ suggestions (and shorter ones), lower shows fewer, safer ones.</p>
 <td>the word-list fallback's cutoff, 0–1; <code>None</code> / <code>null</code> turns the fallback off</td>
 </tr>
 <tr>
-<td><code>min_chars</code> / <code>minChars</code></td>
-<td>the shortest suggestion worth showing, in characters</td>
+<td><code>fallback</code></td>
+<td><code>False</code> / <code>false</code>: only the model's own suggestions, never the word-list fallback (default on)</td>
 </tr>
 </tbody>
 </table>
+<p>To show only the model's own suggestions, with no word-list fallback:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">suggest</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"eng_Latn"</span><span class="p">,</span> <span class="n">fallback</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">suggest</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span><span class="w"> </span><span class="s2">"eng_Latn"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fallback</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<p><div class="highlight"><pre><span></span><code><span class="n">yellowmist</span><span class="p">::</span><span class="n">suggest_with</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="s">"eng_Latn"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">SuggestOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">fallback</span><span class="p">:</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="kc">false</span><span class="p">),</span><span class="w"> </span><span class="o">..</span><span class="nb">Default</span><span class="p">::</span><span class="n">default</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="o">?</span><span class="p">;</span>
+</code></pre></div>
+| <code>min_chars</code> / <code>minChars</code> | the shortest suggestion worth showing, in characters |</p>
 <h2 id="how-good-is-it">How good is it<a class="headerlink" href="#how-good-is-it" title="Permanent link">&para;</a></h2>
-<p>Share of keystrokes saved on held-out typed text varies a lot by language: about a third for English, a tenth for
-Hausa, and a few percent for languages with little web text. Every model card lists its languages:
-<code>olaverse/YellowMIST-Glide-1.0-&lt;REGION&gt;</code>.</p>
-<div class="admonition warning">
-<p class="admonition-title">Beta</p>
-<p>Good on written text, weaker on chat. Each suggestion runs the model several times, so in a browser call it from
-a Web Worker.</p>
+<p>Share of keystrokes saved on held-out typed text varies a lot by language: about 40% for English, 17% for Hausa,
+and a few percent for languages with little web text. Most languages use Glide 1.1
+(<a href="https://huggingface.co/olaverse/YellowMIST-Glide-1.1"><code>olaverse/YellowMIST-Glide-1.1</code></a>, a folder per region);
+the 48 where Glide 1.0 still does clearly better use it
+(<a href="https://huggingface.co/olaverse/YellowMIST-Glide-1.0"><code>olaverse/YellowMIST-Glide-1.0</code></a>). The model cards list the
+languages and their results.</p>
+<div class="admonition tip">
+<p class="admonition-title">In the browser</p>
+<p>Each suggestion runs the model several times (about 30 ms per keystroke on one CPU core), so in a browser call
+it from a Web Worker to keep typing smooth.</p>
 </div>
 
 

@@ -301,6 +301,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../rust/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Rust
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../editor-plugins/" class="md-tabs__link">
         
   
@@ -724,6 +743,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../editor-plugins/" class="md-nav__link">
         
   
@@ -764,10 +810,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -785,8 +831,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -980,6 +1026,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#next-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0123-and-later" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1047,6 +1104,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#next-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0123-and-later" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1101,6 +1169,33 @@
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>Every change to the main branch is released as <code>0.1.N</code> on PyPI and npm.</p>
+<h2 id="next-release">Next release<a class="headerlink" href="#next-release" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Next-word suggestions are now <strong>stable</strong>.</li>
+<li><strong>Glide 1.1:</strong> next-word suggestions from the YellowMIST Decoder bases, for 427 languages, in one repo
+  (<a href="https://huggingface.co/olaverse/YellowMIST-Glide-1.1"><code>olaverse/YellowMIST-Glide-1.1</code></a>). In our benchmark it
+  saves more keystrokes than Glide 1.0 in most languages: 64 of 93 on chat messages, 146 of 269 on typed web text
+  (median 4.4% vs 4.0% and 6.2% vs 6.0%). The 48 languages where Glide 1.0 still does clearly better stay on it.</li>
+<li>Faster suggestions: Glide 1.1 reads only the new text at each keystroke instead of the whole text again (about
+  28 ms per keystroke on one CPU thread in our test, 2–3 times faster than Glide 1.0). Its 8-bit file is the same
+  size as before and gives the same keystrokes saved as full precision.</li>
+<li><code>fallback=False</code> (<code>{ fallback: false }</code>) turns off the word-list fallback for suggestions.</li>
+<li>Autocorrect for editors (<a href="../autocorrect/#fixes-one-by-one-for-editors">Fixes one by one</a>):<ul>
+<li><code>check(text, lang)</code> returns each fix with its position, before and after, and kind (<code>spelling</code>, <code>context</code>,
+  <code>accents</code>); <code>apply(text, fixes)</code> makes the accepted ones.</li>
+<li><code>range</code> checks only part of the text, still reading the rest as context.</li>
+<li><code>kinds</code> limits the fixes to some kinds, in <code>check</code> and <code>mend</code> (for example tone marks only).</li>
+<li><code>ignore(word)</code> keeps names, slang and brand names as typed; <code>unignore</code> and <code>ignored</code> manage the list.</li>
+</ul>
+</li>
+<li><code>unload()</code> frees every loaded model.</li>
+<li><strong>Rust crate</strong> (<code>yellowmist</code> on crates.io): suggestions, punctuation, language of every word, word boundaries and
+  autocorrect with tone marks, with the same models and results as the Python and JavaScript packages (<a href="../rust/">Rust</a>).</li>
+<li>One repo per model family: Switch, Punct and Glide 1.0 each moved from twelve repos (one per region) into one repo
+  with a folder per region, e.g. <a href="https://huggingface.co/olaverse/YellowMIST-Switch-1.0"><code>olaverse/YellowMIST-Switch-1.0</code></a>.
+  The files are unchanged; older versions of the packages keep working.</li>
+<li><code>yellowmist.train.Encoder.load</code> accepts a folder inside a repo, e.g. <code>"olaverse/YellowMIST-Switch-1.0/WA"</code>.</li>
+</ul>
 <h2 id="0123-and-later">0.1.23 and later<a class="headerlink" href="#0123-and-later" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>region=</code> on every task, and <code>prefer(lang, region)</code> to serve a language from another region from now on

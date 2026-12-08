@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../rust/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Rust
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../editor-plugins/" class="md-tabs__link">
         
   
@@ -729,6 +748,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#fixes-one-by-one-for-editors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes one by one, for editors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fixes one by one, for editors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#only-part-of-the-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Only part of the text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#only-some-kinds-of-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Only some kinds of fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#words-never-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words never changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#freeing-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Freeing memory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#modes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -822,6 +902,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../editor-plugins/" class="md-nav__link">
         
   
@@ -862,10 +969,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -883,8 +990,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1065,6 +1172,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#fixes-one-by-one-for-editors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes one by one, for editors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fixes one by one, for editors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#only-part-of-the-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Only part of the text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#only-some-kinds-of-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Only some kinds of fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#words-never-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words never changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#freeing-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Freeing memory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#modes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1138,6 +1306,82 @@
 <span class="n">ym</span><span class="o">.</span><span class="n">flag</span><span class="p">(</span><span class="s2">"Ich freue mich sehr, Sie heute zu sehn"</span><span class="p">,</span> <span class="s2">"deu_Latn"</span><span class="p">)</span>   <span class="c1"># spell-check view: [(word, flagged), ...]</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">mend</span><span class="p">(</span><span class="s2">"Toi muon di cho mua ca"</span><span class="p">,</span><span class="w"> </span><span class="s2">"vie_Latn"</span><span class="p">);</span>
+</code></pre></div>
+<h2 id="fixes-one-by-one-for-editors">Fixes one by one, for editors<a class="headerlink" href="#fixes-one-by-one-for-editors" title="Permanent link">&para;</a></h2>
+<p><code>check</code> returns the fixes as edits, in order and never overlapping, so an editor can underline each one and let the
+person accept or reject it. <code>apply</code> makes the accepted ones.</p>
+<div class="highlight"><pre><span></span><code><span class="n">fixes</span> <span class="o">=</span> <span class="n">ym</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="s2">"I recieve teh letter yesterday"</span><span class="p">,</span> <span class="s2">"eng_Latn"</span><span class="p">)</span>
+<span class="c1"># [Fix(start=2, end=9, before='recieve', after='receive', kind='spelling'), ...]</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="s2">"I recieve teh letter yesterday"</span><span class="p">,</span> <span class="n">fixes</span><span class="p">)</span>          <span class="c1"># make them all, or pass only the accepted ones</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">fixes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">check</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span><span class="w"> </span><span class="s2">"eng_Latn"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">fixed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">apply</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span><span class="w"> </span><span class="nx">fixes</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nx">f</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">accepted</span><span class="p">(</span><span class="nx">f</span><span class="p">)));</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">fixes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">yellowmist</span><span class="p">::</span><span class="n">check</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="s">"eng_Latn"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">fixed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">yellowmist</span><span class="p">::</span><span class="n">apply</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">fixes</span><span class="p">);</span>
+</code></pre></div>
+<p>Each fix has <code>start</code> and <code>end</code> (where it is in your text), <code>before</code>, <code>after</code> and <code>kind</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"spelling"</code></td>
+<td>a word that is not a word (a typo)</td>
+</tr>
+<tr>
+<td><code>"context"</code></td>
+<td>a real word used wrongly</td>
+</tr>
+<tr>
+<td><code>"accents"</code></td>
+<td>tone marks or accents put back</td>
+</tr>
+</tbody>
+</table>
+<p>Offsets are each language's own string positions: characters (code points) in Python, string indices in
+JavaScript (what editors such as ProseMirror use), byte offsets in Rust. <code>apply</code> skips a fix whose <code>before</code> no longer
+matches the text at its place, so fixes from an older version of the text are never applied in the wrong spot.</p>
+<h3 id="only-part-of-the-text">Only part of the text<a class="headerlink" href="#only-part-of-the-text" title="Permanent link">&para;</a></h3>
+<p><code>range</code> checks only the words overlapping it (for example the sentence being typed), while the model still reads
+the rest of the text as context. Parts of a long document far from the range are skipped, which is faster.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"yor_Latn"</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">180</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">check</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">range</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">120</span><span class="p">,</span><span class="w"> </span><span class="mf">180</span><span class="p">]</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<h3 id="only-some-kinds-of-fix">Only some kinds of fix<a class="headerlink" href="#only-some-kinds-of-fix" title="Permanent link">&para;</a></h3>
+<p><code>kinds</code> limits the fixes to some kinds, in <code>check</code> and in <code>mend</code>. For example, only put back tone marks, never
+change spellings:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"yor_Latn"</span><span class="p">,</span> <span class="n">kinds</span><span class="o">=</span><span class="p">[</span><span class="s2">"accents"</span><span class="p">])</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">mend</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"yor_Latn"</span><span class="p">,</span> <span class="n">kinds</span><span class="o">=</span><span class="p">[</span><span class="s2">"spelling"</span><span class="p">,</span> <span class="s2">"context"</span><span class="p">])</span>     <span class="c1"># corrections only, no tone marks</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">check</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kinds</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"accents"</span><span class="p">]</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<h3 id="words-never-changed">Words never changed<a class="headerlink" href="#words-never-changed" title="Permanent link">&para;</a></h3>
+<p>Names, slang and brand names can be corrected again and again. <code>ignore</code> keeps them as typed in <code>check</code>, <code>mend</code> and
+<code>flag</code>: no correction, no tone marks added. Case does not matter.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">ignore</span><span class="p">(</span><span class="s2">"Olumide"</span><span class="p">,</span> <span class="s2">"Naija"</span><span class="p">)</span>                    <span class="c1"># every language</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">ignore</span><span class="p">(</span><span class="s2">"oja"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"yor_Latn"</span><span class="p">)</span>                <span class="c1"># one language</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">unignore</span><span class="p">(</span><span class="s2">"Naija"</span><span class="p">)</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">ignored</span><span class="p">(</span><span class="s2">"yor_Latn"</span><span class="p">)</span>                           <span class="c1"># the list: every-language words plus this language's</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nx">ym</span><span class="p">.</span><span class="nx">ignore</span><span class="p">([</span><span class="s2">"Olumide"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Naija"</span><span class="p">]);</span>
+<span class="nx">ym</span><span class="p">.</span><span class="nx">ignore</span><span class="p">(</span><span class="s2">"oja"</span><span class="p">,</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">yellowmist</span><span class="p">::</span><span class="n">ignore</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="s">"Olumide"</span><span class="p">,</span><span class="w"> </span><span class="s">"Naija"</span><span class="p">],</span><span class="w"> </span><span class="nb">None</span><span class="p">);</span>
+<span class="n">yellowmist</span><span class="p">::</span><span class="n">ignore</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="s">"oja"</span><span class="p">],</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="s">"yor_Latn"</span><span class="p">));</span>
+</code></pre></div>
+<p>The list lives in memory: save <code>ignored()</code> and pass it to <code>ignore</code> when your app starts.</p>
+<h2 id="freeing-memory">Freeing memory<a class="headerlink" href="#freeing-memory" title="Permanent link">&para;</a></h2>
+<p><code>unload()</code> frees every loaded model (they load again on the next call). It is useful in the browser and on phones
+when autocorrect or suggestions are switched off.</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">unload</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">unload</span><span class="p">();</span>
 </code></pre></div>
 <h2 id="modes">Modes<a class="headerlink" href="#modes" title="Permanent link">&para;</a></h2>
 <p>Each language has a calibrated mode:</p>

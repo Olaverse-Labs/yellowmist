@@ -303,6 +303,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../rust/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Rust
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../editor-plugins/" class="md-tabs__link">
         
   
@@ -726,6 +745,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../editor-plugins/" class="md-nav__link">
         
   
@@ -766,10 +812,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -787,8 +833,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1107,7 +1153,7 @@
 <thead>
 <tr>
 <th>Model</th>
-<th>Repos</th>
+<th>Repo</th>
 <th>Languages</th>
 <th>Size</th>
 </tr>
@@ -1121,13 +1167,13 @@
 </tr>
 <tr>
 <td>Punctuation and capitals</td>
-<td><code>YellowMIST-Punct-1.0-&lt;REGION&gt;</code></td>
+<td><code>YellowMIST-Punct-1.0</code> (a folder per region)</td>
 <td>356</td>
 <td>about 16 MB int8</td>
 </tr>
 <tr>
 <td>Language of every word</td>
-<td><code>YellowMIST-Switch-1.0-&lt;REGION&gt;</code></td>
+<td><code>YellowMIST-Switch-1.0</code> (a folder per region)</td>
 <td>475</td>
 <td>about 16 MB int8</td>
 </tr>
@@ -1139,9 +1185,9 @@
 </tr>
 <tr>
 <td>Next-word suggestions</td>
-<td><code>YellowMIST-Glide-1.0-&lt;REGION&gt;</code></td>
+<td><code>YellowMIST-Glide-1.1</code> (a folder per region); <code>YellowMIST-Glide-1.0</code> for 48 languages</td>
 <td>475</td>
-<td>about 16 MB int8</td>
+<td>about 21 MB int8</td>
 </tr>
 <tr>
 <td>Autocorrect and tone marks (beta)</td>
@@ -1191,7 +1237,7 @@ over both.</p>
 <li><a href="../punctuation/">Punctuation</a>: ahead of an XLM-RoBERTa model 18 times larger in 8 of 10 regions it covers.</li>
 <li><a href="../code-switching/">Language of every word</a>: 95.2% on LinCE Spanish–English and 94.1% on Hindi–English.</li>
 <li><a href="../segmentation/">Word boundaries</a>: level with the standard open tools for Thai, Lao and Burmese.</li>
-<li><a href="../suggestions/">Suggestions</a>: beta; per-language results in the model cards.</li>
+<li><a href="../suggestions/">Suggestions</a>: stable; per-language results in the model cards.</li>
 <li><a href="../autocorrect/">Autocorrect</a>: beta; per-language modes and results in the model card.</li>
 </ul>
 <p>All scores are on held-out text the models never saw in training.</p>

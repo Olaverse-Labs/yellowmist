@@ -303,6 +303,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../rust/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Rust
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../editor-plugins/" class="md-tabs__link">
         
   
@@ -726,6 +745,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../editor-plugins/" class="md-nav__link">
         
   
@@ -766,10 +812,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -787,8 +833,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1166,6 +1212,26 @@ go in a final object (<code>{ langs, precision, model }</code>).</p>
 <td><code>flag(text, lang, opts)</code></td>
 <td><code>[(word, flagged), ...]</code> (beta)</td>
 </tr>
+<tr>
+<td><code>check(text, lang, kinds=..., range=...)</code></td>
+<td><code>check(text, lang, { kinds, range, ... })</code></td>
+<td><code>[Fix(start, end, before, after, kind), ...]</code> (beta)</td>
+</tr>
+<tr>
+<td><code>apply(text, fixes)</code></td>
+<td><code>apply(text, fixes)</code></td>
+<td>the text with those fixes made</td>
+</tr>
+<tr>
+<td><code>ignore(*words, lang=None)</code>, <code>unignore(...)</code>, <code>ignored(lang=None)</code></td>
+<td><code>ignore(words, lang?)</code>, <code>unignore(...)</code>, <code>ignored(lang?)</code></td>
+<td>words autocorrect never changes</td>
+</tr>
+<tr>
+<td><code>unload()</code></td>
+<td><code>unload()</code></td>
+<td>frees every loaded model</td>
+</tr>
 </tbody>
 </table>
 <p>Every task also takes:</p>
@@ -1212,13 +1278,18 @@ go in a final object (<code>{ langs, precision, model }</code>).</p>
 <tbody>
 <tr>
 <td><code>suggest</code></td>
-<td><code>eagerness</code>, <code>cutoff</code>, <code>bigram_cutoff</code>, <code>min_chars</code></td>
-<td><code>eagerness</code>, <code>cutoff</code>, <code>bigramCutoff</code>, <code>minChars</code></td>
+<td><code>eagerness</code>, <code>cutoff</code>, <code>bigram_cutoff</code>, <code>min_chars</code>, <code>fallback</code></td>
+<td><code>eagerness</code>, <code>cutoff</code>, <code>bigramCutoff</code>, <code>minChars</code>, <code>fallback</code></td>
 </tr>
 <tr>
 <td><code>mend</code></td>
-<td><code>eagerness</code>, <code>mode</code>, <code>threshold</code>, <code>margin</code>, <code>restore_confidence</code>, <code>restore</code></td>
-<td><code>eagerness</code>, <code>mode</code>, <code>threshold</code>, <code>margin</code>, <code>restoreConfidence</code>, <code>restore</code></td>
+<td><code>eagerness</code>, <code>mode</code>, <code>threshold</code>, <code>margin</code>, <code>restore_confidence</code>, <code>restore</code>, <code>kinds</code></td>
+<td><code>eagerness</code>, <code>mode</code>, <code>threshold</code>, <code>margin</code>, <code>restoreConfidence</code>, <code>restore</code>, <code>kinds</code></td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td><code>kinds</code>, <code>range</code>, <code>eagerness</code>, <code>threshold</code>, <code>margin</code>, <code>restore_confidence</code></td>
+<td><code>kinds</code>, <code>range</code>, <code>eagerness</code>, <code>threshold</code>, <code>margin</code>, <code>restoreConfidence</code></td>
 </tr>
 <tr>
 <td><code>flag</code></td>
