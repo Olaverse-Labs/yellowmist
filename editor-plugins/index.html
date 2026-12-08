@@ -840,6 +840,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="TipTap and ProseMirror">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixes-one-by-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes one by one
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1092,6 +1109,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="TipTap and ProseMirror">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixes-one-by-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes one by one
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1130,8 +1164,9 @@
 <p><code>yellowmist-tiptap</code> adds on-device writing help to any TipTap or ProseMirror editor:</p>
 <ul>
 <li><strong>Ghost text:</strong> the next word or phrase appears in grey at the cursor. Tab accepts, Escape dismisses.</li>
-<li><strong>Autocorrect underlines</strong> (beta): words YellowMIST would change get a wavy underline, with the suggestion on
-  hover. <code>applyCorrections</code> accepts them all.</li>
+<li><strong>Autocorrect underlines</strong> (beta): words YellowMIST would change get a wavy underline, coloured by kind (spelling,
+  a real word used wrongly, tone marks), with the fix on hover. Click handling lets you accept or ignore each one;
+  <code>applyCorrections</code> accepts them all.</li>
 <li><strong>Restore punctuation:</strong> puts back punctuation and capitals in the selection or the current paragraph.</li>
 </ul>
 <div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>yellowmist-tiptap
@@ -1192,15 +1227,45 @@
 <tr>
 <td><code>client</code></td>
 <td>the <code>yellowmist</code> package</td>
-<td>where the models run; pass an object with <code>suggest</code>, <code>mend</code> and <code>punct</code> that forwards to a Web Worker</td>
+<td>where the models run; pass an object with <code>suggest</code>, <code>mend</code>, <code>punct</code> (and <code>check</code>, <code>ignore</code> for fixes one by one) that forwards to a Web Worker</td>
 </tr>
 <tr>
 <td><code>onError</code></td>
 <td><code>console.warn</code></td>
 <td>model errors</td>
 </tr>
+<tr>
+<td><code>kinds</code></td>
+<td>all</td>
+<td>which fixes to underline: <code>"spelling"</code>, <code>"context"</code> (a real word used wrongly), <code>"accents"</code>; an array or a function</td>
+</tr>
+<tr>
+<td><code>fallback</code></td>
+<td><code>true</code></td>
+<td><code>false</code>: ghost text only from the model, never the word-list fallback</td>
+</tr>
+<tr>
+<td><code>onFixClick</code></td>
+<td>none</td>
+<td>called with <code>(fix, rect, view)</code> when an underlined word is clicked</td>
+</tr>
 </tbody>
 </table>
+<h3 id="fixes-one-by-one">Fixes one by one<a class="headerlink" href="#fixes-one-by-one" title="Permanent link">&para;</a></h3>
+<p>Underlines are coloured by kind (<code>ym-spelling</code>, <code>ym-context</code>, <code>ym-accents</code>). <code>onFixClick</code> is called when one is
+clicked, so you can show a small menu; <code>acceptFix</code> makes that fix and <code>ignoreFix</code> keeps the word as typed from now
+on (the <a href="https://huggingface.co/spaces/olaverse/yellowmist-playground">playground</a> does exactly this):</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">YellowMist</span><span class="p">,</span><span class="w"> </span><span class="nx">acceptFix</span><span class="p">,</span><span class="w"> </span><span class="nx">ignoreFix</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yellowmist-tiptap"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">opts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">onFixClick</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">fix</span><span class="p">,</span><span class="w"> </span><span class="nx">rect</span><span class="p">,</span><span class="w"> </span><span class="nx">view</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">showMenu</span><span class="p">(</span><span class="nx">rect</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">// fix: { from, to, before, after, kind }</span>
+<span class="w">    </span><span class="nx">accept</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">acceptFix</span><span class="p">(</span><span class="nx">view</span><span class="p">,</span><span class="w"> </span><span class="nx">fix</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">ignore</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">ignoreFix</span><span class="p">(</span><span class="nx">view</span><span class="p">,</span><span class="w"> </span><span class="nx">fix</span><span class="p">,</span><span class="w"> </span><span class="nx">opts</span><span class="p">),</span>
+<span class="w">  </span><span class="p">}),</span>
+<span class="p">};</span>
+<span class="ow">new</span><span class="w"> </span><span class="nx">Editor</span><span class="p">({</span><span class="w"> </span><span class="nx">extensions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">StarterKit</span><span class="p">,</span><span class="w"> </span><span class="nx">YellowMist</span><span class="p">.</span><span class="nx">configure</span><span class="p">(</span><span class="nx">opts</span><span class="p">)]</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
 <h2 id="more-editors">More editors<a class="headerlink" href="#more-editors" title="Permanent link">&para;</a></h2>
 <p>Plugins for Lexical, Quill, CKEditor, TinyMCE, a browser extension, VS Code, Obsidian, WordPress and Office are
 planned. They all build on the same JavaScript package.</p>
