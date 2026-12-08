@@ -24,6 +24,16 @@
         <select id="langs2" hidden></select>
         <label id="eager-label" for="eager" hidden><span id="eager-text">Suggestions</span>: fewer <input id="eager" type="range" min="0" max="1" step="0.05" value="0.5"> more</label>
       </div>
+      <div class="row" id="opts-suggest" hidden>
+        <label><input type="checkbox" id="fallback" checked> word-list fallback</label>
+        <span class="note">Tab accepts the suggestion.</span>
+      </div>
+      <div class="row" id="opts-mend" hidden>
+        <span class="note">Fix:</span>
+        <label class="kind k-spelling"><input type="checkbox" name="kind" value="spelling" checked> spelling</label>
+        <label class="kind k-context"><input type="checkbox" name="kind" value="context" checked> wrong word</label>
+        <label class="kind k-accents"><input type="checkbox" name="kind" value="accents" checked> tone marks and accents</label>
+      </div>
       <textarea id="input" rows="5" spellcheck="false"></textarea>
       <div class="row">
         <button id="run">Run</button>
@@ -35,7 +45,7 @@
   </main>
 
   <footer>
-    <a href="https://huggingface.co/olaverse">olaverse</a> · <code>pip install yellowmist</code> · <code>npm install yellowmist</code> · Apache-2.0
+    <a href="https://huggingface.co/olaverse">olaverse</a> · <code>pip install yellowmist</code> · <code>npm install yellowmist</code> · <code>cargo add yellowmist</code> · Apache-2.0
   </footer>
   <script type="module" src="main.js"></script>
 </body>

@@ -24,13 +24,13 @@ const TASKS = {
     examples: { tha_Thai: "ภาษาไทยไม่มีช่องว่างระหว่างคำ", lao_Laoo: "ຂ້ອຍຮັກພາສາລາວຫຼາຍ", khm_Khmr: "ខ្ញុំស្រលាញ់ភាសាខ្មែរ", mya_Mymr: "မင်္ဂလာပါ ကျွန်တော်နေကောင်းပါတယ်" },
   },
   suggest: {
-    name: "Next word", lang: "eng_Latn", live: true, beta: true,
-    about: "Suggests the next word or phrase as you type (beta). Type in the box: the grey text is the suggestion.",
+    name: "Next word", lang: "eng_Latn", live: true,
+    about: "Suggests the next word or phrase as you type. Type in the box: the grey text is the suggestion; Tab accepts it.",
     examples: { eng_Latn: "Thank you very much for your", swh_Latn: "Nitakupigia simu bada", hau_Latn: "Ina kwana, yaya ai", spa_Latn: "Muchas gracias por tu" },
   },
   mend: {
     name: "Autocorrect", lang: "yor_Latn", beta: true,
-    about: "Fixes typos and puts back missing tone marks and accents (beta). The first run downloads about 12 MB.",
+    about: "Fixes typos and wrong words, and puts back missing tone marks and accents (beta). Accept or ignore each fix, as an editor would. The first run downloads about 12 MB.",
     examples: { yor_Latn: "Mo fe lo si oja lati ra eja ati eran", vie_Latn: "Toi muon di cho mua ca va thit", fra_Latn: "Je suis tres contant de vous voir aujourdhui",
                 deu_Latn: "Ich freue mich sehr, Sie heute zu sehn", hau_Latn: "Ina so in tafi kasuwa gobe" },
   },
@@ -80,6 +80,8 @@ function selectTask(t) {
   $("langs2").hidden = $("langs2-label").hidden = !two;
   $("eager-label").hidden = !(t === "suggest" || t === "mend" || t === "switch");
   $("eager-text").textContent = t === "switch" ? "Switches" : t === "mend" ? "Corrections" : "Suggestions";
+  $("opts-suggest").hidden = t !== "suggest";
+  $("opts-mend").hidden = t !== "mend";
   $("eager").value = "0.5";
   $("input").value = T.examples[T.lang] ?? "";
   $("output").innerHTML = "";
@@ -103,12 +105,50 @@ function render(r) {
   else if (task === "switch") {
     const langs = [...new Set(r.map((w) => w.lang))];
     out.innerHTML = `<p class="big">${r.map((w) => `<span class="tag ${COLORS[langs.indexOf(w.lang) % COLORS.length]}" title="${w.lang} · ${(w.score * 100).toFixed(0)}%">${esc(w.text)}<small>${w.lang.split("_")[0]}</small></span>`).join(" ")}</p>`;
-  } else if (task === "mend") {
-    const a = $("input").value.trim().split(/\s+/), b = r.suggestion.split(/\s+/);
-    const words = b.map((w, i) => (w !== a[i] ? `<mark title="was: ${esc(a[i] ?? "")}">${esc(w)}</mark>` : esc(w))).join(" ");
-    out.innerHTML = `<p class="big">${words}</p><p class="note">${r.mode === "auto" ? "Applied automatically for this language." : r.mode === "suggest" ? "This language is in suggest mode: an app would offer these changes, not apply them." : "Autocorrect is off for this language; shown for reference."}</p>`;
   }
 }
+
+// --- autocorrect: fixes one by one --------------------------------------------------------------------------------
+const KIND = { spelling: "spelling", context: "wrong word", accents: "tone marks" };
+let fixes = [];
+
+function renderFixes() {
+  const text = $("input").value, out = $("output");
+  let html = "", pos = 0;
+  fixes.forEach((f, i) => {
+    html += esc(text.slice(pos, f.start)) + `<mark class="fix k-${f.kind}" title="${esc(KIND[f.kind])}: ${esc(f.before)} → ${esc(f.after)}">${esc(f.after)}</mark>`;
+    pos = f.end;
+  });
+  html += esc(text.slice(pos));
+  const list = fixes.map((f, i) => `<li><span class="kind k-${f.kind}">${KIND[f.kind]}</span> <s>${esc(f.before)}</s> → <b>${esc(f.after)}</b>
+    <button class="mini" data-act="accept" data-i="${i}">Accept</button><button class="mini ghost" data-act="ignore" data-i="${i}">Ignore "${esc(f.before)}"</button></li>`).join("");
+  out.innerHTML = fixes.length
+    ? `<p class="big">${html}</p><ul class="fixes">${list}</ul><p><button class="mini" data-act="all">Accept all</button></p><p class="note" id="ignored-note"></p>`
+    : `<p class="note">No fixes: the text looks right, or the model is not sure enough (move the slider to the right for more).</p><p class="note" id="ignored-note"></p>`;
+  showIgnored();
+}
+
+async function showIgnored() {
+  const r = await call("ignored", { lang: $("lang").value.trim() });
+  const el = $("ignored-note");
+  if (el && r.ok && r.r.length) el.innerHTML = `Never changed: ${r.r.map((w) => `<button class="chip" data-act="unignore" data-w="${esc(w)}" title="Remove">${esc(w)} ×</button>`).join(" ")}`;
+}
+
+$("output").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-act]");
+  if (!b || task !== "mend") return;
+  const act = b.dataset.act, lang = $("lang").value.trim();
+  if (act === "accept" || act === "all") {
+    const chosen = act === "all" ? fixes : [fixes[Number(b.dataset.i)]];
+    const r = await call("apply", { text: $("input").value, fixes: chosen });
+    if (r.ok) $("input").value = r.r;
+  } else if (act === "ignore") {
+    await call("ignore", { word: fixes[Number(b.dataset.i)].before, lang });
+  } else if (act === "unignore") {
+    await call("unignore", { word: b.dataset.w, lang });
+  }
+  run();
+});
 
 let runSeq = 0;
 async function run() {
@@ -116,29 +156,32 @@ async function run() {
   const text = $("input").value;
   const lang = $("lang").value.trim();
   const args = task === "switch" ? { text, langs: [lang, $("langs2").value.trim()].filter(Boolean), sensitivity: Number($("eager").value) }
-    : task === "mend" ? { text, lang, eagerness: Number($("eager").value) } : { text, lang };
+    : task === "mend" ? { text, lang, eagerness: Number($("eager").value), kinds: [...document.querySelectorAll('input[name="kind"]:checked')].map((x) => x.value) }
+    : { text, lang };
   status("Running… (the first run downloads the model, about 15 MB)");
   $("run").disabled = true;
-  const r = await call(task, args);
+  if (task === "mend" && !args.kinds.length) { $("run").disabled = false; fixes = []; renderFixes(); status(""); return; }
+  const r = await call(task === "mend" ? "check" : task, args);
   if (forTask === task) $("run").disabled = false;
   if (my !== runSeq || forTask !== task) return;   // a newer run or another tab: this result is stale
   if (!r.ok) { status(r.error, "err"); return; }
   status(`${r.ms} ms`);
-  render(r.r);
+  if (task === "mend") { fixes = r.r; renderFixes(); } else render(r.r);
 }
 
-var timer = null, liveSeq = 0;
+var timer = null, liveSeq = 0, lastSuggestion = "";
 function runSuggest() {
   clearTimeout(timer);
   timer = setTimeout(async () => {
     const my = ++liveSeq;
     const text = $("input").value;
     status("Thinking…");
-    const r = await call("suggest", { text, lang: $("lang").value.trim(), eagerness: Number($("eager").value) });
+    const r = await call("suggest", { text, lang: $("lang").value.trim(), eagerness: Number($("eager").value), fallback: $("fallback").checked });
     if (my !== liveSeq) return;
     if (!r.ok) { status(r.error, "err"); return; }
     status(`${r.ms} ms${r.r.source ? " · " + r.r.source : ""}`);
-    $("output").innerHTML = `<p class="big">${esc(text)}<span class="ghosttext">${esc(r.r.text)}</span></p><p class="note">${r.r.text ? "Press Tab in a real keyboard to accept." : "No suggestion confident enough to show."}</p>`;
+    lastSuggestion = r.r.text;
+    $("output").innerHTML = `<p class="big">${esc(text)}<span class="ghosttext">${esc(r.r.text)}</span></p><p class="note">${r.r.text ? "Tab accepts it." : "No suggestion confident enough to show."}</p>`;
   }, 250);
 }
 
@@ -161,5 +204,15 @@ $("lang").addEventListener("change", () => {
   $("output").innerHTML = ""; status("");
   if (T.live) runSuggest();
 });
-$("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); });
+$("input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run();
+  if (e.key === "Tab" && TASKS[task].live && lastSuggestion) {        // accept the suggestion, as a keyboard does
+    e.preventDefault();
+    $("input").value += lastSuggestion;
+    lastSuggestion = "";
+    runSuggest();
+  }
+});
+$("fallback").addEventListener("change", () => { if (TASKS[task].live) runSuggest(); });
+document.querySelectorAll('input[name="kind"]').forEach((x) => x.addEventListener("change", () => { if (task === "mend") run(); }));
 selectTask("punct");

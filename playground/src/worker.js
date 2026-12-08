@@ -12,8 +12,13 @@ const ops = {
   punct: ({ text, lang }) => ym.punct(text, lang),
   switch: ({ text, langs, region, sensitivity }) => ym.switchLangs(text, { langs: langs?.length ? langs : undefined, region: region || undefined, sensitivity }),
   segment: ({ text, lang }) => ym.segment(text, lang),
-  suggest: ({ text, lang, eagerness }) => ym.suggest(text, lang, { eagerness }),
+  suggest: ({ text, lang, eagerness, fallback }) => ym.suggest(text, lang, { eagerness, fallback }),
   mend: ({ text, lang, eagerness }) => ym.mend(text, lang, { eagerness }),
+  check: ({ text, lang, eagerness, kinds }) => ym.check(text, lang, { eagerness, kinds }),
+  apply: ({ text, fixes }) => ym.apply(text, fixes),
+  ignore: ({ word, lang }) => { ym.ignore(word, lang); return ym.ignored(lang); },
+  unignore: ({ word, lang }) => { ym.unignore(word, lang); return ym.ignored(lang); },
+  ignored: ({ lang }) => ym.ignored(lang),
 };
 
 self.onmessage = async (e) => {

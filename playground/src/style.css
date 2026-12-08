@@ -50,3 +50,14 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background:
 #eager-label { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; }
 #eager { width: 120px; accent-color: var(--accent); padding: 0; }
 #eager-label[hidden] { display: none; }
+.kind { font-size: 12px; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); }
+.k-spelling { --k: var(--c1); } .k-context { --k: var(--c3); } .k-accents { --k: var(--c2); }
+span.kind, label.kind { border-color: var(--k); color: var(--fg); background: color-mix(in srgb, var(--k) 12%, var(--card)); }
+mark.fix { background: color-mix(in srgb, var(--k) 18%, var(--card)); border-bottom: 2px solid var(--k); }
+ul.fixes { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+ul.fixes li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; }
+ul.fixes s { color: var(--dim); }
+button.mini { font: inherit; font-size: 13px; border-radius: 6px; padding: 3px 10px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); }
+button.mini.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+button.chip { font: inherit; font-size: 12px; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+#opts-suggest[hidden], #opts-mend[hidden] { display: none; }
