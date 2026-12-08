@@ -48,13 +48,16 @@ await restorePunctuation(view, opts);
 | `eagerness` | `0.5` | how often suggestions and underlines appear, 0–1: higher shows more; a number or a function |
 | `suggestDelay` | `300` | ms after typing stops before asking for a suggestion |
 | `correctDelay` | `800` | ms after typing stops before checking the paragraph |
-| `client` | the `yellowmist` package | where the models run: pass an object with `suggest`, `mend` and `punct` that forwards to a Web Worker for the smoothest typing |
+| `client` | the `yellowmist` package | where the models run: pass an object with `suggest`, `mend`, `punct` (and `check`, `ignore` for fixes one by one) that forwards to a Web Worker for the smoothest typing |
 | `onError` | `console.warn` | model errors (download failed, language not supported) |
+| `kinds` | all | which fixes to underline: `"spelling"`, `"context"` (a real word used wrongly), `"accents"`; an array or a function |
+| `fallback` | `true` | `false`: ghost text only from the model, never the word-list fallback |
+| `onFixClick` | none | called with `(fix, rect, view)` when an underlined word is clicked; use `acceptFix(view, fix)` and `ignoreFix(view, fix, opts)` |
 
 ## Notes
 
-- Models download on first use (about 15 MB each) and are cached by the browser.
-- Next-word suggestions and autocorrect are beta: good on written text, weaker on chat.
+- Models download on first use (about 15–20 MB each) and are cached by the browser.
+- Autocorrect is beta. Next-word suggestions are stable.
 - Restoring punctuation replaces inline formatting inside the changed range with plain text.
 
 Apache-2.0.

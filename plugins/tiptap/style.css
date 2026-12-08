@@ -5,3 +5,11 @@
   .ym-ghost { color: #a39d8e; }
   .ym-mend { text-decoration-color: #ff8a6e; }
 }
+.ym-mend.ym-spelling { text-decoration-color: #d4543a; }
+.ym-mend.ym-context { text-decoration-color: #8a4fd1; }
+.ym-mend.ym-accents { text-decoration-color: #2e9a63; text-decoration-style: dotted; }
+@media (prefers-color-scheme: dark) {
+  .ym-mend.ym-spelling { text-decoration-color: #ff8a6e; }
+  .ym-mend.ym-context { text-decoration-color: #b993ff; }
+  .ym-mend.ym-accents { text-decoration-color: #5fd39a; }
+}

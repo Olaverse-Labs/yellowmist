@@ -2,8 +2,9 @@
  * YellowMIST for ProseMirror and TipTap: on-device writing help in 100+ languages.
  *
  *   ghost text   next-word / phrase suggestion at the cursor while typing; Tab accepts, Escape dismisses
- *   autocorrect  after a pause, words YellowMIST Mend would change are underlined (suggestion on hover);
- *                applyCorrections() applies them. Nothing is changed silently while you type.
+ *   autocorrect  after a pause, words YellowMIST Mend would change are underlined, coloured by kind (ym-spelling,
+ *                ym-context, ym-accents); hover shows the fix, onFixClick lets you show a menu (acceptFix,
+ *                ignoreFix); applyCorrections() applies them all. Nothing is changed silently while you type.
  *   punctuation  restorePunctuation() puts back punctuation and capitals in the selection or current paragraph
  *
  * TipTap:      editor = new Editor({ extensions: [StarterKit, YellowMist.configure({ lang: "yor_Latn" })] })
@@ -16,10 +17,19 @@
 import { Plugin, PluginKey, TextSelection, type EditorState, type Transaction } from "prosemirror-state";
 import { Decoration, DecorationSet, type EditorView } from "prosemirror-view";
 
+export type FixKind = "spelling" | "context" | "accents";
+
+/** One underlined autocorrect fix, in document positions. */
+export interface EditorFix { from: number; to: number; before: string; after: string; kind?: FixKind }
+
 export interface YellowMistClient {
-  suggest(text: string, lang: string, opts?: { eagerness?: number }): Promise<{ text: string; source: string; score: number }>;
+  suggest(text: string, lang: string, opts?: { eagerness?: number; fallback?: boolean }): Promise<{ text: string; source: string; score: number }>;
   mend(text: string, lang: string, opts?: { eagerness?: number }): Promise<{ text: string; suggestion: string; mode: string }>;
   punct(text: string, lang: string): Promise<string>;
+  /** positioned fixes (yellowmist 0.1.24+); used for the underlines when present */
+  check?(text: string, lang: string, opts?: { eagerness?: number; kinds?: FixKind[] }): Promise<{ start: number; end: number; before: string; after: string; kind: FixKind }[]>;
+  /** keep a word as typed from now on (yellowmist 0.1.24+) */
+  ignore?(word: string, lang?: string): unknown;
 }
 
 export interface YellowMistOptions {
@@ -37,6 +47,13 @@ export interface YellowMistOptions {
   correctDelay?: number;
   /** called with any model error (download failed, unsupported language...); default console.warn */
   onError?: (e: unknown) => void;
+  /** which autocorrect fixes to underline (default all): "spelling", "context", "accents" */
+  kinds?: FixKind[] | (() => FixKind[]);
+  /** the word-list fallback for ghost text (default true) */
+  fallback?: boolean | (() => boolean);
+  /** called when an underlined word is clicked, with the fix and where it is on screen (e.g. to show a menu with
+   * acceptFix / ignoreFix) */
+  onFixClick?: (fix: EditorFix, rect: { left: number; right: number; top: number; bottom: number }, view: EditorView) => void;
 }
 
 function eagerOf(o: YellowMistOptions): { eagerness?: number } {
@@ -46,9 +63,11 @@ function eagerOf(o: YellowMistOptions): { eagerness?: number } {
 
 let defaultClient: Promise<YellowMistClient> | null = null;
 function loadDefault(): Promise<YellowMistClient> {
-  if (!defaultClient) defaultClient = import("yellowmist").then((ym: any) => ({ suggest: ym.suggest, mend: ym.mend, punct: ym.punct }));
+  if (!defaultClient) defaultClient = import("yellowmist").then((ym: any) => ({ suggest: ym.suggest, mend: ym.mend, punct: ym.punct, check: ym.check, ignore: ym.ignore }));
   return defaultClient;
 }
+
+const val = <T,>(v: T | (() => T) | undefined): T | undefined => (typeof v === "function" ? (v as () => T)() : v);
 
 const ghostKey = new PluginKey<GhostState>("yellowmistGhost");
 const mendKey = new PluginKey<DecorationSet>("yellowmistMend");
@@ -117,7 +136,8 @@ function ghostPlugin(o: YellowMistOptions): Plugin {
         timer = setTimeout(async () => {
           try {
             const c = o.client ?? (await loadDefault());
-            const r = await c.suggest(text, langOf(o), eagerOf(o));
+            const fb = val(o.fallback);
+            const r = await c.suggest(text, langOf(o), { ...eagerOf(o), ...(fb === false ? { fallback: false } : {}) });
             if (my !== seq || view.state.doc !== doc || view.state.selection.from !== pos || !r.text) return;
             view.dispatch(view.state.tr.setMeta(ghostKey, { pos, text: r.text }));
           } catch (e) { (o.onError ?? console.warn)(e); }
@@ -149,7 +169,18 @@ function mendPlugin(o: YellowMistOptions): Plugin {
         return set.map(tr.mapping, tr.doc);
       },
     },
-    props: { decorations: (state) => mendKey.getState(state) },
+    props: {
+      decorations: (state) => mendKey.getState(state),
+      handleClick(view, pos) {
+        if (!o.onFixClick) return false;
+        const d = mendKey.getState(view.state)?.find(pos, pos).find(x => x.from <= pos && pos <= x.to);
+        if (!d) return false;
+        const a = view.coordsAtPos(d.from), b = view.coordsAtPos(d.to);
+        o.onFixClick({ from: d.from, to: d.to, before: d.spec.before, after: d.spec.suggestion, kind: d.spec.kind },
+          { left: a.left, right: b.right, top: a.top, bottom: Math.max(a.bottom, b.bottom) }, view);
+        return false;
+      },
+    },
     view: () => ({
       update(view, prevState) {
         if (view.state.doc.eq(prevState.doc)) return;
@@ -165,17 +196,24 @@ function mendPlugin(o: YellowMistOptions): Plugin {
           const text = block.textContent;
           try {
             const c = o.client ?? (await loadDefault());
+            const decos: Decoration[] = [];
+            const deco = (from: number, to: number, before: string, after: string, kind?: FixKind) =>
+              Decoration.inline(from, to, { class: `ym-mend${kind ? " ym-" + kind : ""}`, title: `${kind ?? "YellowMIST"}: ${after}` },
+                { suggestion: after, before, kind });
+            if (c.check) {                                    // positioned fixes with their kind
+              const kinds = val(o.kinds);
+              const fixes = await c.check(text, langOf(o), { ...eagerOf(o), ...(kinds ? { kinds } : {}) });
+              if (my !== seq || view.state.doc !== doc) return;
+              for (const f of fixes) decos.push(deco(start + f.start, start + f.end, f.before, f.after, f.kind));
+            } else {
             const r = await c.mend(text, langOf(o), eagerOf(o));
             if (my !== seq || view.state.doc !== doc) return;
             const a = words(text), b = r.suggestion.split(" ");
-            const decos: Decoration[] = [];
             if (a.length === b.length) {
               a.forEach((x, i) => {
-                if (x.w && b[i] !== x.w) {
-                  decos.push(Decoration.inline(start + x.at, start + x.at + x.w.length,
-                    { class: "ym-mend", title: `YellowMIST: ${b[i]}` }, { suggestion: b[i] }));
-                }
+                if (x.w && b[i] !== x.w) decos.push(deco(start + x.at, start + x.at + x.w.length, x.w, b[i]));
               });
+            }
             }
             const old = mendKey.getState(view.state)!;
             const kept = old.find().filter(d => d.from < start || d.to > start + block.content.size);
@@ -207,6 +245,25 @@ export function addCorrections(state: EditorState, tr: Transaction): number {
   for (const f of fixes.sort((x, y) => y.from - x.from)) tr.insertText(f.text, tr.mapping.map(f.from), tr.mapping.map(f.to));
   tr.setMeta(mendKey, DecorationSet.empty);
   return fixes.length;
+}
+
+/** Make one underlined fix (e.g. from onFixClick). */
+export function acceptFix(view: EditorView, fix: EditorFix): void {
+  const tr = view.state.tr.insertText(fix.after, fix.from, fix.to);
+  const set = mendKey.getState(view.state)!;
+  const gone = set.find(fix.from, fix.to).filter(d => d.from === fix.from && d.to === fix.to);
+  tr.setMeta(mendKey, set.remove(gone).map(tr.mapping, tr.doc));
+  view.dispatch(tr);
+}
+
+/** Keep this word as typed from now on (yellowmist ignore()) and remove its underlines. */
+export async function ignoreFix(view: EditorView, fix: EditorFix, o: YellowMistOptions): Promise<void> {
+  const c = o.client ?? (await loadDefault());
+  await c.ignore?.(fix.before, langOf(o));
+  const set = mendKey.getState(view.state)!;
+  const word = fix.before.toLowerCase();
+  const left = set.find().filter(d => String(d.spec?.before ?? "").toLowerCase() !== word);
+  view.dispatch(view.state.tr.setMeta(mendKey, DecorationSet.create(view.state.doc, left)));
 }
 
 /** How many autocorrect suggestions are underlined. */

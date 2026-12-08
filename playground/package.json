@@ -3,6 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": { "build": "node build.mjs", "serve": "npx --yes http-server dist -p 5173 -c-1" },
-  "dependencies": { "yellowmist": "file:../js", "onnxruntime-web": "^1.20.0" },
+  "dependencies": {
+    "yellowmist": "file:../js",
+    "yellowmist-tiptap": "file:../plugins/tiptap",
+    "onnxruntime-web": "^1.20.0",
+    "@tiptap/core": "^2.10.0",
+    "@tiptap/starter-kit": "^2.10.0",
+    "@tiptap/pm": "^2.10.0"
+  },
   "devDependencies": { "esbuild": "^0.24.0" }
 }

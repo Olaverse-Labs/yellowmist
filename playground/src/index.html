@@ -4,48 +4,82 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>YellowMIST Playground</title>
+  <link rel="stylesheet" href="yellowmist-tiptap.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <h1>YellowMIST <span>Playground</span></h1>
-    <p>Tiny text models for every language your users type. They run in this page, on your device: your text never leaves it.</p>
+    <p>A writing editor with next-word suggestions, autocorrect with tone marks, punctuation and language tagging in
+      hundreds of languages. Everything runs in this page, on your device: your text never leaves it.</p>
   </header>
 
-  <nav id="tabs" role="tablist"></nav>
-
-  <main>
-    <section id="panel">
-      <p id="about" class="about"></p>
-      <div class="row">
+  <div class="shell">
+    <div class="toolbar" role="toolbar" aria-label="Editor">
+      <div class="group">
+        <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+        <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+        <button data-cmd="strike" title="Strikethrough"><s>S</s></button>
+      </div>
+      <div class="group">
+        <button data-cmd="h1" title="Heading 1">H1</button>
+        <button data-cmd="h2" title="Heading 2">H2</button>
+        <button data-cmd="bullet" title="Bullet list">• List</button>
+        <button data-cmd="ordered" title="Numbered list">1. List</button>
+      </div>
+      <div class="group">
+        <button data-cmd="undo" title="Undo (Ctrl+Z)">↶</button>
+        <button data-cmd="redo" title="Redo (Ctrl+Shift+Z)">↷</button>
+      </div>
+      <div class="group grow">
         <label for="lang">Language</label>
         <select id="lang"></select>
-        <label id="langs2-label" for="langs2" hidden>and</label>
-        <select id="langs2" hidden></select>
-        <label id="eager-label" for="eager" hidden><span id="eager-text">Suggestions</span>: fewer <input id="eager" type="range" min="0" max="1" step="0.05" value="0.5"> more</label>
       </div>
-      <div class="row" id="opts-suggest" hidden>
-        <label><input type="checkbox" id="fallback" checked> word-list fallback</label>
-        <span class="note">Tab accepts the suggestion.</span>
+      <div class="group">
+        <button id="punct" class="act" title="Put back punctuation and capitals in the selection or the current paragraph">Punctuate</button>
+        <button id="fixall" class="act" title="Accept every underlined fix">Fix all</button>
+        <button id="langs" class="act" title="The language of every word in the current paragraph">Languages</button>
+        <button id="segment" class="act" title="Word boundaries (Thai, Lao, Khmer, Burmese)">Word breaks</button>
+        <button id="example" title="Load an example in another language">Example ↻</button>
       </div>
-      <div class="row" id="opts-mend" hidden>
-        <span class="note">Fix:</span>
-        <label class="kind k-spelling"><input type="checkbox" name="kind" value="spelling" checked> spelling</label>
-        <label class="kind k-context"><input type="checkbox" name="kind" value="context" checked> wrong word</label>
-        <label class="kind k-accents"><input type="checkbox" name="kind" value="accents" checked> tone marks and accents</label>
-      </div>
-      <textarea id="input" rows="5" spellcheck="false"></textarea>
-      <div class="row">
-        <button id="run">Run</button>
-        <button id="example" class="ghost">Example</button>
-        <span id="status" class="status"></span>
-      </div>
-      <div id="output" class="output" aria-live="polite"></div>
-    </section>
-  </main>
+    </div>
+
+    <div class="settings">
+      <label><input type="checkbox" id="on-suggest" checked> Suggestions</label>
+      <label class="dim"><input type="checkbox" id="fallback" checked> word-list fallback</label>
+      <span class="sep"></span>
+      <label><input type="checkbox" id="on-mend" checked> Autocorrect</label>
+      <label class="kind k-spelling"><input type="checkbox" name="kind" value="spelling" checked> spelling</label>
+      <label class="kind k-context"><input type="checkbox" name="kind" value="context" checked> wrong word</label>
+      <label class="kind k-accents"><input type="checkbox" name="kind" value="accents" checked> tone marks</label>
+      <span class="sep"></span>
+      <label for="eager">fewer <input id="eager" type="range" min="0" max="1" step="0.05" value="0.5"> more</label>
+    </div>
+
+    <div id="editor" class="editor"></div>
+
+    <div class="statusbar">
+      <span id="status">Loading…</span>
+      <span class="grow"></span>
+      <span id="ignored"></span>
+      <span id="count"></span>
+      <span>on-device</span>
+    </div>
+  </div>
+
+  <section id="inspector" class="inspector" hidden>
+    <div class="inspector-head"><b id="inspector-title"></b><button id="inspector-close" class="ghost" title="Close">×</button></div>
+    <div id="inspector-body"></div>
+  </section>
+
+  <div id="menu" class="menu" hidden role="dialog" aria-label="Autocorrect fix"></div>
 
   <footer>
-    <a href="https://huggingface.co/olaverse">olaverse</a> · <code>pip install yellowmist</code> · <code>npm install yellowmist</code> · <code>cargo add yellowmist</code> · Apache-2.0
+    Type to get suggestions (grey text, <kbd>Tab</kbd> accepts). Underlined words are autocorrect fixes: click one to
+    accept or ignore it. ·
+    <a href="https://olaverse-labs.github.io/yellowmist/">Docs</a> ·
+    <a href="https://huggingface.co/olaverse">Models</a> ·
+    <code>pip install yellowmist</code> · <code>npm install yellowmist yellowmist-tiptap</code> · <code>cargo add yellowmist</code> · Apache-2.0
   </footer>
   <script type="module" src="main.js"></script>
 </body>

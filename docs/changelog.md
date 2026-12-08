@@ -2,6 +2,14 @@
 
 Every change to the main branch is released as `0.1.N` on PyPI, npm and crates.io.
 
+## 0.1.27
+
+- **Playground:** now a writing editor, TipTap with the TipTap plugin, with suggestions, autocorrect (click an
+  underlined word to accept or ignore it), punctuation, the language of every word and word breaks
+  ([try it](https://huggingface.co/spaces/olaverse/yellowmist-playground)).
+- `yellowmist-tiptap`: autocorrect underlines come from `check`, coloured by kind; `onFixClick`, `acceptFix` and
+  `ignoreFix` for fixes one by one; `kinds` and `fallback` options ([Editor plugins](editor-plugins.md#fixes-one-by-one)).
+
 ## 0.1.24
 
 - Next-word suggestions are now **stable**.
