@@ -4,6 +4,7 @@
   <a href="https://pypi.org/project/yellowmist/"><img alt="PyPI" src="https://img.shields.io/pypi/v/yellowmist?label=pypi&color=F2A900"></a>
   <a href="https://www.npmjs.com/package/yellowmist"><img alt="npm" src="https://img.shields.io/npm/v/yellowmist?label=npm&color=F2A900"></a>
   <a href="https://www.npmjs.com/package/yellowmist-tiptap"><img alt="TipTap plugin" src="https://img.shields.io/npm/v/yellowmist-tiptap?label=tiptap%20plugin&color=F2A900"></a>
+  <a href="https://crates.io/crates/yellowmist"><img alt="crates.io" src="https://img.shields.io/crates/v/yellowmist?label=crates.io&color=F2A900"></a>
   <a href="https://pypi.org/project/yellowmist/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/yellowmist?color=3b3b3b"></a>
   <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3b3b3b"></a>
   <a href="https://github.com/Olaverse-Labs/yellowmist/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Olaverse-Labs/yellowmist/actions/workflows/ci.yml/badge.svg"></a>
@@ -19,11 +20,12 @@
 # YellowMIST
 
 Tiny text models for every language your users type. They run inside your app with ONNX Runtime, in Python, the
-browser, Node or an editor: no server, no API key, and the text never leaves the device.
+browser, Node, Rust or an editor: no server, no API key, and the text never leaves the device.
 
 ```bash
 pip install yellowmist        # Python
 npm install yellowmist        # JavaScript: browser and Node
+cargo add yellowmist          # Rust
 ```
 
 ## What it does
@@ -37,7 +39,7 @@ npm install yellowmist        # JavaScript: browser and Node
 | **Autocorrect and tone marks** | Fixes typos and puts back missing tone marks and accents (`Mo fe lo si oja` → `Mo fẹ lọ sí ọjà`) | 307 | beta |
 
 Every model is about 16 MB (8-bit), downloads the first time it is used, and gives the same results in Python, the
-browser and Node.
+browser, Node and Rust.
 
 ## Use cases
 
@@ -76,6 +78,14 @@ await ym.punct("habari yako natumaini uko salama", "swh_Latn");
 await ym.switch("Voy al store, ¿necesitas something?", { langs: ["spa_Latn", "eng_Latn"] });
 ```
 
+**Rust**
+
+```rust
+let s = yellowmist::suggest("Let me know if you have any ques", "eng_Latn")?;      // s.text == "tions"
+let p = yellowmist::punct("habari yako natumaini uko salama", "swh_Latn")?;
+let fixes = yellowmist::check("I recieve teh letter yesterday", "eng_Latn")?;  // fixes with positions, for editors
+```
+
 **Command line**
 
 ```bash
@@ -99,6 +109,8 @@ new Editor({ extensions: [StarterKit, YellowMist.configure({ lang: "yor_Latn" })
 - **`eagerness`** (0–1) for suggestions and autocorrect, and **`sensitivity`** (0–1) for the language of every word:
   one dial each for more or fewer suggestions, corrections or switches. 0.5 keeps each language's calibrated setting.
 - Every calibrated setting (cutoffs, thresholds, minimum length) can also be set per call.
+- **For editors:** `check(text, lang)` returns each autocorrect fix with its position and kind (spelling, a real
+  word used wrongly, tone marks); `apply` makes the accepted ones; `ignore(word)` keeps names and slang as typed.
 - **Your own models:** `pip install "yellowmist[train]"` to continue pretraining an encoder on your text or fine-tune a
   task, export it, and use it with `model=` or `register(...)`. See the [fine-tuning notebook](notebooks).
 
@@ -117,6 +129,7 @@ new Editor({ extensions: [StarterKit, YellowMist.configure({ lang: "yor_Latn" })
 |---|---|
 | [`python/`](python) | the `yellowmist` Python package, its command line, and `yellowmist[train]` for fine-tuning |
 | [`js/`](js) | the `yellowmist` npm package (browser and Node), same API |
+| [`rust/`](rust) | the `yellowmist` crate on crates.io, same models and results |
 | [`plugins/tiptap/`](plugins/tiptap) | `yellowmist-tiptap`: ghost text, autocorrect underlines and punctuation restore for TipTap and ProseMirror |
 | [`playground/`](playground) | the in-browser playground (a static Hugging Face Space) |
 | [`notebooks/`](notebooks) | the fine-tuning notebook (continue pretraining, fine-tune a task, export, share) |
@@ -129,9 +142,11 @@ The models are built on [Dew](https://pypi.org/project/dew-lm/), a Gated DeltaNe
 ```bash
 cd python && pip install -e ".[dev]" && pytest          # Python
 cd js && npm install && npm test                         # JavaScript
+cd rust && cargo test                                    # Rust
 ```
 
-Releases: bump the version in the four places listed in [`publish.yml`](.github/workflows/publish.yml), then push a
-`vX.Y.Z` tag; GitHub publishes to PyPI and npm.
+Releases: every push to main publishes `0.1.N` (N = commits on main) to PyPI, npm and crates.io
+([`publish.yml`](.github/workflows/publish.yml)); a `vX.Y.0` tag starts a new line. The changelog is in the
+[docs](https://olaverse-labs.github.io/yellowmist/changelog/).
 
 YellowMIST is part of the [Olaverse SDK](https://github.com/Olaverse-Labs/olaverse) family. Apache-2.0.

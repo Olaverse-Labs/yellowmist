@@ -1,8 +1,8 @@
 # Changelog
 
-Every change to the main branch is released as `0.1.N` on PyPI and npm.
+Every change to the main branch is released as `0.1.N` on PyPI, npm and crates.io.
 
-## Next release
+## 0.1.24
 
 - Next-word suggestions are now **stable**.
 - **Glide 1.1:** next-word suggestions from the YellowMIST Decoder bases, for 427 languages, in one repo
@@ -27,7 +27,7 @@ Every change to the main branch is released as `0.1.N` on PyPI and npm.
   The files are unchanged; older versions of the packages keep working.
 - `yellowmist.train.Encoder.load` accepts a folder inside a repo, e.g. `"olaverse/YellowMIST-Switch-1.0/WA"`.
 
-## 0.1.23 and later
+## 0.1.23
 
 - `region=` on every task, and `prefer(lang, region)` to serve a language from another region from now on
   ([Choosing a region](models.md#choosing-a-region)).

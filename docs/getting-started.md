@@ -18,6 +18,15 @@
 
     Browser and Node 18+. Runs on `onnxruntime-web` by default.
 
+=== "Rust"
+
+    ```bash
+    cargo add yellowmist
+    ```
+
+    Rust 1.80+. ONNX Runtime comes with the `ort` crate; on Linux, building needs `pkg-config` and OpenSSL headers.
+    See [Rust](rust.md).
+
 ## Your first call
 
 ```python

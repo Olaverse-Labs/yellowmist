@@ -7,6 +7,9 @@
   <div class="ov-hero-install">
     <span class="ov-hero-install-label">npm install yellowmist</span>
   </div>
+  <div class="ov-hero-install">
+    <span class="ov-hero-install-label">cargo add yellowmist</span>
+  </div>
   <div class="ov-hero-links">
     <a href="getting-started/" class="md-button md-button--primary">Get started</a>
     <a href="models/" class="md-button">Models and benchmarks</a>
@@ -53,6 +56,14 @@ Each model is about 16 MB, downloads the first time you use it, and runs on an o
     await ym.segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai");
     ```
 
+=== "Rust"
+
+    ```rust
+    yellowmist::punct("e kaaro bawo ni ise ati ebi re", "yor_Latn")?;
+    yellowmist::switch_langs("Yaar aaj office mein bahut meetings thi", &["hin_Latn", "eng_Latn"])?;
+    yellowmist::segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai")?;
+    ```
+
 === "Command line"
 
     ```bash
@@ -67,8 +78,8 @@ Each model is about 16 MB, downloads the first time you use it, and runs on an o
 - **Every language, not just the big ones.** Hundreds of languages across Africa, Asia, the Americas, Europe and the
   Pacific, grouped into 12 regions so an app downloads only what its users need.
 - **On the device.** ONNX models of about 16 MB (int8). Private by design, free at runtime, and they work offline.
-- **Everywhere you write code.** The same API in Python and JavaScript (browser and Node), plus an editor plugin for
-  TipTap and ProseMirror.
+- **Everywhere you write code.** The same models and results in Python, JavaScript (browser and Node) and Rust,
+  plus an editor plugin for TipTap and ProseMirror.
 - **Honest numbers.** Every model card reports its results on held-out text, including where it is weak, and how it
   compares with a much larger model.
 - **Make it yours.** Fine-tune the YellowMIST models on your own text with [one notebook](notebook.ipynb), and use the
