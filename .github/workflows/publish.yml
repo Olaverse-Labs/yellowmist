@@ -18,7 +18,8 @@
 #         the repo secret CARGO_REGISTRY_TOKEN; then add Olaverse-Labs/yellowmist + publish.yml as trusted publisher
 #         (crates.io -> the crate -> Settings -> Trusted Publishing) and delete the secret.
 #
-# Release:  push to main. The version files in the repo stay at the last tagged version; the build stamps 0.1.N
+# Release:  push to main with a change under python/, js/, plugins/ or rust/ (other pushes don't release; use
+#           "Run workflow" to release anyway). The version files in the repo stay at the last tagged version; the build stamps 0.1.N
 #           (.github/scripts/set_version.py). For a new minor/major line, bump the files and push a vX.Y.0 tag.
 
 name: Publish
@@ -27,6 +28,8 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+    # only changes to the packages themselves release (not the playground, docs, notebook or this workflow)
+    paths: ["python/**", "js/**", "plugins/**", "rust/**"]
   release:
     types: [published]
   workflow_dispatch:
