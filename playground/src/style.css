@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }   /* classes that set display (.menu: grid) must not override hidden */
 :root {
   --bg: #fbfaf6; --fg: #1d1b16; --dim: #6b665a; --line: #e6e1d4; --card: #ffffff; --tool: #f5f2ea; --accent: #c99a06; --accent-fg: #1d1b16;
   --c0: #2f6fdf; --c1: #d4543a; --c2: #2e9a63; --c3: #8a4fd1; --c4: #b07d00;
