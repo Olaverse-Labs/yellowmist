@@ -50,12 +50,18 @@ const editor = new Editor({
   extensions: [StarterKit, YellowMist.configure(options)],
   content: `<p>${esc(EXAMPLES.yor_Latn)}</p>`,
   onUpdate: () => { closeMenu(); count(); },
-  onSelectionUpdate: () => closeMenu(),
+  // the click that opens the menu also puts the cursor in the word: only a cursor moved off the word closes it
+  onSelectionUpdate: ({ editor: ed }) => {
+    const { from, to } = ed.state.selection;
+    if (!openFix || from < openFix.from || to > openFix.to) closeMenu();
+  },
 });
 
 // --- the fix menu --------------------------------------------------------------------------------------------------
 const KIND = { spelling: "Spelling", context: "Wrong word", accents: "Tone marks / accents" };
+let openFix = null;
 function openMenu(fix, rect, view) {
+  openFix = fix;
   const m = $("menu");
   m.innerHTML = `<div class="menu-kind k-${fix.kind ?? "spelling"}">${esc(KIND[fix.kind] ?? "Suggestion")}</div>
     <button class="menu-fix" data-act="accept"><s>${esc(fix.before)}</s> → <b>${esc(fix.after)}</b></button>
@@ -71,7 +77,7 @@ function openMenu(fix, rect, view) {
     view.focus();
   };
 }
-function closeMenu() { $("menu").hidden = true; }
+function closeMenu() { $("menu").hidden = true; openFix = null; }
 document.addEventListener("mousedown", (e) => { if (!$("menu").contains(e.target) && !e.target.closest(".ym-mend")) closeMenu(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
