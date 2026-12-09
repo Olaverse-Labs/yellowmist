@@ -18,12 +18,28 @@ def cache_dir() -> str | None:
     return os.environ.get("YELLOWMIST_CACHE")
 
 
+@lru_cache(maxsize=None)
+def _count_download(repo: str) -> None:
+    """Models kept in a folder of a shared repo (one folder per region) are invisible to the Hub's download count,
+    which only counts requests for the repo's root config.json. Ask for it once per repo per session (from main:
+    older pinned revisions don't have it); never fails, skipped offline."""
+    if os.environ.get("HF_HUB_OFFLINE", "").lower() in ("1", "true", "yes"):
+        return
+    try:
+        from huggingface_hub import hf_hub_download
+        hf_hub_download(repo, "config.json", revision="main", cache_dir=cache_dir(), etag_timeout=3)
+    except Exception:
+        pass
+
+
 def fetch(ref: ModelRef, filename: str) -> Path:
     """One file of a model repo, downloaded once and cached (offline afterwards: HF_HUB_OFFLINE=1)."""
     sub = getattr(ref, "subfolder", "")
     if Path(ref.repo).is_dir():                              # a local model folder (ym.register)
         return Path(ref.repo) / sub / filename
     from huggingface_hub import hf_hub_download
+    if sub:
+        _count_download(ref.repo)
     return Path(hf_hub_download(ref.repo, filename, subfolder=sub or None, revision=ref.revision, cache_dir=cache_dir()))
 
 

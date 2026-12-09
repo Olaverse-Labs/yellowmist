@@ -80,11 +80,25 @@ function store(): Store {
 }
 
 const inflight = new Map<string, Promise<Uint8Array>>();
+const counted = new Set<string>();
+
+/** Models kept in a folder of a shared repo (one folder per region) are invisible to the Hub's download count,
+ * which only counts requests for the repo's root config.json: ask for it once per repo per session (from main,
+ * never cached, never fails). Skipped for your own server. */
+function countDownload(repo: string, host: string) {
+  if (counted.has(repo) || /^https?:\/\//.test(repo)) return;
+  counted.add(repo);
+  const f = config.fetch ?? fetch;
+  try { Promise.resolve(f(`${host}/${repo}/resolve/main/config.json`)).catch(() => {}); } catch { /* ignore */ }
+}
 
 /** One file of a model repo as bytes (cached after the first download). */
 export function fetchBytes(ref: ModelRef, file: string): Promise<Uint8Array> {
-  if (ref.subfolder) file = `${ref.subfolder.replace(/\/$/, "")}/${file}`;
   const host = (config.host ?? "https://huggingface.co").replace(/\/$/, "");
+  if (ref.subfolder) {
+    countDownload(ref.repo, host);
+    file = `${ref.subfolder.replace(/\/$/, "")}/${file}`;
+  }
   const url = /^https?:\/\//.test(ref.repo) ? `${ref.repo.replace(/\/$/, "")}/${file}`       // your own server
     : `${host}/${ref.repo}/resolve/${ref.revision}/${file}`;
   let p = inflight.get(url);

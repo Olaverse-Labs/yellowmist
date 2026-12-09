@@ -2,6 +2,12 @@
 
 Every change to the main branch is released as `0.1.N` on PyPI, npm and crates.io.
 
+## 0.1.28
+
+- Download counts on the Hub: models kept in a region folder of a shared repo (Glide, Punct, Switch) now show up in
+  the repo's download count. When a model is loaded from a folder, the package also requests that repo's small root
+  `config.json` once per session; nothing else is sent, a failure is ignored, and `HF_HUB_OFFLINE=1` turns it off.
+
 ## 0.1.27
 
 - **Playground:** now a writing editor, TipTap with the TipTap plugin, with suggestions, autocorrect (click an
