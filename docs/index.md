@@ -11,6 +11,7 @@
     <span class="ov-hero-install-label">cargo add yellowmist</span>
   </div>
   <div class="ov-hero-links">
+    <a href="https://huggingface.co/spaces/olaverse/yellowmist-playground" class="md-button md-button--primary" target="_blank">Open the live playground</a>
     <a href="getting-started/" class="md-button md-button--primary">Get started</a>
     <a href="models/" class="md-button">Models and benchmarks</a>
     <a href="https://github.com/Olaverse-Labs/yellowmist" class="md-button" target="_blank">GitHub</a>
@@ -34,6 +35,9 @@ Each model is about 16 MB, downloads the first time you use it, and runs on an o
 ---
 
 ## Try it
+
+Nothing to install: the [live playground](https://huggingface.co/spaces/olaverse/yellowmist-playground) runs every
+model in your browser, on your device. Or call them from code:
 
 === "Python"
 

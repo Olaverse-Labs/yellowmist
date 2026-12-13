@@ -5,7 +5,7 @@ All models are on Hugging Face under [olaverse](https://huggingface.co/olaverse)
 | Model | Repo | Languages | Size |
 |---|---|---|---|
 | Encoder (to fine-tune) | `YellowMIST-Encoder-15M-<REGION>` | 12 regions | 15M parameters |
-| Punctuation and capitals | `YellowMIST-Punct-1.0` (a folder per region) | 356 | about 16 MB int8 |
+| Punctuation and capitals | `YellowMIST-Punct-1.0` (a folder per region) | 475 | about 16 MB int8 |
 | Language of every word | `YellowMIST-Switch-1.0` (a folder per region) | 475 | about 16 MB int8 |
 | Word boundaries | `YellowMIST-Segment-1.0-SEA` | 4 | about 16 MB int8 |
 | Next-word suggestions | `YellowMIST-Glide-1.1` (a folder per region); `YellowMIST-Glide-1.0` for 48 languages | 475 | about 21 MB int8 |

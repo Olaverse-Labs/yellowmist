@@ -34,12 +34,12 @@ an XLM-RoBERTa model about 18 times larger, on the languages both cover:
 | Americas | .551 | .482 | +6.8 |
 | Ethiopic | .593 | .551 | +4.2 |
 | Arabic script | .525 | .498 | +2.7 |
+| Europe | .729 | .709 | +2.0 |
 | Asia-Pacific | .489 | .482 | +0.7 |
 | Central, East & Southern Africa | .533 | .534 | -0.1 |
 | Cyrillic | .725 | .729 | -0.4 |
 
-Southeast Asian scripts (no language covered by XLM-R) score .729 mean punctuation F1. Europe is still being trained
-on more text and will ship in an update.
+Southeast Asian scripts (no language covered by XLM-R) score .729 mean punctuation F1.
 
 !!! note "Capitals are weaker"
     Capitals F1 is .60 to .79 depending on the region. The test text is web pages, with titles, lists and names in

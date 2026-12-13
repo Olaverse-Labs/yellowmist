@@ -15,16 +15,27 @@ const eager = () => Number($("eager").value);
 const kinds = () => [...document.querySelectorAll('input[name="kind"]:checked')].map((x) => x.value);
 function status(msg, kind = "") { $("status").textContent = msg; $("status").className = kind; }
 
+import PUNCT_SCORES from "./punct_scores.json";   // per language: [punctuation F1, capitals F1, region] (model card)
+
+// Samples per language; Example ↻ cycles the samples of the selected language (or moves on to another language when
+// it has none). eager: the Autocorrect eagerness the sample is meant for. Every sample was checked against the models.
 const EXAMPLES = {
-  yor_Latn: "Mo fe lo si oja lati ra eja ati eran. Se o ti jeun",
-  eng_Latn: "I recieve teh letter yesterday and it was grate to hear from you. Let me know if you have any ques",
-  vie_Latn: "Toi muon di cho mua ca va thit vao sang mai",
-  fra_Latn: "Je suis tres contant de vous voir aujourdhui. Merci beaucoup pour votre",
-  hau_Latn: "Ina so in tafi kasuwa gobe da safe. Ina kwana, yaya",
-  swh_Latn: "habari yako rafiki natumaini uko salama nitakupigia simu bada",
-  deu_Latn: "Ich freue mich sehr, Sie heute zu sehn. Vielen Dank für Ihre",
-  hin_Deva: "आज मौसम बहुत अच्छा है क्या तुम बाहर चलोगे",
-  tha_Thai: "ภาษาไทยไม่มีช่องว่างระหว่างคำ",
+  yor_Latn: [{ text: "Mo fe lo si oja lati ra eja ati eran. Se o ti jeun", eager: 0.85, hint: "Fix all puts the tone marks back" }],
+  eng_Latn: [
+    { text: "thanks for coming to the meeting yesterday i sent the slides to anna this morning can you check the numbers before friday", hint: "click Punctuate" },
+    { text: "I recieve teh letter yesterday and it was grate to hear from you. Let me know if you have any ques", hint: "keep typing at the end for suggestions" },
+  ],
+  hin_Latn: [{ text: "Yaar aaj office mein bahut meetings thi but the presentation went really well", hint: "click Languages: Hinglish, word by word" }],
+  vie_Latn: [{ text: "Toi muon di cho mua ca va thit vao sang mai", hint: "Fix all puts accents back" }],
+  fra_Latn: [{ text: "Je suis tres contant de vous voir aujourdhui. Merci beaucoup pour votre" }],
+  hau_Latn: [{ text: "Ina so in tafi kasuwa gobe da safe. Ina kwana, yaya" }],
+  swh_Latn: [{ text: "habari yako rafiki natumaini uko salama nitakupigia simu bada" }],
+  deu_Latn: [{ text: "Ich freue mich sehr, Sie heute zu sehn. Vielen Dank für Ihre" }],
+  hin_Deva: [{ text: "आज मौसम बहुत अच्छा है क्या तुम बाहर चलोगे", hint: "click Punctuate: Hindi gets its own marks (।)" }],
+  tha_Thai: [{ text: "ภาษาไทยไม่มีช่องว่างระหว่างคำ", hint: "click Word breaks" }],
+  lao_Laoo: [{ text: "ພາສາລາວບໍ່ມີຍະຫວ່າງລະຫວ່າງຄຳ", hint: "click Word breaks" }],
+  khm_Khmr: [{ text: "ភាសាខ្មែរមិនមានដកឃ្លារវាងពាក្យទេ", hint: "click Word breaks" }],
+  mya_Mymr: [{ text: "မြန်မာစာတွင်စကားလုံးများကြားတွင်နေရာလွတ်မရှိပါ", hint: "click Word breaks" }],
 };
 
 // the plugin's client: every call goes to the worker; switched-off features answer "nothing"
@@ -48,7 +59,7 @@ const options = {
 const editor = new Editor({
   element: $("editor"),
   extensions: [StarterKit, YellowMist.configure(options)],
-  content: `<p>${esc(EXAMPLES.yor_Latn)}</p>`,
+  content: `<p>${esc(EXAMPLES.yor_Latn[0].text)}</p>`,   // with the slider at the sample's 0.85 (index.html)
   onUpdate: () => { closeMenu(); count(); },
   // the click that opens the menu also puts the cursor in the word: only a cursor moved off the word closes it
   onSelectionUpdate: ({ editor: ed }) => {
@@ -97,7 +108,13 @@ editor.on("transaction", () => document.querySelectorAll("[data-cmd]").forEach((
 }));
 
 $("punct").onclick = () => { status("Punctuating… (the first run downloads the model)"); editor.chain().focus().restorePunctuation().run(); };
-$("fixall").onclick = () => { const n = applyCorrections(editor.view); status(n ? `${n} fix${n > 1 ? "es" : ""} accepted` : "No underlined fixes"); editor.commands.focus(); };
+$("fixall").onclick = () => {
+  const n = applyCorrections(editor.view);
+  status(n ? `${n} fix${n > 1 ? "es" : ""} accepted`
+    : eager() < 0.8 ? "No underlined fixes yet. Slide Autocorrect eagerness toward more to see more (above 3/4 it also puts tone marks on common words)."
+    : "No underlined fixes");
+  editor.commands.focus();
+};
 
 function paragraph() {
   const { $from } = editor.state.selection;
@@ -122,7 +139,12 @@ $("langs").onclick = async () => {
 $("segment").onclick = async () => {
   const text = paragraph(); if (!text.trim()) return;
   const l = ["tha_Thai", "lao_Laoo", "khm_Khmr", "mya_Mymr"].includes(lang()) ? lang() : null;
-  if (!l) { inspector("Word breaks", `<p class="note">Word breaks are for Thai, Lao, Khmer and Burmese: choose one of them as the language (try Example ↻ until Thai).</p>`); return; }
+  if (!l) {
+    inspector("Word breaks", `<p class="note">Word breaks are for Thai, Lao, Khmer and Burmese, which are written without spaces.</p>
+      <p>${[["tha_Thai", "Thai"], ["lao_Laoo", "Lao"], ["khm_Khmr", "Khmer"], ["mya_Mymr", "Burmese"]].map(([c, n]) => `<button class="chip" data-load="${c}">Load a ${n} example</button>`).join(" ")}</p>`);
+    $("inspector-body").querySelectorAll("[data-load]").forEach((b) => b.addEventListener("click", () => { loadExample(b.dataset.load); $("segment").click(); }));
+    return;
+  }
   status("Finding word boundaries…");
   const r = await call("segment", { text, lang: l });
   if (!r.ok) { status(r.error, "err"); return; }
@@ -143,7 +165,7 @@ async function loadLangs() {
   const all = [...new Set([...(g.r ?? []), ...(m.r ?? []), ...(p.r ?? [])])];
   $("lang").innerHTML = all.map((l) => [l, langName(l)]).sort((a, b) => a[1].localeCompare(b[1]))
     .map(([l, n]) => `<option value="${l}">${esc(n)}</option>`).join("");
-  $("lang").value = "yor_Latn";
+  $("lang").value = "yor_Latn"; showScores();
   status("Ready. Type in the editor: the first suggestion downloads a model (about 20 MB).");
   refreshIgnored();
 }
@@ -168,16 +190,41 @@ $("lang").addEventListener("change", () => { closeMenu(); refreshIgnored(); rech
 ["on-suggest", "fallback", "on-mend", "eager"].forEach((id) => $(id).addEventListener("change", recheck));
 document.querySelectorAll('input[name="kind"]').forEach((x) => x.addEventListener("change", recheck));
 
-let exampleAt = 0;
-$("example").onclick = () => {
-  const keys = Object.keys(EXAMPLES);
-  exampleAt = (exampleAt + 1) % keys.length;
-  const l = keys[exampleAt];
-  if (![...$("lang").options].some((o) => o.value === l)) return;
-  $("lang").value = l; refreshIgnored(); closeMenu(); $("inspector").hidden = true;
-  editor.commands.setContent(`<p>${esc(EXAMPLES[l])}</p>`, true);
+// Example ↻: the next sample in the selected language; a language without samples (or after its last one) moves on to
+// the next language that has some
+const exampleAt = { yor_Latn: 0 };                // the page opens on the Yoruba sample
+function loadExample(l, i = 0) {
+  if (![...$("lang").options].some((o) => o.value === l)) return false;
+  const ex = EXAMPLES[l][i];
+  exampleAt[l] = i;
+  $("lang").value = l; refreshIgnored(); closeMenu(); $("inspector").hidden = true; showScores();
+  $("eager").value = ex.eager ?? 0.5;               // the page opens on the Yoruba sample at its 0.85
+  editor.commands.setContent(`<p>${esc(ex.text)}</p>`, true);
   editor.commands.focus("end");
+  if (ex.hint) status(`Example: ${ex.hint}.`);
+  return true;
+}
+$("example").onclick = () => {
+  const l = lang(), keys = Object.keys(EXAMPLES);
+  const list = EXAMPLES[l];
+  if (list) {                                    // the current language's next sample first
+    const next = (exampleAt[l] ?? -1) + 1;
+    if (next < list.length && loadExample(l, next)) return;
+    delete exampleAt[l];                         // after its last one: next time, start again from the first
+  }
+  for (let k = 1; k <= keys.length; k++) {
+    const c = keys[(keys.indexOf(l) + k + keys.length) % keys.length];
+    if (c !== l && loadExample(c, 0)) return;
+  }
 };
+
+// the selected language's punctuation scores from the model card, next to the picker
+function showScores() {
+  const s = PUNCT_SCORES[lang()];
+  $("scores").textContent = s ? `Punctuation F1 ${s[0].toFixed(2)}${s[1] != null ? ` · capitals ${s[1].toFixed(2)}` : ""}` : "";
+  $("scores").title = s ? `Held-out web text, ${s[2]} model (model card: olaverse/YellowMIST-Punct-1.0). 1.00 is perfect.` : "";
+}
+$("lang").addEventListener("change", showScores);
 
 function count() {
   const t = editor.getText().trim();
