@@ -120,6 +120,11 @@ pub struct Settings {
     pub margin: f64,
     pub min_conf: f64,
     pub guard: Option<f64>,
+    /// word-list gate: also try words not in the word list whose most frequent neighbour 1 edit away was seen at
+    /// least this many times (None = off)
+    pub lex_gate: Option<f64>,
+    /// such fixes need this many times the margin
+    pub lex_margin: f64,
 }
 
 pub struct MendModel {
@@ -209,6 +214,8 @@ impl MendModel {
             margin: g("margin", Some(1.0)).unwrap_or(1.0),
             min_conf: g("min_conf", Some(0.5)).unwrap_or(0.5),
             guard: g("guard", None),
+            lex_gate: g("lex_gate", None),
+            lex_margin: g("lex_margin", Some(1.5)).unwrap_or(1.5),
         };
         if let Some(e) = over.eagerness {
             let f = crate::eager::factor(e)?;
@@ -327,6 +334,18 @@ impl MendModel {
         (toks, ids, ends)
     }
 
+    /// The word-list gate: not in the list, 4+ characters, and its most frequent neighbour 1 edit away was seen at
+    /// least `gate` times. The word head judges words by their letters, so a typo that still looks like a word
+    /// ("reprot", "Firday") scores low; where calibrated, such words are still tried.
+    fn lex_gated(tf: &str, lex: Option<&Lexicon>, gate: Option<f64>) -> bool {
+        let (Some(gate), Some(lex)) = (gate, lex) else { return false };
+        if tf.chars().count() < 4 || lex.known(tf) {
+            return false;
+        }
+        let nb = lex.neighbours(tf, Some(1), 1);
+        !nb.is_empty() && (*lex.count.get(&nb[0].0).unwrap_or(&0) as f64) >= gate
+    }
+
     fn sigmoid(x: f32) -> f32 {
         1.0 / (1.0 + (-x).exp())
     }
@@ -340,7 +359,16 @@ impl MendModel {
             return Ok(vec![false; toks.len()]);
         }
         let (_, det, _) = self.encoder(&ids, label)?;
-        Ok(ends.iter().zip(&toks).map(|(&e, t)| e >= 0 && Self::sigmoid(det[e as usize]) as f64 >= s.tau && !ignored_tok(t, ignore)).collect())
+        let lex = if s.lex_gate.is_some() { self.lexicon(label) } else { None };
+        let by_lex = |t: &str| {
+            let (_, core, _) = split_core(t);
+            core.chars().count() >= 2 && is_alpha(&core) && Self::lex_gated(&fold_word(&core, script), lex.as_deref(), s.lex_gate)
+        };
+        Ok(ends
+            .iter()
+            .zip(&toks)
+            .map(|(&e, t)| e >= 0 && (Self::sigmoid(det[e as usize]) as f64 >= s.tau || by_lex(t)) && !ignored_tok(t, ignore))
+            .collect())
     }
 
     pub fn fix(&self, text: &str, label: &str, restore: bool, over: &Over) -> Result<String> {
@@ -373,7 +401,7 @@ impl MendModel {
         let mut out_toks = toks.clone();
         let extra = self.meta["guard_extra_margin"].as_f64().unwrap_or(0.0);
         for (k, (tok, &e)) in toks.iter().zip(&ends).enumerate() {
-            if e < 0 || (Self::sigmoid(det[e as usize]) as f64) < s.tau || skip[k] {
+            if e < 0 || skip[k] {
                 continue;
             }
             let (a, core, b) = split_core(tok);
@@ -381,6 +409,10 @@ impl MendModel {
                 continue;
             }
             let tf = fold_word(&core, script);
+            let by_lex = (Self::sigmoid(det[e as usize]) as f64) < s.tau;
+            if by_lex && !Self::lex_gated(&tf, Some(&lex), s.lex_gate) {
+                continue;
+            }
             let kind = if lex.known(&tf) { Kind::Context } else { Kind::Spelling };
             if !kinds.contains(&kind) {
                 continue;
@@ -422,7 +454,8 @@ impl MendModel {
                     j = i;
                 }
             }
-            let need = s.margin + if self.valid_as_typed(&core, Some(&lex), script, s.guard) { extra } else { 0.0 };
+            let need = s.margin * if by_lex { s.lex_margin } else { 1.0 }
+                + if self.valid_as_typed(&core, Some(&lex), script, s.guard) { extra } else { 0.0 };
             if j != 0 && ((sc[j] - sc[0]) as f64) >= need {
                 out_toks[k] = format!("{a}{}{b}", match_case(&core, &lex.best_form(&names[j])));
                 tags[k] = Some(kind);

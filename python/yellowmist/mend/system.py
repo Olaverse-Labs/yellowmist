@@ -7,7 +7,11 @@ A port of ymkit.mend.MendSystem.fix / flag, step for step:
      candidate beats the typed word by `margin` (more if the typed form is a common spelling: the guard)
   3. restoration pass on the corrected text: put back tone marks and accents where the model is confident,
      keeping any marks the person typed
-Per-language settings (tau, margin, min_conf, guard, mode) come from calibration.json.
+  Word-list gate (lex_gate): the word head judges words by their letters, so a typo that still looks like a word
+  ("reprot", "Firday") scores low. Where calibrated, a word the head lets through is still tried when it is not in
+  the word list, has 4+ characters and a word 1 edit away was seen at least lex_gate times; such a fix needs
+  lex_margin times the usual margin.
+Per-language settings (tau, margin, min_conf, guard, mode, lex_gate, lex_margin) come from calibration.json.
 """
 from __future__ import annotations
 
@@ -86,7 +90,8 @@ class MendModel:
         own = self.cal.get("per_lang", {}).get(label, {})
         g = lambda k, d: own.get(k, self.cal.get(k, d))
         s = {"mode": own.get("mode", "auto"), "tau": g("tau", 0.5), "margin": g("margin", 1.0),
-             "min_conf": g("min_conf", 0.5), "guard": g("guard", None)}
+             "min_conf": g("min_conf", 0.5), "guard": g("guard", None),
+             "lex_gate": g("lex_gate", None), "lex_margin": g("lex_margin", 1.5)}
         over = dict(over or {})
         e = over.pop("eagerness", None)
         if e is not None:
@@ -131,6 +136,15 @@ class MendModel:
         k = (n if w == f else 0) if not forms else next((c for x, c in forms if ud.normalize("NFC", x.lower()) == w), 0)
         return k >= gmin and k / n >= guard
 
+    @staticmethod
+    def lex_gated(tf: str, lex, gate) -> bool:
+        """The word-list gate: not in the list, 4+ characters, and its most frequent neighbour 1 edit away was seen
+        at least `gate` times."""
+        if gate is None or lex is None or len(tf) < 4 or lex.known(tf):
+            return False
+        nb = lex.neighbours(tf, max_distance=1, limit=1)
+        return bool(nb) and lex.count.get(nb[0][0], 0) >= gate
+
     def _encode(self, text: str, script: str):
         ids, ends = [], []
         toks = text.split(" ")
@@ -153,7 +167,13 @@ class MendModel:
             return [False] * len(toks)
         _, det, _ = self._encoder(ids, label)
         p = 1 / (1 + np.exp(-det))
-        return [e >= 0 and float(p[e]) >= s["tau"] and not (ignore and ud.normalize("NFC", split_core(t)[1].lower()) in ignore)
+        lex = self.lexicon(label) if s["lex_gate"] is not None else None
+
+        def by_lex(t):
+            core = split_core(t)[1]
+            return len(core) >= 2 and core.isalpha() and self.lex_gated(LX.fold_word(core, script), lex, s["lex_gate"])
+        return [e >= 0 and (float(p[e]) >= s["tau"] or by_lex(t))
+                and not (ignore and ud.normalize("NFC", split_core(t)[1].lower()) in ignore)
                 for t, e in zip(toks, ends)]
 
     def fix(self, text: str, label: str, restore: bool = True, over: dict | None = None) -> str:
@@ -178,12 +198,15 @@ class MendModel:
         pdet = 1 / (1 + np.exp(-det))
         out_toks = list(toks)
         for k, (tok, e) in enumerate(zip(toks, ends)):
-            if e < 0 or float(pdet[e]) < s["tau"] or skip[k]:
+            if e < 0 or skip[k]:
                 continue
             a, core, b = split_core(tok)
             if len(core) < 2 or not core.isalpha():
                 continue
             tf = LX.fold_word(core, script)
+            by_lex = float(pdet[e]) < s["tau"]
+            if by_lex and not self.lex_gated(tf, lex, s["lex_gate"]):
+                continue
             kind = "context" if lex.known(tf) else "spelling"
             if kind not in kinds:
                 continue
@@ -202,7 +225,8 @@ class MendModel:
                             np.float32)
             sc = (qh[e][None].astype(np.float32) * self._cand_vec(cid)).sum(-1) + feat @ self.fw + self.fb
             j = int(sc.argmax())
-            need = s["margin"] + (self.meta["guard_extra_margin"] if self.valid_as_typed(core, lex, script, s["guard"]) else 0.0)
+            need = (s["margin"] * (s["lex_margin"] if by_lex else 1.0)
+                    + (self.meta["guard_extra_margin"] if self.valid_as_typed(core, lex, script, s["guard"]) else 0.0))
             if j != 0 and float(sc[j] - sc[0]) >= need:
                 out_toks[k] = a + match_case(core, lex.best_form(names[j])) + b
                 tags[k] = kind

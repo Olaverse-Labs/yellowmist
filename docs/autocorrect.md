@@ -161,6 +161,12 @@ and changes a word only when the best candidate clearly beats what was typed. Wo
 typed are protected. A second pass puts back tone marks and accents where the model is confident, keeping any marks
 the person typed.
 
+The model judges words by their letters, so a typo that still looks like a word ("reprot", "Firday", "recieve")
+can slip past it. In most languages (131 of 161 calibrated) a word-list check catches these: a word that is not in
+the word list, has 4 or more letters, and is one edit away from a common word goes on to be fixed, with a stricter
+margin. How common the nearby word must be, and how much stricter the margin is, are calibrated per language on
+held-out text. In English this fixes 47% of typos instead of 33%, at 0.3 more correct words broken per 1,000.
+
 !!! warning "Beta"
     Mend is calibrated to break very few correct words, so it fixes fewer than a heavier spell checker would. Results
     per language are in the model card: `olaverse/YellowMIST-Mend-1.0`. A later release rebuilds it as one model per

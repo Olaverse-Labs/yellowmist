@@ -67,7 +67,8 @@ export class MendModel {
   settings(label: string, over: Record<string, any> = {}) {
     const own = this.cal.per_lang?.[label] ?? {};
     const g = (k: string, d: any) => (k in own ? own[k] : k in this.cal ? this.cal[k] : d);
-    const s: Record<string, any> = { mode: own.mode ?? "auto", tau: g("tau", 0.5), margin: g("margin", 1.0), minConf: g("min_conf", 0.5), guard: g("guard", null) };
+    const s: Record<string, any> = { mode: own.mode ?? "auto", tau: g("tau", 0.5), margin: g("margin", 1.0), minConf: g("min_conf", 0.5), guard: g("guard", null),
+                                     lexGate: g("lex_gate", null), lexMargin: g("lex_margin", 1.5) };
     const { eagerness, ...rest } = over;
     const t = eagerness !== undefined && eagerness !== null ? mendSettings(s, eagerness) : s;
     for (const [k, v] of Object.entries(rest)) if (v !== undefined && v !== null) t[k] = v;
@@ -111,6 +112,15 @@ export class MendModel {
     return k >= gmin && k / n >= guard;
   }
 
+  /** The word-list gate: not in the list, 4+ characters, and its most frequent neighbour 1 edit away was seen at
+   * least `gate` times. The word head judges words by their letters, so a typo that still looks like a word
+   * ("reprot", "Firday") scores low; where calibrated, such words are still tried (with lexMargin x the margin). */
+  static lexGated(tf: string, lex: Lexicon | null, gate: number | null): boolean {
+    if (gate === null || gate === undefined || !lex || Array.from(tf).length < 4 || lex.known(tf)) return false;
+    const nb = lex.neighbours(tf, 1, 1);
+    return nb.length > 0 && (lex.count.get(nb[0][0]) ?? 0) >= gate;
+  }
+
   private encode(text: string, script: string): [string[], number[], number[]] {
     const ids: number[] = [], ends: number[] = [];
     const toks = text.split(" ");
@@ -137,7 +147,12 @@ export class MendModel {
     const [toks, ids, ends] = this.encode(text, script);
     if (ids.length > this.L) return toks.map(() => false);
     const { det } = await this.encoder(ids, label);
-    return ends.map((e, k) => e >= 0 && 1 / (1 + Math.exp(-det[e])) >= s.tau && !ignoredTok(toks[k], ignore));
+    const lex = s.lexGate !== null && s.lexGate !== undefined ? await this.lexicon(label) : null;
+    const byLex = (t: string) => {
+      const core = splitCore(t)[1];
+      return Array.from(core).length >= 2 && ALPHA.test(core) && MendModel.lexGated(foldWord(core, script), lex, s.lexGate);
+    };
+    return ends.map((e, k) => e >= 0 && (1 / (1 + Math.exp(-det[e])) >= s.tau || byLex(toks[k])) && !ignoredTok(toks[k], ignore));
   }
 
   async fix(text: string, label: string, restore = true, over: Record<string, any> = {}): Promise<string> {
@@ -159,10 +174,12 @@ export class MendModel {
     const outToks = [...toks];
     for (let k = 0; k < toks.length; k++) {
       const e = ends[k];
-      if (e < 0 || 1 / (1 + Math.exp(-det[e])) < s.tau || skip[k]) continue;
+      if (e < 0 || skip[k]) continue;
       const [a, core, b] = splitCore(toks[k]);
       if (Array.from(core).length < 2 || !ALPHA.test(core)) continue;
       const tf = foldWord(core, script);
+      const byLex = 1 / (1 + Math.exp(-det[e])) < s.tau;
+      if (byLex && !MendModel.lexGated(tf, lex, s.lexGate)) continue;
       const kind: Kind = lex.known(tf) ? "context" : "spelling";
       if (!kinds.includes(kind)) continue;
       const nb = lex.neighbours(tf, 2, this.MAXC - 1);
@@ -183,7 +200,7 @@ export class MendModel {
       });
       let j = 0;
       for (let i = 1; i < sc.length; i++) if (sc[i] > sc[j]) j = i;
-      const need = s.margin + (this.validAsTyped(core, lex, script, s.guard) ? this.meta.guard_extra_margin : 0);
+      const need = s.margin * (byLex ? s.lexMargin : 1) + (this.validAsTyped(core, lex, script, s.guard) ? this.meta.guard_extra_margin : 0);
       if (j !== 0 && sc[j] - sc[0] >= need) { outToks[k] = a + matchCase(core, lex.bestForm(names[j])) + b; tags[k] = kind; }
     }
     const text2 = outToks.join(" ");

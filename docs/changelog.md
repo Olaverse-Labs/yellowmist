@@ -2,6 +2,14 @@
 
 Every change to the main branch is released as `0.1.N` on PyPI, npm and crates.io.
 
+## 0.1.34
+
+- **Autocorrect catches typos that look like words.** "reprot", "Firday", "doign" and the like were missed because
+  the model judges words by their letters. A word-list check now sends them for correction: not in the word list,
+  4+ letters, one edit from a common word. It is calibrated per language and on in 131 languages; in English typos
+  fixed go from 33% to 47% on held-out text, at 0.3 more correct words broken per 1,000
+  ([Autocorrect](autocorrect.md#how-it-works)). Uses the updated `olaverse/YellowMIST-Mend-1.0` calibration.
+
 ## 0.1.28
 
 - Download counts on the Hub: models kept in a region folder of a shared repo (Glide, Punct, Switch) now show up in

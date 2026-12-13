@@ -30,6 +30,10 @@ for lang, t in [("yor_Latn", "Bawo ni o se wa? Mo fe lo si oja lola"), ("yor_Lat
                 ("arb_Arab", "مرحبا كيف حالك اليوم"), ("rus_Cyrl", "Привет, как дела у тебя сегодня")]:
     CASES.append({"task": "mend", "text": t, "lang": lang})
     CASES.append({"task": "flag", "text": t, "lang": lang})
+for lang, t in [("eng_Latn", "I will send the reprot on Firday and doign it now"), ("rus_Cyrl", "Я прочитал эту книгу вчера вечеорм"),
+                ("fra_Latn", "Je vais envoyer le rapprot vendredi")]:   # word-list gate cases
+    CASES.append({"task": "mend", "text": t, "lang": lang})
+    CASES.append({"task": "flag", "text": t, "lang": lang})
 CASES.append({"task": "mend", "text": "Bawo ni o se wa? Mo fe lo si oja lola", "lang": "yor_Latn", "restore": False})
 CASES.append({"task": "mend", "text": "Bawo ni o se wa? Mo fe lo si oja lola", "lang": "yor_Latn", "eagerness": 0.9})
 CASES.append({"task": "mend", "text": "Bawo ni o se wa? Mo fe lo si oja lola", "lang": "yor_Latn", "precision": "fp32"})
