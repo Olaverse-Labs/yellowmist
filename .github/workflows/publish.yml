@@ -20,7 +20,8 @@
 #
 # Release:  push to main with a change under python/, js/, plugins/ or rust/ (other pushes don't release; use
 #           "Run workflow" to release anyway). The version files in the repo stay at the last tagged version; the build stamps 0.1.N
-#           (.github/scripts/set_version.py). For a new minor/major line, bump the files and push a vX.Y.0 tag.
+#           (.github/scripts/set_version.py). For a new minor/major line, bump the files and push a vX.Y.0 tag; npm gets
+#           X.Y.0 under the tag "release-X.Y" when X.Y.N is already out, so "latest" never moves back (npm_tag.sh).
 
 name: Publish
 
@@ -120,7 +121,7 @@ jobs:
         run: |
           npm ci && npm run build && npm test
           if npm view "yellowmist@$VERSION" version >/dev/null 2>&1; then echo "yellowmist@$VERSION already published"
-          else npm publish $PROVENANCE --access public; fi
+          else npm publish $PROVENANCE --access public $(bash ../.github/scripts/npm_tag.sh yellowmist "$VERSION"); fi
       - name: yellowmist-tiptap
         working-directory: plugins/tiptap
         run: |
@@ -130,7 +131,7 @@ jobs:
           # the plugin publishes by trusted publishing (OIDC): a configured token would be used instead and is refused
           npm config delete //registry.npmjs.org/:_authToken || true
           if npm view "yellowmist-tiptap@$VERSION" version >/dev/null 2>&1; then echo "yellowmist-tiptap@$VERSION already published"
-          else npm publish $PROVENANCE --access public; fi
+          else npm publish $PROVENANCE --access public $(bash ../../.github/scripts/npm_tag.sh yellowmist-tiptap "$VERSION"); fi
 
   crates:
     needs: check
