@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#autocorrect-and-tone-marks-beta" class="md-skip">
+        <a href="#autocorrect-and-tone-marks" class="md-skip">
           Skip to content
         </a>
       
@@ -1296,8 +1296,9 @@
   
 
 
-<h1 id="autocorrect-and-tone-marks-beta">Autocorrect and tone marks (beta)<a class="headerlink" href="#autocorrect-and-tone-marks-beta" title="Permanent link">&para;</a></h1>
-<p>Fixes typos and real-word errors, and puts back missing tone marks and accents, in 307 languages, with one model.</p>
+<h1 id="autocorrect-and-tone-marks">Autocorrect and tone marks<a class="headerlink" href="#autocorrect-and-tone-marks" title="Permanent link">&para;</a></h1>
+<p>Fixes typos and real-word errors, and puts back missing tone marks and accents, in 307 languages. Mend 1.1 (three
+models, one per language group) serves 253 of them; the other 54 stay on Mend 1.0, which breaks fewer correct words there.</p>
 <div class="highlight"><pre><span></span><code><span class="n">r</span> <span class="o">=</span> <span class="n">ym</span><span class="o">.</span><span class="n">mend</span><span class="p">(</span><span class="s2">"Mo fe lo si oja lati ra eja"</span><span class="p">,</span> <span class="s2">"yor_Latn"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">suggestion</span><span class="p">)</span>   <span class="c1"># the corrected text</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>         <span class="c1"># what to show: the correction in "auto" languages, the input otherwise</span>
@@ -1441,13 +1442,14 @@ can slip past it. In most languages (131 of 161 calibrated) a word-list check ca
 the word list, has 4 or more letters, and is one edit away from a common word goes on to be fixed, with a stricter
 margin. How common the nearby word must be, and how much stricter the margin is, are calibrated per language on
 held-out text. In English this fixes 47% of typos instead of 33%, at 0.3 more correct words broken per 1,000.</p>
-<div class="admonition warning">
-<p class="admonition-title">Beta</p>
+<div class="admonition note">
+<p class="admonition-title">Careful by design</p>
 <p>Mend is calibrated to break very few correct words, so it fixes fewer than a heavier spell checker would. Results
-per language are in the model card: <code>olaverse/YellowMIST-Mend-1.0</code>. A later release rebuilds it as one model per
-region, like next-word suggestions; the API stays the same.</p>
+per language, and which model each language uses, are in the model card: <code>olaverse/YellowMIST-Mend-1.1</code>.
+<code>ym.prefer(lang, "ALL", "mend")</code> switches a language back to Mend 1.0.</p>
 </div>
-<p>The first call downloads about 12 MB (8-bit model and candidate scorer) plus that language's word list, about 1 MB.</p>
+<p>The first call downloads about 40 MB for a Mend 1.1 language (8-bit model and candidate scorer), or about 12 MB for a
+Mend 1.0 language, plus that language's word list, about 1 MB.</p>
 
 
 
