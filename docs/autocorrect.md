@@ -1,6 +1,7 @@
-# Autocorrect and tone marks (beta)
+# Autocorrect and tone marks
 
-Fixes typos and real-word errors, and puts back missing tone marks and accents, in 307 languages, with one model.
+Fixes typos and real-word errors, and puts back missing tone marks and accents, in 307 languages. Mend 1.1 (three
+models, one per language group) serves 253 of them; the other 54 stay on Mend 1.0, which breaks fewer correct words there.
 
 ```python
 r = ym.mend("Mo fe lo si oja lati ra eja", "yor_Latn")
@@ -167,9 +168,10 @@ the word list, has 4 or more letters, and is one edit away from a common word go
 margin. How common the nearby word must be, and how much stricter the margin is, are calibrated per language on
 held-out text. In English this fixes 47% of typos instead of 33%, at 0.3 more correct words broken per 1,000.
 
-!!! warning "Beta"
+!!! note "Careful by design"
     Mend is calibrated to break very few correct words, so it fixes fewer than a heavier spell checker would. Results
-    per language are in the model card: `olaverse/YellowMIST-Mend-1.0`. A later release rebuilds it as one model per
-    region, like next-word suggestions; the API stays the same.
+    per language, and which model each language uses, are in the model card: `olaverse/YellowMIST-Mend-1.1`.
+    `ym.prefer(lang, "ALL", "mend")` switches a language back to Mend 1.0.
 
-The first call downloads about 12 MB (8-bit model and candidate scorer) plus that language's word list, about 1 MB.
+The first call downloads about 40 MB for a Mend 1.1 language (8-bit model and candidate scorer), or about 12 MB for a
+Mend 1.0 language, plus that language's word list, about 1 MB.

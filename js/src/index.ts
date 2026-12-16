@@ -5,8 +5,8 @@
  *   await ym.punct("e kaaro bawo ni", "yor_Latn");                              // punctuation + capitals
  *   await ym.switch("Yaar aaj office mein meetings thi", { langs: ["hin_Latn", "eng_Latn"] });  // language of every word
  *   await ym.segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai");                     // word boundaries
- *   await ym.suggest("Nitakupigia simu bada", "swh_Latn");                       // next word / phrase (beta)
- *   (await ym.mend("Mo fe lo si oja", "yor_Latn")).suggestion;                   // autocorrect + tone marks (beta)
+ *   await ym.suggest("Nitakupigia simu bada", "swh_Latn");                       // next word / phrase
+ *   (await ym.mend("Mo fe lo si oja", "yor_Latn")).suggestion;                   // autocorrect + tone marks
  *
  * Models download from the Hugging Face Hub on first use and are cached (Cache API in browsers, ~/.cache/yellowmist
  * in Node). Everything runs locally with ONNX Runtime; no text leaves the device.
@@ -23,7 +23,7 @@ import { setGlideOrt, suggest, suggestSettings, unloadGlide, type Suggestion, ty
 import { apply, check, flag, ignore, ignored, mend, setMendOrt, unignore, unloadMend, type CheckOptions, type Fix, type MendOptions } from "./tasks/mend.js";
 import type { Kind, MendResult } from "./mend/system.js";
 
-export const version = "0.1.0";
+export const version = "0.2.0";
 
 export interface Options extends Config {
   /** an ONNX Runtime build to use instead of onnxruntime-web (onnxruntime-node, onnxruntime-react-native) */

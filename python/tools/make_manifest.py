@@ -16,7 +16,7 @@ from huggingface_hub import HfApi, hf_hub_download
 ORG = "olaverse"
 SRC = "olumideola/yellowmist-corpus"          # encoder training stats (private; read with the maintainer's token)
 TASKS = {"punct": ("Punct", "stable"), "switch": ("Switch", "stable"), "segment": ("Segment", "stable"),
-         "glide": ("Glide", "beta"), "mend": ("Mend", "beta")}
+         "glide": ("Glide", "stable"), "mend": ("Mend", "stable")}
 GROUP = {"WA": "latn-africa-west", "ESA": "latn-africa-central-east-south", "AMR": "latn-americas",
          "AP": "latn-asia-pacific", "EU": "latn-europe", "AR": "arabic-script", "INN": "brahmic-north",
          "INS": "brahmic-south", "CY": "cyrillic", "ET": "ethiopic", "OA": "other-alphabets", "SEA": "sea-unsegmented"}

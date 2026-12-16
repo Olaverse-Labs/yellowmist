@@ -12,6 +12,9 @@ A port of ymkit.mend.MendSystem.fix / flag, step for step:
   the word list, has 4+ characters and a word 1 edit away was seen at least lex_gate times; such a fix needs
   lex_margin times the usual margin.
 Per-language settings (tau, margin, min_conf, guard, mode, lex_gate, lex_margin) come from calibration.json.
+Mend 1.1 models read two more inputs per grapheme (mend_onnx.json "inputs"): "tm", the marks the person typed (so
+fully marked text is not re-guessed), and "lx", the word's word-list bucket (so a typo that looks like a word is
+seen); Mend 1.0 models read ids and lang only.
 """
 from __future__ import annotations
 
@@ -26,6 +29,29 @@ from . import marks as M
 
 PUNCT = ".,;:!?\"'()[]«»“”‘’…"
 KINDS = ("spelling", "context", "accents")
+_LX_CACHE: dict = {}
+
+
+def lex_bucket(tf: str, lex) -> int:
+    """A folded word's word-list bucket (ymkit.mend.LX_BUCKETS): 0 no word; 1-4 in the list, seen <3 / <30 / <300 /
+    300+ times; 5 not in the list, nothing 1 edit away; 6-8 not in the list, most frequent word 1 edit away seen
+    <30 / <300 / 300+ times."""
+    if not tf or lex is None:
+        return 0
+    key = (id(lex), tf)
+    b = _LX_CACHE.get(key)
+    if b is None:
+        n = lex.count.get(tf, 0)
+        if n:
+            b = 1 if n < 3 else 2 if n < 30 else 3 if n < 300 else 4
+        else:
+            nb = lex.neighbours(tf, max_distance=1, limit=1)
+            c = lex.count.get(nb[0][0], 0) if nb else 0
+            b = 5 if not nb else 6 if c < 30 else 7 if c < 300 else 8
+        if len(_LX_CACHE) > 200_000:
+            _LX_CACHE.clear()
+        _LX_CACHE[key] = b
+    return b
 
 
 def split_core(tok: str) -> tuple[str, str, str]:
@@ -73,6 +99,9 @@ class MendModel:
         except Exception:
             self.cal = {}
         self.labels, self.legal, self.langs, self.K = spec["labels"], spec["legal"], spec["langs"], spec["K"]
+        self.lab_id = {l: i for i, l in enumerate(self.labels)}
+        self.inputs = self.meta.get("inputs", ["ids", "lang"])
+        self.uses_tm, self.uses_lx = "tm" in self.inputs, "lx" in self.inputs
         self.char_id = {c: i for i, c in enumerate(spec["chars"])}
         enc = {"auto": self.meta["recommended_encoder"], "int8": self.meta["files"]["encoder_int8"],
                "fp32": self.meta["files"]["encoder_fp32"]}[precision]
@@ -112,10 +141,18 @@ class MendModel:
         return label in self.langs
 
     # --- model calls --------------------------------------------------------------------------
-    def _encoder(self, ids: list[int], label: str):
-        x = np.zeros((1, self.L), np.int64)
-        x[0, :len(ids)] = ids
-        cl, det, qh = self.enc.run(None, {"ids": x, "lang": np.array([self.langs.index(label)], np.int64)})
+    def _encoder(self, ids: list[int], label: str, tm: list[int] | None = None, lx: list[int] | None = None):
+        def pad(v):
+            x = np.zeros((1, self.L), np.int64)
+            if v:
+                x[0, :len(v)] = v
+            return x
+        feed = {"ids": pad(ids), "lang": np.array([self.langs.index(label)], np.int64)}
+        if self.uses_tm:
+            feed["tm"] = pad(tm if tm is not None and len(tm) == len(ids) else None)
+        if self.uses_lx:
+            feed["lx"] = pad(lx if lx is not None and len(lx) == len(ids) else None)
+        cl, det, qh = self.enc.run(None, feed)
         n = len(ids)
         return cl[0, :n], det[0, :n], qh[0, :n]
 
@@ -145,12 +182,29 @@ class MendModel:
         nb = lex.neighbours(tf, max_distance=1, limit=1)
         return bool(nb) and lex.count.get(nb[0][0], 0) >= gate
 
-    def _encode(self, text: str, script: str):
-        ids, ends = [], []
+    def _typed_marks(self, x: str, script: str, n: int) -> list[int]:
+        """Per grapheme of a typed token: the label id of the marks typed (0 = none or not a restore script)."""
+        if not self.uses_tm or script not in M.RESTORE_SCRIPTS:
+            return [0] * n
+        tl = M.pairs(x, script)[1]
+        return [self.lab_id.get(l, 0) for l in tl] if len(tl) == n else [0] * n
+
+    def _word_lex(self, x: str, script: str, lex, n: int) -> list[int]:
+        """Per grapheme of a typed token: its word's word-list bucket."""
+        if not self.uses_lx:
+            return [0] * n
+        core = split_core(x)[1]
+        if len(core) < 2 or not core.replace("'", "").replace("’", "").isalpha():
+            return [0] * n
+        return [lex_bucket(LX.fold_word(core, script), lex)] * n
+
+    def _encode(self, text: str, script: str, lex=None):
+        """-> tokens, char ids, each token's last-letter position (-1 = no word), typed marks, word-list buckets"""
+        ids, ends, tm, lx = [], [], [], []
         toks = text.split(" ")
         for k, x in enumerate(toks):
             if k:
-                ids.append(self.char_id.get(" ", 1))
+                ids.append(self.char_id.get(" ", 1)); tm.append(0); lx.append(0)
             fx = (M.graphemes(M.fold_text(x, script), script) if script in M.RESTORE_SCRIPTS
                   else list(ud.normalize("NFC", x)))
             a, core, b = split_core(x)
@@ -158,16 +212,19 @@ class MendModel:
             core_len = len(M.graphemes(M.fold_text(core, script), script)) if core else 0
             ends.append(min(len(ids) + a_len + core_len - 1, len(ids) + len(fx) - 1) if core and fx else -1)
             ids.extend(self.char_id.get(ud.normalize("NFC", c), 1) for c in fx)
-        return toks, ids, ends
+            tm.extend(self._typed_marks(x, script, len(fx)))
+            lx.extend(self._word_lex(x, script, lex, len(fx)))
+        return toks, ids, ends, tm, lx
 
     def flag(self, text: str, label: str, over: dict | None = None, ignore=frozenset()) -> list[bool]:
         s, script = self.settings(label, over), label.split("_")[1]
-        toks, ids, ends = self._encode(text, script)
+        lex = self.lexicon(label) if (s["lex_gate"] is not None or self.uses_lx) else None
+        toks, ids, ends, tm, lx = self._encode(text, script, lex)
         if len(ids) > self.L:
             return [False] * len(toks)
-        _, det, _ = self._encoder(ids, label)
+        _, det, _ = self._encoder(ids, label, tm, lx)
         p = 1 / (1 + np.exp(-det))
-        lex = self.lexicon(label) if s["lex_gate"] is not None else None
+        lex = lex if s["lex_gate"] is not None else None
 
         def by_lex(t):
             core = split_core(t)[1]
@@ -188,13 +245,13 @@ class MendModel:
         kinds = set(kinds or KINDS)
         s, script = self.settings(label, over), label.split("_")[1]
         lex = self.lexicon(label)
-        toks, ids, ends = self._encode(text, script)
+        toks, ids, ends, tm, lx = self._encode(text, script, lex)
         tags: list[str | None] = [None] * len(toks)
         if len(ids) > self.L or lex is None:
             return toks, tags
         skip = [bool(ignore) and ud.normalize("NFC", split_core(t)[1].lower()) in ignore or
                 (active is not None and not active[k]) for k, t in enumerate(toks)]
-        _, det, qh = self._encoder(ids, label)
+        _, det, qh = self._encoder(ids, label, tm, lx)
         pdet = 1 / (1 + np.exp(-det))
         out_toks = list(toks)
         for k, (tok, e) in enumerate(zip(toks, ends)):
@@ -263,7 +320,13 @@ class MendModel:
                 for k, (a0, b0, tok) in enumerate(spans):
                     if (skip and skip[k]) or self.valid_as_typed(split_core(tok)[1], lex, script, s["guard"]):
                         frozen[a0:b0] = [True] * (b0 - a0)
-        logits, _, _ = self._encoder(ids2, label)
+        tm2 = lx2 = None
+        if self.uses_tm:
+            tl = M.pairs(text2, script)[1]
+            tm2 = [self.lab_id.get(l, 0) for l in tl] if len(tl) == len(ids2) else None
+        if self.uses_lx:
+            lx2 = self._encode(text2, script, lex)[4]
+        logits, _, _ = self._encoder(ids2, label, tm2, lx2)
         out = []
         for t, (base, g) in enumerate(zip(f, typed)):
             c = cand[t]

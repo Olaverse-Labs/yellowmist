@@ -1,5 +1,7 @@
 // YellowMIST Mend on ONNX: autocorrect plus tone-mark / accent restoration. A port of the Python package's
 // yellowmist/mend/system.py (itself a port of ymkit.mend.MendSystem), step for step.
+// Mend 1.1 models read two more inputs per grapheme (mend_onnx.json "inputs"): "tm" (the marks the person typed) and
+// "lx" (the word's word-list bucket); Mend 1.0 models read ids and lang only.
 import type { ModelRef } from "../manifest.js";
 import { fetchBytes, fetchJson } from "../hub.js";
 import { gunzipLines } from "../gz.js";
@@ -12,6 +14,29 @@ const PUNCT = new Set(Array.from(".,;:!?\"'()[]«»“”‘’…"));
 const ALPHA = /^\p{L}+$/u;
 export const KINDS = ["spelling", "context", "accents"] as const;
 export type Kind = typeof KINDS[number];
+const ALPHA_APOS = (s: string) => ALPHA.test(s.replace(/['’]/g, ""));
+const LX_CACHE = new Map<Lexicon, Map<string, number>>();
+
+/** A folded word's word-list bucket: 0 no word; 1-4 in the list, seen <3 / <30 / <300 / 300+ times; 5 not in the
+ * list, nothing 1 edit away; 6-8 not in the list, most frequent word 1 edit away seen <30 / <300 / 300+ times. */
+export function lexBucket(tf: string, lex: Lexicon | null): number {
+  if (!tf || !lex) return 0;
+  let cache = LX_CACHE.get(lex);
+  if (!cache) { cache = new Map(); LX_CACHE.set(lex, cache); }
+  let b = cache.get(tf);
+  if (b === undefined) {
+    const n = lex.count.get(tf) ?? 0;
+    if (n) b = n < 3 ? 1 : n < 30 ? 2 : n < 300 ? 3 : 4;
+    else {
+      const nb = lex.neighbours(tf, 1, 1);
+      const c = nb.length ? (lex.count.get(nb[0][0]) ?? 0) : 0;
+      b = !nb.length ? 5 : c < 30 ? 6 : c < 300 ? 7 : 8;
+    }
+    if (cache.size > 200_000) cache.clear();
+    cache.set(tf, b);
+  }
+  return b;
+}
 const ignoredTok = (tok: string, ignore: Set<string>) => ignore.size > 0 && ignore.has(splitCore(tok)[1].toLowerCase().normalize("NFC"));
 
 export function splitCore(tok: string): [string, string, string] {
@@ -44,6 +69,7 @@ export class MendModel {
   meta: any; cal: any = {}; labels: string[] = []; legal: Record<string, Record<string, number[]>> = {};
   langs: string[] = []; K = 8; charId = new Map<string, number>(); L = 256; CLEN = 20; MAXC = 8;
   fw: number[] = []; fb = 0; enc: any; cand: any; o: any;
+  labId = new Map<string, number>(); usesTm = false; usesLx = false;
   private lex = new Map<string, Promise<Lexicon | null>>();
   constructor(public ref: ModelRef) {}
 
@@ -55,6 +81,9 @@ export class MendModel {
     try { m.cal = await fetchJson(ref, "calibration.json"); } catch { m.cal = {}; }
     m.labels = spec.labels; m.legal = spec.legal; m.langs = spec.langs; m.K = spec.K;
     (spec.chars as string[]).forEach((c, i) => m.charId.set(c, i));
+    m.labels.forEach((l, i) => m.labId.set(l, i));
+    const inputs: string[] = m.meta.inputs ?? ["ids", "lang"];
+    m.usesTm = inputs.includes("tm"); m.usesLx = inputs.includes("lx");
     const encFile = precision === "fp32" ? m.meta.files.encoder_fp32 : precision === "int8" ? m.meta.files.encoder_int8
       : m.meta.recommended_encoder;
     m.enc = await createSession(ort, await fetchBytes(ref, encFile));
@@ -89,13 +118,19 @@ export class MendModel {
 
   private cid(c: string) { return this.charId.get(c.normalize("NFC")) ?? 1; }
 
-  private async encoder(ids: number[], label: string) {
-    const x = new BigInt64Array(this.L);
-    ids.forEach((v, i) => { x[i] = BigInt(v); });
-    const r = await runSerial(this.enc, {
-      ids: new this.o.Tensor("int64", x, [1, this.L]),
+  private async encoder(ids: number[], label: string, tm: number[] | null = null, lx: number[] | null = null) {
+    const pad = (v: number[] | null) => {
+      const x = new BigInt64Array(this.L);
+      if (v && v.length === ids.length) v.forEach((n, i) => { x[i] = BigInt(n); });
+      return new this.o.Tensor("int64", x, [1, this.L]);
+    };
+    const feed: Record<string, any> = {
+      ids: pad(ids),
       lang: new this.o.Tensor("int64", BigInt64Array.from([BigInt(this.langs.indexOf(label))]), [1]),
-    });
+    };
+    if (this.usesTm) feed.tm = pad(tm);
+    if (this.usesLx) feed.lx = pad(lx);
+    const r = await runSerial(this.enc, feed);
     return { cl: r.char_logits.data as Float32Array, nl: r.char_logits.dims[2] as number,
              det: r.det.data as Float32Array, qh: r.qh.data as Float32Array, dq: r.qh.dims[2] as number };
   }
@@ -121,19 +156,37 @@ export class MendModel {
     return nb.length > 0 && (lex.count.get(nb[0][0]) ?? 0) >= gate;
   }
 
-  private encode(text: string, script: string): [string[], number[], number[]] {
-    const ids: number[] = [], ends: number[] = [];
+  /** Per grapheme of a typed token: the label id of the marks typed (0 = none or not a restore script). */
+  private typedMarks(x: string, script: string, n: number): number[] {
+    if (!this.usesTm || !M.RESTORE_SCRIPTS.has(script)) return new Array(n).fill(0);
+    const tl = M.pairs(x, script)[1];
+    return tl.length === n ? tl.map(l => this.labId.get(l) ?? 0) : new Array(n).fill(0);
+  }
+
+  /** Per grapheme of a typed token: its word's word-list bucket. */
+  private wordLex(x: string, script: string, lex: Lexicon | null, n: number): number[] {
+    if (!this.usesLx) return new Array(n).fill(0);
+    const core = splitCore(x)[1];
+    if (Array.from(core).length < 2 || !ALPHA_APOS(core)) return new Array(n).fill(0);
+    return new Array(n).fill(lexBucket(foldWord(core, script), lex));
+  }
+
+  /** -> tokens, char ids, each token's last-letter position (-1 = no word), typed marks, word-list buckets */
+  private encode(text: string, script: string, lex: Lexicon | null = null): [string[], number[], number[], number[], number[]] {
+    const ids: number[] = [], ends: number[] = [], tm: number[] = [], lx: number[] = [];
     const toks = text.split(" ");
     const gl = (s: string) => M.graphemes(M.foldText(s, script), script).length;
     toks.forEach((x, k) => {
-      if (k) ids.push(this.charId.get(" ") ?? 1);
+      if (k) { ids.push(this.charId.get(" ") ?? 1); tm.push(0); lx.push(0); }
       const fx = M.RESTORE_SCRIPTS.has(script) ? M.graphemes(M.foldText(x, script), script) : Array.from(x.normalize("NFC"));
       const [a, core] = splitCore(x);
       const aLen = a ? gl(a) : 0, coreLen = core ? gl(core) : 0;
       ends.push(core && fx.length ? Math.min(ids.length + aLen + coreLen - 1, ids.length + fx.length - 1) : -1);
       ids.push(...fx.map(c => this.cid(c)));
+      tm.push(...this.typedMarks(x, script, fx.length));
+      lx.push(...this.wordLex(x, script, lex, fx.length));
     });
-    return [toks, ids, ends];
+    return [toks, ids, ends, tm, lx];
   }
 
   /** Free the ONNX sessions. */
@@ -144,10 +197,12 @@ export class MendModel {
 
   async flag(text: string, label: string, over: Record<string, any> = {}, ignore: Set<string> = new Set()): Promise<boolean[]> {
     const s = this.settings(label, over), script = label.split("_")[1];
-    const [toks, ids, ends] = this.encode(text, script);
+    const gated = s.lexGate !== null && s.lexGate !== undefined;
+    const lexAll = gated || this.usesLx ? await this.lexicon(label) : null;
+    const [toks, ids, ends, tm, lx] = this.encode(text, script, lexAll);
     if (ids.length > this.L) return toks.map(() => false);
-    const { det } = await this.encoder(ids, label);
-    const lex = s.lexGate !== null && s.lexGate !== undefined ? await this.lexicon(label) : null;
+    const { det } = await this.encoder(ids, label, tm, lx);
+    const lex = gated ? lexAll : null;
     const byLex = (t: string) => {
       const core = splitCore(t)[1];
       return Array.from(core).length >= 2 && ALPHA.test(core) && MendModel.lexGated(foldWord(core, script), lex, s.lexGate);
@@ -166,11 +221,11 @@ export class MendModel {
                   kinds: readonly Kind[] = KINDS, ignore: Set<string> = new Set(), active: boolean[] | null = null): Promise<[string[], (Kind | null)[]]> {
     const s = this.settings(label, over), script = label.split("_")[1];
     const lex = await this.lexicon(label);
-    const [toks, ids, ends] = this.encode(text, script);
+    const [toks, ids, ends, tm, lx] = this.encode(text, script, lex);
     const tags: (Kind | null)[] = toks.map(() => null);
     if (ids.length > this.L || !lex) return [toks, tags];
     const skip = toks.map((t, k) => ignoredTok(t, ignore) || (active !== null && !active[k]));
-    const { det, qh, dq } = await this.encoder(ids, label);
+    const { det, qh, dq } = await this.encoder(ids, label, tm, lx);
     const outToks = [...toks];
     for (let k = 0; k < toks.length; k++) {
       const e = ends[k];
@@ -228,7 +283,10 @@ export class MendModel {
         if ((skip && skip[k]) || this.validAsTyped(splitCore(tok)[1], lex, script, s.guard)) frozen.fill(true, a0, b0);
       });
     }
-    const { cl, nl } = await this.encoder(ids2, label);
+    let tm2: number[] | null = null, lx2: number[] | null = null;
+    if (this.usesTm) { const tl = M.pairs(text2, script)[1]; tm2 = tl.length === ids2.length ? tl.map(l => this.labId.get(l) ?? 0) : null; }
+    if (this.usesLx) lx2 = this.encode(text2, script, lex)[4];
+    const { cl, nl } = await this.encoder(ids2, label, tm2, lx2);
     const out: string[] = [];
     f.forEach((base, t) => {
       const g = typed[t].normalize("NFC");

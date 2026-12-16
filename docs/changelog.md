@@ -1,6 +1,20 @@
 # Changelog
 
-Every change to the main branch is released as `0.1.N` on PyPI, npm and crates.io.
+Every change to the main branch is released as `0.2.N` on PyPI, npm and crates.io (`0.1.N` before 0.2.0).
+
+## 0.2.0
+
+- **Mend 1.1: new autocorrect models for 253 of the 307 languages**, in one repo with a folder per language group
+  ([`olaverse/YellowMIST-Mend-1.1`](https://huggingface.co/olaverse/YellowMIST-Mend-1.1): AFRICA, SCRIPTS, LATIN).
+  The model now sees the tone marks and accents the writer typed, and how common each word is in the word list, so it
+  keeps marks typed on purpose and leaves rare but real words alone. On held-out text, over the languages with
+  enough test text, it fixes 38.7% of errors (Mend 1.0: 30.7%), 92.1% of its changes are right (86.5%), and it
+  breaks 0.7 correct words per 1,000 (1.5). English typos fixed: 59% (41%).
+- A language uses Mend 1.1 unless it breaks more correct words there; the other 54 stay on Mend 1.0.
+  `prefer(lang, "ALL", "mend")` switches a language back to Mend 1.0. The model card lists every language.
+- Autocorrect is now **stable**, like every other task.
+- A Mend 1.1 language downloads about 40 MB the first time (Mend 1.0: about 12 MB), plus its word list.
+- The API is unchanged; older versions of the packages keep using Mend 1.0.
 
 ## 0.1.34
 

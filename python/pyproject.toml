@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yellowmist"
-version = "0.1.0"
+version = "0.2.0"
 description = "Tiny on-device text models for every language your users type: punctuation, language of every word, word segmentation."
 readme = "README.md"
 requires-python = ">=3.9"

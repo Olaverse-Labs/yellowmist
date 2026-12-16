@@ -7,6 +7,8 @@
 //!   3. restoration pass on the corrected text: put back tone marks and accents where the model is confident,
 //!      keeping any marks the person typed
 //! Per-language settings (tau, margin, min_conf, guard, mode) come from calibration.json.
+//! Mend 1.1 models read two more inputs per grapheme (mend_onnx.json "inputs"): "tm" (the marks the person typed)
+//! and "lx" (the word's word-list bucket); Mend 1.0 models read ids and lang only.
 
 pub mod lexicon;
 pub mod marks;
@@ -48,6 +50,25 @@ impl Kind {
             Kind::Accents => "accents",
         }
     }
+}
+
+/// A folded word's word-list bucket: 0 no word; 1-4 in the list, seen <3 / <30 / <300 / 300+ times; 5 not in the
+/// list, nothing 1 edit away; 6-8 not in the list, most frequent word 1 edit away seen <30 / <300 / 300+ times.
+pub fn lex_bucket(tf: &str, lex: Option<&Lexicon>) -> i64 {
+    let Some(lex) = lex else { return 0 };
+    if tf.is_empty() {
+        return 0;
+    }
+    let n = *lex.count.get(tf).unwrap_or(&0);
+    if n > 0 {
+        return if n < 3 { 1 } else if n < 30 { 2 } else if n < 300 { 3 } else { 4 };
+    }
+    let nb = lex.neighbours(tf, Some(1), 1);
+    if nb.is_empty() {
+        return 5;
+    }
+    let c = *lex.count.get(&nb[0].0).unwrap_or(&0);
+    if c < 30 { 6 } else if c < 300 { 7 } else { 8 }
 }
 
 fn ignored_tok(tok: &str, ignore: &std::collections::HashSet<String>) -> bool {
@@ -144,6 +165,9 @@ pub struct MendModel {
     fw: Vec<f32>,
     fb: f32,
     lex: Mutex<HashMap<String, Option<Arc<Lexicon>>>>,
+    lab_id: HashMap<String, i64>,
+    uses_tm: bool,
+    uses_lx: bool,
 }
 
 impl MendModel {
@@ -173,9 +197,16 @@ impl MendModel {
         let Some(enc_file) = enc_file else { return err("mend_onnx.json names no encoder for this precision") };
         let enc = session(&fetch(r, enc_file)?)?;
         let cand = session(&fetch(r, meta["files"]["cand"].as_str().unwrap_or("cand.onnx"))?)?;
+        let labels = strs(&spec["labels"]);
+        let lab_id = labels.iter().enumerate().map(|(i, l)| (l.clone(), i as i64)).collect();
+        let inputs = strs(&meta["inputs"]);
+        let (uses_tm, uses_lx) = (inputs.iter().any(|x| x == "tm"), inputs.iter().any(|x| x == "lx"));
         Ok(MendModel {
             reference: r.clone(),
-            labels: strs(&spec["labels"]),
+            labels,
+            lab_id,
+            uses_tm,
+            uses_lx,
             langs: strs(&spec["langs"]),
             k: spec["K"].as_u64().unwrap_or(20) as usize,
             legal,
@@ -260,13 +291,28 @@ impl MendModel {
     }
 
     /// (per-character label logits n x C, "wrong word" logits n, query vectors n x D)
-    fn encoder(&self, ids: &[i64], label: &str) -> Result<(Vec<Vec<f32>>, Vec<f32>, Vec<Vec<f32>>)> {
+    /// `tm` / `lx`: typed marks and word-list buckets per position (Mend 1.1 models; ignored by 1.0 models)
+    fn encoder(&self, ids: &[i64], label: &str, tm: Option<&[i64]>, lx: Option<&[i64]>) -> Result<(Vec<Vec<f32>>, Vec<f32>, Vec<Vec<f32>>)> {
         let l = self.length;
-        let mut x = vec![0i64; l];
-        x[..ids.len()].copy_from_slice(ids);
+        let pad = |v: Option<&[i64]>| -> Vec<i64> {
+            let mut x = vec![0i64; l];
+            if let Some(v) = v {
+                if v.len() == ids.len() {
+                    x[..v.len()].copy_from_slice(v);
+                }
+            }
+            x
+        };
         let lang = self.langs.iter().position(|x| x == label).unwrap_or(0) as i64;
+        let mut inputs = ort::inputs! {"ids" => Tensor::from_array(([1usize, l], pad(Some(ids))))?, "lang" => Tensor::from_array(([1usize], vec![lang]))?};
+        if self.uses_tm {
+            inputs.push((std::borrow::Cow::from("tm"), ort::session::SessionInputValue::from(Tensor::from_array(([1usize, l], pad(tm)))?)));
+        }
+        if self.uses_lx {
+            inputs.push((std::borrow::Cow::from("lx"), ort::session::SessionInputValue::from(Tensor::from_array(([1usize, l], pad(lx)))?)));
+        }
         let mut enc = self.enc.lock().unwrap();
-        let out = enc.run(ort::inputs! {"ids" => Tensor::from_array(([1usize, l], x))?, "lang" => Tensor::from_array(([1usize], vec![lang]))?})?;
+        let out = enc.run(inputs)?;
         let n = ids.len();
         let rows = |k: usize| -> Result<Vec<Vec<f32>>> {
             let (shape, d) = out[k].try_extract_tensor::<f32>()?;
@@ -314,14 +360,43 @@ impl MendModel {
         k >= gmin && (k as f64) / (n as f64) >= guard
     }
 
-    fn encode(&self, text: &str, script: &str) -> (Vec<String>, Vec<i64>, Vec<i64>) {
+    /// Per grapheme of a typed token: the label id of the marks typed (0 = none or not a restore script).
+    fn typed_marks(&self, x: &str, script: &str, n: usize) -> Vec<i64> {
+        if !self.uses_tm || !restores(script) {
+            return vec![0; n];
+        }
+        let (_, tl) = pairs(x, script);
+        if tl.len() != n {
+            return vec![0; n];
+        }
+        tl.iter().map(|l| *self.lab_id.get(l).unwrap_or(&0)).collect()
+    }
+
+    /// Per grapheme of a typed token: its word's word-list bucket.
+    fn word_lex(&self, x: &str, script: &str, lex: Option<&Lexicon>, n: usize) -> Vec<i64> {
+        if !self.uses_lx {
+            return vec![0; n];
+        }
+        let (_, core, _) = split_core(x);
+        if core.chars().count() < 2 || !is_alpha(&core.replace(['\'', '’'], "")) {
+            return vec![0; n];
+        }
+        vec![lex_bucket(&fold_word(&core, script), lex); n]
+    }
+
+    /// -> tokens, char ids, each token's last-letter position (-1 = no word), typed marks, word-list buckets
+    #[allow(clippy::type_complexity)]
+    fn encode(&self, text: &str, script: &str, lex: Option<&Lexicon>) -> (Vec<String>, Vec<i64>, Vec<i64>, Vec<i64>, Vec<i64>) {
         let toks: Vec<String> = text.split(' ').map(String::from).collect();
         let mut ids: Vec<i64> = vec![];
         let mut ends = vec![];
+        let (mut tm, mut lx): (Vec<i64>, Vec<i64>) = (vec![], vec![]);
         let glen = |s: &str| graphemes(&fold_text(s, script), script).len();
         for (k, x) in toks.iter().enumerate() {
             if k > 0 {
                 ids.push(self.cid(" "));
+                tm.push(0);
+                lx.push(0);
             }
             let fx: Vec<String> = if restores(script) { graphemes(&fold_text(x, script), script) } else { nfc(x).chars().map(|c| c.to_string()).collect() };
             let (a, core, _) = split_core(x);
@@ -330,8 +405,10 @@ impl MendModel {
             let base = ids.len() as i64;
             ends.push(if !core.is_empty() && !fx.is_empty() { (base + a_len as i64 + core_len as i64 - 1).min(base + fx.len() as i64 - 1) } else { -1 });
             ids.extend(fx.iter().map(|c| self.cid(&nfc(c))));
+            tm.extend(self.typed_marks(x, script, fx.len()));
+            lx.extend(self.word_lex(x, script, lex, fx.len()));
         }
-        (toks, ids, ends)
+        (toks, ids, ends, tm, lx)
     }
 
     /// The word-list gate: not in the list, 4+ characters, and its most frequent neighbour 1 edit away was seen at
@@ -354,12 +431,13 @@ impl MendModel {
     pub fn flag(&self, text: &str, label: &str, over: &Over, ignore: &std::collections::HashSet<String>) -> Result<Vec<bool>> {
         let s = self.settings(label, over)?;
         let script = label.split('_').nth(1).unwrap_or("");
-        let (toks, ids, ends) = self.encode(text, script);
+        let lex_all = if s.lex_gate.is_some() || self.uses_lx { self.lexicon(label) } else { None };
+        let (toks, ids, ends, tm, lx) = self.encode(text, script, lex_all.as_deref());
         if ids.len() > self.length {
             return Ok(vec![false; toks.len()]);
         }
-        let (_, det, _) = self.encoder(&ids, label)?;
-        let lex = if s.lex_gate.is_some() { self.lexicon(label) } else { None };
+        let (_, det, _) = self.encoder(&ids, label, Some(&tm), Some(&lx))?;
+        let lex = if s.lex_gate.is_some() { lex_all } else { None };
         let by_lex = |t: &str| {
             let (_, core, _) = split_core(t);
             core.chars().count() >= 2 && is_alpha(&core) && Self::lex_gated(&fold_word(&core, script), lex.as_deref(), s.lex_gate)
@@ -390,14 +468,14 @@ impl MendModel {
         let s = self.settings(label, over)?;
         let script = label.split('_').nth(1).unwrap_or("");
         let lex = self.lexicon(label);
-        let (toks, ids, ends) = self.encode(text, script);
+        let (toks, ids, ends, tm, lx) = self.encode(text, script, lex.as_deref());
         let mut tags: Vec<Option<Kind>> = vec![None; toks.len()];
         let Some(lex) = lex else { return Ok((toks, tags)) };
         if ids.len() > self.length {
             return Ok((toks, tags));
         }
         let skip: Vec<bool> = toks.iter().enumerate().map(|(k, t)| ignored_tok(t, ignore) || active.map_or(false, |a| !a[k])).collect();
-        let (_, det, qh) = self.encoder(&ids, label)?;
+        let (_, det, qh) = self.encoder(&ids, label, Some(&tm), Some(&lx))?;
         let mut out_toks = toks.clone();
         let extra = self.meta["guard_extra_margin"].as_f64().unwrap_or(0.0);
         for (k, (tok, &e)) in toks.iter().zip(&ends).enumerate() {
@@ -508,7 +586,14 @@ impl MendModel {
                 }
             }
         }
-        let (logits, _, _) = self.encoder(&ids2, label)?;
+        let tm2: Option<Vec<i64>> = if self.uses_tm {
+            let (_, tl) = pairs(text2, script);
+            if tl.len() == ids2.len() { Some(tl.iter().map(|l| *self.lab_id.get(l).unwrap_or(&0)).collect()) } else { None }
+        } else {
+            None
+        };
+        let lx2: Option<Vec<i64>> = if self.uses_lx { Some(self.encode(text2, script, Some(lex)).4) } else { None };
+        let (logits, _, _) = self.encoder(&ids2, label, tm2.as_deref(), lx2.as_deref())?;
         let mut out = String::new();
         for (t, (base, g)) in f.iter().zip(&typed).enumerate() {
             let c = &cand[t];

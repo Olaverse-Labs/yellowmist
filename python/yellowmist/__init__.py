@@ -5,7 +5,7 @@
     ym.switch("Yaar aaj office mein meetings thi", langs=["hin_Latn", "eng_Latn"])   # language of every word
     ym.segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai")              # word boundaries
     ym.suggest("Nitakupigia simu bada", "swh_Latn")                  # next-word / phrase suggestion
-    ym.mend("Mo fe lo si oja", "yor_Latn").suggestion                 # autocorrect + tone marks (beta)
+    ym.mend("Mo fe lo si oja", "yor_Latn").suggestion                 # autocorrect + tone marks
     ym.prefer("eng_Latn", "WA")                                      # serve a language from another region
 
 Models download from the Hugging Face Hub on first use and are cached (set YELLOWMIST_CACHE to choose where;
@@ -25,7 +25,7 @@ from .tasks.glide import settings as suggest_settings
 from .tasks.mend import apply, check, flag, ignore, ignored, mend, unignore
 from .mend.system import Fix, MendResult
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["punct", "switch", "segment", "suggest", "suggest_settings", "mend", "flag", "check", "apply", "ignore", "unignore", "ignored", "unload", "Word", "Suggestion", "MendResult", "Fix", "languages", "register", "prefer", "preferences", "preload", "tasks", "YellowMistError", "__version__"]
 
 

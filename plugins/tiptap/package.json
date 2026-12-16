@@ -1,6 +1,6 @@
 {
   "name": "yellowmist-tiptap",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "YellowMIST for TipTap and ProseMirror: next-word ghost text, autocorrect underlines and punctuation restore in 100+ languages, on-device.",
   "type": "module",
   "main": "./dist/index.js",

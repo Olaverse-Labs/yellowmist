@@ -36,7 +36,7 @@ def main(argv=None) -> int:
     g.add_argument("text", nargs="?")
     g.add_argument("--lang", required=True)
     g.add_argument("--sep", default=" | ")
-    n = sub.add_parser("suggest", help="next-word / phrase suggestion for the text typed so far (beta)")
+    n = sub.add_parser("suggest", help="next-word / phrase suggestion for the text typed so far")
     n.add_argument("text", nargs="?")
     n.add_argument("--lang", required=True)
     lg = sub.add_parser("languages", help="list the languages a task supports")

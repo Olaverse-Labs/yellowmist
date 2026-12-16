@@ -11,9 +11,9 @@ go in a final object (`{ langs, precision, model }`).
 | `switch(text, langs=None, region=None)` | `switch(text, { langs, region })` / `switchLangs` | `[Word(text, lang, score)]` |
 | `segment(text, lang)` | `segment(text, lang, opts)` | `[word, ...]` |
 | `suggest(text, lang)` | `suggest(text, lang, opts)` | `Suggestion(text, source, score)` |
-| `mend(text, lang, restore=True, ...)` | `mend(text, lang, { restore, ... })` | `MendResult(text, suggestion, mode)` (beta) |
-| `flag(text, lang)` | `flag(text, lang, opts)` | `[(word, flagged), ...]` (beta) |
-| `check(text, lang, kinds=..., range=...)` | `check(text, lang, { kinds, range, ... })` | `[Fix(start, end, before, after, kind), ...]` (beta) |
+| `mend(text, lang, restore=True, ...)` | `mend(text, lang, { restore, ... })` | `MendResult(text, suggestion, mode)` |
+| `flag(text, lang)` | `flag(text, lang, opts)` | `[(word, flagged), ...]` |
+| `check(text, lang, kinds=..., range=...)` | `check(text, lang, { kinds, range, ... })` | `[Fix(start, end, before, after, kind), ...]` |
 | `apply(text, fixes)` | `apply(text, fixes)` | the text with those fixes made |
 | `ignore(*words, lang=None)`, `unignore(...)`, `ignored(lang=None)` | `ignore(words, lang?)`, `unignore(...)`, `ignored(lang?)` | words autocorrect never changes |
 | `unload()` | `unload()` | frees every loaded model |

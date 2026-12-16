@@ -34,6 +34,15 @@ for lang, t in [("eng_Latn", "I will send the reprot on Firday and doign it now"
                 ("fra_Latn", "Je vais envoyer le rapprot vendredi")]:   # word-list gate cases
     CASES.append({"task": "mend", "text": t, "lang": lang})
     CASES.append({"task": "flag", "text": t, "lang": lang})
+for lang, t in [("kab_Latn", "Azul, amek telliḍ ass-a? Ad ruḥeɣ ar ssuq azekka"), ("xho_Latn", "Molo mhlobo, unjani namhlanje"),
+                ("som_Latn", "Iska warran saaxiib, sidee tahay maanta"), ("ukr_Cyrl", "Привіт, як справи у тебе сьогодні вечеорм"),
+                ("hye_Armn", "Բարեւ, ինչպես ես այսօր"), ("arz_Arab", "ازيك يا صاحبي عامل ايه النهاردة"),
+                ("hau_Latn", "Ina kwana, yaya aiki da gida? Zan tafi kasuwa gobe"),
+                ("deu_Latn", "Ich habe heute leider keine Ziet für das Treffen"), ("spa_Latn", "Mañana vamos a la playa con mis amgos"),
+                ("por_Latn", "Obrigado pela ajuda, até amanhã"), ("cat_Latn", "Bon dia, com estàs avui?")]:   # Mend 1.1 languages (tm + lx inputs)
+    CASES.append({"task": "mend", "text": t, "lang": lang})
+    CASES.append({"task": "flag", "text": t, "lang": lang})
+    CASES.append({"task": "check", "text": t, "lang": lang})
 CASES.append({"task": "mend", "text": "Bawo ni o se wa? Mo fe lo si oja lola", "lang": "yor_Latn", "restore": False})
 CASES.append({"task": "mend", "text": "Bawo ni o se wa? Mo fe lo si oja lola", "lang": "yor_Latn", "eagerness": 0.9})
 CASES.append({"task": "mend", "text": "Bawo ni o se wa? Mo fe lo si oja lola", "lang": "yor_Latn", "precision": "fp32"})
