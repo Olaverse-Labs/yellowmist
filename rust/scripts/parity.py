@@ -65,7 +65,7 @@ CASES.append({"task": "flag", "text": T_EN, "lang": "eng_Latn", "ignore": ["teh"
 CASES.append({"task": "check", "text": "Ẹ kú àárọ̀ , se dada ni", "lang": "yor_Latn"})
 
 # translation: tagged models, the tokenizer fixes (Q/Z looked up in the vocabulary; pieces Marian maps to <unk>), mini,
-# the route through English, opt-in errors
+# the route through English, opt-in errors (JW300 + low chrF: twi; unscored: wln), 12-19 group models (tam, amh)
 TT = "In late 2017, ZMapp appeared on QVC. The trial was a success, and the team was happy."
 for a, b, kw in [("eng_Latn", "fra_Latn", {}), ("eng_Latn", "fra_Latn", {"size": "mini"}),
                  ("eng_Latn", "zho_Hans", {"allow_opt_in": True}), ("eng_Latn", "zho_Hans", {}),
@@ -73,7 +73,9 @@ for a, b, kw in [("eng_Latn", "fra_Latn", {}), ("eng_Latn", "fra_Latn", {"size":
                  ("eng_Latn", "kaz_Cyrl", {"allow_opt_in": True}), ("eng_Latn", "ind_Latn", {}),
                  ("deu_Latn", "zsm_Latn", {}), ("eng_Latn", "luo_Latn", {"allow_opt_in": True}),
                  ("eng_Latn", "arb_Arab", {}), ("ron_Latn", "ukr_Cyrl", {}), ("fra_Latn", "swh_Latn", {}),
-                 ("fra_Latn", "swh_Latn", {"pivot": False}), ("eng_Latn", "hau_Latn", {})]:
+                 ("fra_Latn", "swh_Latn", {"pivot": False}), ("eng_Latn", "hau_Latn", {}),
+                 ("eng_Latn", "twi_Latn", {}), ("wln_Latn", "eng_Latn", {}), ("eng_Latn", "tam_Taml", {}),
+                 ("amh_Ethi", "eng_Latn", {})]:
     CASES.append({"task": "translate", "text": TT, "from": a, "to": b, **kw})
 CASES.append({"task": "translate", "text": "how are you today i hope you are well and the family too", "from": "eng_Latn", "to": "deu_Latn"})
 # memory: a small limit over many models (loaded() must agree: same models, same order, same MB), then unload by task

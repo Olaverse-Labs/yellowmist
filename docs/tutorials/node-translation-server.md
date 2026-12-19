@@ -244,7 +244,7 @@ PAIRS="eng_Latn>spa_Latn,spa_Latn>eng_Latn,eng_Latn>deu_Latn" SIZE=mini MEMORY_M
 - `SIZE=mini`: the smaller models (about 36 MB). Only 23 pairs have one; a pair without it fails with
   `no 'mini' model for <pair>; sizes: standard`. `ym.translateSizes(from, to)` tells you which. (A pair through
   English uses mini for each half that has one.)
-- An opt-in pair (for example `eng_Latn>hau_Latn`) stops the server at start-up with the reason. Start it with
+- An opt-in pair (for example `eng_Latn>twi_Latn`) stops the server at start-up with the reason. Start it with
   `YELLOWMIST_ALLOW_OPT_IN=1` to allow opt-in pairs ([Translation](../translation.md#opt-in-pairs)).
 
 ## 5. Check it automatically

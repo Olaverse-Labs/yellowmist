@@ -4,6 +4,15 @@ Every change to the main branch is released as `0.3.N` on PyPI, npm and crates.i
 
 ## Unreleased
 
+- **Translation: 55 more languages.** English to and from 124 languages by default (was 58) and 212 with opt-in
+  pairs (was 157): 535 pairs in all, 297 by default (was 402 and 187). New ones include Amharic, Somali, Zulu, Wolof,
+  Gujarati, Kannada, Tamil, Telugu, Nepali, Khmer, Lao, Burmese, Sinhala, Persian, Scottish Gaelic, Luxembourgish,
+  Occitan and Māori.
+- **Pairs FLORES-200 can't score are now opt-in** (no test text for the language, so their quality is unchecked).
+  This turns off Caucasian, Tahitian and Walloon → English by default; `allow_opt_in` / `allowOptIn` still uses them.
+
+## 0.3.40
+
 - **Editor plugin:** `translateSelection({ to })` in `yellowmist-tiptap` (TipTap command and ProseMirror function)
   replaces the selection or the current paragraph with its translation.
 - **New editor plugins:** `yellowmist-lexical` (Lexical and `@lexical/react`), `yellowmist-quill` (Quill 2),

@@ -39,9 +39,9 @@ yellowmist translate-pairs
 
 ## Pairs and sizes
 
-- English to and from 58 languages by default (93 pairs), and 157 languages with opt-in pairs (263 pairs).
+- English to and from 124 languages by default (203 pairs), and 212 languages with opt-in pairs (396 pairs).
 - 139 direct pairs between other languages (94 by default), kept only where they beat the route through English
-  (for example Romanian → Ukrainian, Danish → Norwegian Bokmål). 402 pairs in all, 187 by default.
+  (for example Romanian → Ukrainian, Danish → Norwegian Bokmål). 535 pairs in all, 297 by default.
 - `size`: `"auto"` (the standard model, or mini when that is the only one), `"standard"` or `"mini"`. Standard
   models are about 60–170 MB (int8); mini models (Helsinki's tiny models, 23 pairs) about 36 MB.
 - With no model for a pair, the text goes through English (`fra_Latn` → `eng_Latn` → `deu_Latn`). `pivot=False`
@@ -53,23 +53,25 @@ yellowmist translate-pairs
 
 Some pairs are listed but used only when you ask:
 
-- **Low quality:** the pair scores below chrF 35 on FLORES-200 (for example English → Hindi, 33.7).
+- **Low quality:** the pair scores below chrF 35 on FLORES-200 (for example English → Yoruba, 25.9).
 - **Unclear training-data licence:** the original model's card mentions JW300 (Jehovah's Witness publications,
   withdrawn over copyright). Most African-language models are in this group.
+- **Not scored:** FLORES-200 has no test text for the language, so the quality is unchecked (for example
+  Walloon → English).
 
 ```python
-ym.translate("...", "eng_Latn", "hau_Latn", allow_opt_in=True)
+ym.translate("...", "eng_Latn", "twi_Latn", allow_opt_in=True)
 ym.translate_pairs(include_opt_in=True)
 ```
 
 ```js
-await ym.translate("...", { from: "eng_Latn", to: "hau_Latn", allowOptIn: true });
+await ym.translate("...", { from: "eng_Latn", to: "twi_Latn", allowOptIn: true });
 ym.translatePairs(true);
 ```
 
 ```rust
 let o = yellowmist::TranslateOptions { allow_opt_in: true, ..Default::default() };
-yellowmist::translate_with("...", "eng_Latn", "hau_Latn", &o)?;
+yellowmist::translate_with("...", "eng_Latn", "twi_Latn", &o)?;
 ```
 
 `YELLOWMIST_ALLOW_OPT_IN=1` in the environment makes opt-in pairs usable by default (Python, Node and Rust); an
@@ -97,7 +99,7 @@ await ym.translate("Good morning", { from: "eng_Latn", to: "hau_Latn", model: "m
 
 ```rust
 let o = yellowmist::TranslateOptions { model: Some("./en-ha".into()), ..Default::default() };
-yellowmist::translate_with("Good morning", "eng_Latn", "hau_Latn", &o)?;
+yellowmist::translate_with("Good morning", "eng_Latn", "twi_Latn", &o)?;
 ```
 
 The export checks the ONNX model against the original before it saves (decoder scores within 1e-3, the same tokens

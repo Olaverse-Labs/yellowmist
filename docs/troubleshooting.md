@@ -96,21 +96,21 @@ Some pairs are used only when you ask, because they score low or their original 
 licence ([Translation](translation.md#opt-in-pairs)). Without permission they raise:
 
 ```
-the eng_Latn>hau_Latn model is opt-in: low quality: chrF 31.7 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear. Pass allow_opt_in=True to use it anyway.
+the eng_Latn>twi_Latn model is opt-in: low quality: chrF 31.5 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear. Pass allow_opt_in=True to use it anyway.
 ```
 
 A pair through English where one half is opt-in:
 
 ```
-fra_Latn>hau_Latn goes through English, and eng_Latn>hau_Latn is opt-in (low quality: chrF 31.7 on FLORES-200 (pass mark 35); trained partly on JW300 (...), so its training-data licence is unclear). Pass allow_opt_in=True to use it anyway.
+fra_Latn>twi_Latn goes through English, and eng_Latn>twi_Latn is opt-in (low quality: chrF 31.5 on FLORES-200 (pass mark 35); trained partly on JW300 (...), so its training-data licence is unclear). Pass allow_opt_in=True to use it anyway.
 ```
 
 JavaScript says `Pass allowOptIn: true to use it anyway.`, Rust `Set allow_opt_in to use it anyway.`
 
 To use it anyway:
 
-- Python: `ym.translate(text, "eng_Latn", "hau_Latn", allow_opt_in=True)`
-- JavaScript: `ym.translate(text, { from: "eng_Latn", to: "hau_Latn", allowOptIn: true })`
+- Python: `ym.translate(text, "eng_Latn", "twi_Latn", allow_opt_in=True)`
+- JavaScript: `ym.translate(text, { from: "eng_Latn", to: "twi_Latn", allowOptIn: true })`
 - Rust: `TranslateOptions { allow_opt_in: true, ..Default::default() }`
 - Command line: `--allow-opt-in`
 - Every package: `YELLOWMIST_ALLOW_OPT_IN=1` in the environment makes it the default (Node only in JavaScript; not in

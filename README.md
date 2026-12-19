@@ -51,7 +51,7 @@ browser, Node and Rust. Translation models are larger: about 36 MB (mini) to 170
 - **Writing tools and editors:** ghost text, autocorrect underlines, "restore punctuation" and "translate selection"
   in TipTap or ProseMirror with one plugin.
 - **Offline translation:** translate messages, forms, help text or transcripts on the device, between English and
-  58 languages by default (and through English between them), in apps with no server or no connection.
+  124 languages by default (and through English between them), in apps with no server or no connection.
 - **Code-switched text:** route support tickets, moderate posts or analyse social media written in two languages at once.
 - **Search and indexing for Thai, Lao, Khmer and Burmese:** split text into words before indexing or tokenising.
 - **Data pipelines:** clean, punctuate and language-tag multilingual corpora at scale on ordinary CPUs.
