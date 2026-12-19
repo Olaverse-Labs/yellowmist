@@ -1,0 +1,3659 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Tiny on-device text models for every language your users type. Punctuation, language of every word, word segmentation, next-word suggestions and autocorrect in 100+ languages, for Python, JavaScript and editors.">
+      
+      
+      
+        <link rel="canonical" href="https://olaverse-labs.github.io/yellowmist/api/lexical/yellowmist-lexical/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>yellowmist-lexical - YellowMIST</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#yellowmist-lexical" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="YellowMIST" class="md-header__button md-logo" aria-label="YellowMIST" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            YellowMIST
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              yellowmist-lexical
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Olaverse-Labs/yellowmist" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Olaverse-Labs/yellowmist
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../punctuation/" class="md-tabs__link">
+          
+  
+  
+  Tasks
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../javascript/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  JavaScript and the browser
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../rust/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Rust
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../editor-plugins/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Editor plugins
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guides/web-worker/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../tutorials/react-autocorrect/" class="md-tabs__link">
+          
+  
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../custom-models/" class="md-tabs__link">
+          
+  
+  
+  Your own models
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../models/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Models and benchmarks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://github.com/Olaverse-Labs/yellowmist/blob/main/CONTRIBUTING.md" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="YellowMIST" class="md-nav__button md-logo" aria-label="YellowMIST" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    YellowMIST
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Olaverse-Labs/yellowmist" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Olaverse-Labs/yellowmist
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tasks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../punctuation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Punctuation and capitals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../code-switching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Language of every word
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Word boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../suggestions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Next-word suggestions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../autocorrect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autocorrect and tone marks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../javascript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JavaScript and the browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../editor-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editor plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/web-worker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Worker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/bundlers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bundlers (Vite, webpack, Next.js)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/react-native/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    React Native
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/offline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offline deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/low-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones and small devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/react-autocorrect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autocorrect in a React app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorials/node-translation-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation server in Node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your own models
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Your own models
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../custom-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fine-tune and register
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../notebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fine-tune YellowMIST on your own text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models and benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../js/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JavaScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tiptap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TipTap and ProseMirror plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexical plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quill plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ckeditor5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CKEditor 5 plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinymce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TinyMCE plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/Olaverse-Labs/yellowmist/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registeryellowmist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        registerYellowMist()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="registerYellowMist()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autocorrect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autocorrect
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Autocorrect">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getfixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        getFixes()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="getFixes()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mendhas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mendHas()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="mendHas()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#applycorrections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        applyCorrections()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="applyCorrections()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceptfix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        acceptFix()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="acceptFix()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ignorefix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ignoreFix()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ignoreFix()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#punctuation-and-translation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Punctuation and translation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Punctuation and translation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#restorepunctuation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        restorePunctuation()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="restorePunctuation()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#translateselection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        translateSelection()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="translateSelection()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apply_corrections_command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        APPLY_CORRECTIONS_COMMAND
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restore_punctuation_command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RESTORE_PUNCTUATION_COMMAND
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#translate_selection_command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TRANSLATE_SELECTION_COMMAND
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixkind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FixKind
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editorfix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EditorFix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="EditorFix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clientsuggestion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ClientSuggestion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ClientSuggestion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#properties_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clientmendresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ClientMendResult
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ClientMendResult">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#properties_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clientfix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ClientFix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ClientFix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#properties_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yellowmistclient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YellowMistClient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="YellowMistClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#suggest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        suggest()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="suggest()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mend()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="mend()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#punct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        punct()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="punct()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check()?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="check()?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ignore()?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ignore()?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#translate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        translate()?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="translate()?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#translaterequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TranslateRequest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TranslateRequest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#properties_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixrect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FixRect
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FixRect">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#properties_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yellowmistoptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YellowMistOptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="YellowMistOptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#properties_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="yellowmist-lexical">yellowmist-lexical<a class="headerlink" href="#yellowmist-lexical" title="Permanent link">&para;</a></h1>
+<p>yellowmist-lexical: YellowMIST writing help for the Lexical editor. Ghost text, autocorrect underlines,
+punctuation restore and translation in 100+ languages, on-device. React apps can use
+<code>yellowmist-lexical/react</code> instead.</p>
+<h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
+<h3 id="registeryellowmist">registerYellowMist()<a class="headerlink" href="#registeryellowmist" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">registerYellowMist</span><span class="p">(</span><span class="nx">editor</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalEditor</span><span class="p">,</span><span class="w"> </span><span class="nx">options?</span><span class="o">:</span><span class="w"> </span><span class="kt">YellowMistOptions</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+</code></pre></div>
+<p>Turn on YellowMIST in a Lexical editor: ghost text, autocorrect underlines and the YellowMIST commands. Works
+with any Lexical setup (rich text or plain text). Import <code>yellowmist-lexical/style.css</code> for the default look.</p>
+<h4 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor</code></td>
+<td><code>LexicalEditor</code></td>
+<td>the Lexical editor</td>
+</tr>
+<tr>
+<td><code>options?</code></td>
+<td><a href="#yellowmistoptions"><code>YellowMistOptions</code></a></td>
+<td>the settings; functions (<code>lang</code>, <code>eagerness</code>, <code>kinds</code>, <code>fallback</code>) are read on every call</td>
+</tr>
+</tbody>
+</table>
+<h4 id="returns">Returns<a class="headerlink" href="#returns" title="Permanent link">&para;</a></h4>
+<p>a function that turns it off again and removes everything it drew</p>
+<p>() =&gt; <code>void</code></p>
+<h4 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">unregister</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">registerYellowMist</span><span class="p">(</span><span class="nx">editor</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<h2 id="autocorrect">Autocorrect<a class="headerlink" href="#autocorrect" title="Permanent link">&para;</a></h2>
+<h3 id="getfixes">getFixes()<a class="headerlink" href="#getfixes" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">getFixes</span><span class="p">(</span><span class="nx">editor</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalEditor</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">EditorFix</span><span class="p">[];</span>
+</code></pre></div>
+<p>The autocorrect fixes underlined now.</p>
+<h4 id="parameters_1">Parameters<a class="headerlink" href="#parameters_1" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor</code></td>
+<td><code>LexicalEditor</code></td>
+<td>an editor with <a href="#registeryellowmist">registerYellowMist</a> active</td>
+</tr>
+</tbody>
+</table>
+<h4 id="returns_1">Returns<a class="headerlink" href="#returns_1" title="Permanent link">&para;</a></h4>
+<p><a href="#editorfix"><code>EditorFix</code></a>[]</p>
+<p>every fix, block by block</p>
+<hr />
+<h3 id="mendhas">mendHas()<a class="headerlink" href="#mendhas" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">mendHas</span><span class="p">(</span><span class="nx">editor</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalEditor</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+</code></pre></div>
+<p>How many autocorrect suggestions are underlined.</p>
+<h4 id="parameters_2">Parameters<a class="headerlink" href="#parameters_2" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor</code></td>
+<td><code>LexicalEditor</code></td>
+<td>an editor with <a href="#registeryellowmist">registerYellowMist</a> active</td>
+</tr>
+</tbody>
+</table>
+<h4 id="returns_2">Returns<a class="headerlink" href="#returns_2" title="Permanent link">&para;</a></h4>
+<p><code>number</code></p>
+<p>the number of underlined fixes</p>
+<hr />
+<h3 id="applycorrections">applyCorrections()<a class="headerlink" href="#applycorrections" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">applyCorrections</span><span class="p">(</span><span class="nx">editor</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalEditor</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+</code></pre></div>
+<p>Apply every underlined autocorrect suggestion in the editor.</p>
+<h4 id="parameters_3">Parameters<a class="headerlink" href="#parameters_3" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor</code></td>
+<td><code>LexicalEditor</code></td>
+<td>an editor with <a href="#registeryellowmist">registerYellowMist</a> active</td>
+</tr>
+</tbody>
+</table>
+<h4 id="returns_3">Returns<a class="headerlink" href="#returns_3" title="Permanent link">&para;</a></h4>
+<p><code>number</code></p>
+<p>how many words changed (0 when nothing is underlined)</p>
+<hr />
+<h3 id="acceptfix">acceptFix()<a class="headerlink" href="#acceptfix" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">acceptFix</span><span class="p">(</span><span class="nx">editor</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalEditor</span><span class="p">,</span><span class="w"> </span><span class="nx">fix</span><span class="o">:</span><span class="w"> </span><span class="kt">EditorFix</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+</code></pre></div>
+<p>Make one underlined fix (e.g. from onFixClick). Nothing changes if the word was edited since.</p>
+<h4 id="parameters_4">Parameters<a class="headerlink" href="#parameters_4" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor</code></td>
+<td><code>LexicalEditor</code></td>
+<td>the editor the fix is in</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td><a href="#editorfix"><code>EditorFix</code></a></td>
+<td>the fix, as given to onFixClick or returned by <a href="#getfixes">getFixes</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="returns_4">Returns<a class="headerlink" href="#returns_4" title="Permanent link">&para;</a></h4>
+<p><code>void</code></p>
+<hr />
+<h3 id="ignorefix">ignoreFix()<a class="headerlink" href="#ignorefix" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">ignoreFix</span><span class="p">(</span>
+<span class="w">   </span><span class="nx">editor</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalEditor</span><span class="p">,</span><span class="w"> </span>
+<span class="w">   </span><span class="nx">fix</span><span class="o">:</span><span class="w"> </span><span class="kt">EditorFix</span><span class="p">,</span><span class="w"> </span>
+<span class="w">   </span><span class="nx">opts?</span><span class="o">:</span><span class="w"> </span><span class="kt">YellowMistOptions</span>
+<span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>Keep this word as typed from now on (the client's <code>ignore</code>) and remove its underlines everywhere.</p>
+<h4 id="parameters_5">Parameters<a class="headerlink" href="#parameters_5" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor</code></td>
+<td><code>LexicalEditor</code></td>
+<td>the editor the fix is in</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td><a href="#editorfix"><code>EditorFix</code></a></td>
+<td>the fix, as given to onFixClick or returned by <a href="#getfixes">getFixes</a></td>
+</tr>
+<tr>
+<td><code>opts?</code></td>
+<td><a href="#yellowmistoptions"><code>YellowMistOptions</code></a></td>
+<td>the settings (for <code>client</code> and <code>lang</code>); default the ones given to <a href="#registeryellowmist">registerYellowMist</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="returns_5">Returns<a class="headerlink" href="#returns_5" title="Permanent link">&para;</a></h4>
+<p><code>Promise</code>\&lt;<code>void</code>&gt;</p>
+<h2 id="punctuation-and-translation">Punctuation and translation<a class="headerlink" href="#punctuation-and-translation" title="Permanent link">&para;</a></h2>
+<h3 id="restorepunctuation">restorePunctuation()<a class="headerlink" href="#restorepunctuation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">restorePunctuation</span><span class="p">(</span><span class="nx">editor</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalEditor</span><span class="p">,</span><span class="w"> </span><span class="nx">opts?</span><span class="o">:</span><span class="w"> </span><span class="kt">YellowMistOptions</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>Put back punctuation and capitals in the selection, or in the current paragraph when nothing is selected. Each
+paragraph is done on its own. Inline formatting inside a changed range becomes the formatting of its first
+character. Nothing changes if the text is edited while the model runs.</p>
+<h4 id="parameters_6">Parameters<a class="headerlink" href="#parameters_6" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor</code></td>
+<td><code>LexicalEditor</code></td>
+<td>the Lexical editor</td>
+</tr>
+<tr>
+<td><code>opts?</code></td>
+<td><a href="#yellowmistoptions"><code>YellowMistOptions</code></a></td>
+<td>the settings (for <code>client</code>, <code>lang</code>, <code>onError</code>); default the ones given to <a href="#registeryellowmist">registerYellowMist</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="returns_6">Returns<a class="headerlink" href="#returns_6" title="Permanent link">&para;</a></h4>
+<p><code>Promise</code>\&lt;<code>boolean</code>&gt;</p>
+<p>true when the text was changed</p>
+<hr />
+<h3 id="translateselection">translateSelection()<a class="headerlink" href="#translateselection" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">translateSelection</span><span class="p">(</span>
+<span class="w">   </span><span class="nx">editor</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalEditor</span><span class="p">,</span><span class="w"> </span>
+<span class="w">   </span><span class="nx">opts</span><span class="o">:</span><span class="w"> </span><span class="kt">YellowMistOptions</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">,</span><span class="w"> </span>
+<span class="w">   </span><span class="nx">req</span><span class="o">:</span><span class="w"> </span><span class="kt">TranslateRequest</span>
+<span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>Replace the selection, or the current paragraph when nothing is selected, with its translation. Each paragraph
+in the range is translated on its own and keeps its place. Nothing changes if the text is edited while the
+translation runs; errors (including a client without <code>translate</code>) go to <code>onError</code>.</p>
+<h4 id="parameters_7">Parameters<a class="headerlink" href="#parameters_7" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor</code></td>
+<td><code>LexicalEditor</code></td>
+<td>the Lexical editor</td>
+</tr>
+<tr>
+<td><code>opts</code></td>
+<td><a href="#yellowmistoptions"><code>YellowMistOptions</code></a> | <code>undefined</code></td>
+<td>the settings (for <code>client</code>, <code>lang</code>, <code>onError</code>); default the ones given to <a href="#registeryellowmist">registerYellowMist</a></td>
+</tr>
+<tr>
+<td><code>req</code></td>
+<td><a href="#translaterequest"><code>TranslateRequest</code></a></td>
+<td>the target language and translate options, e.g. <code>{ to: "fra_Latn" }</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="returns_7">Returns<a class="headerlink" href="#returns_7" title="Permanent link">&para;</a></h4>
+<p><code>Promise</code>\&lt;<code>boolean</code>&gt;</p>
+<p>true when the text was changed</p>
+<h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
+<h3 id="apply_corrections_command">APPLY_CORRECTIONS_COMMAND<a class="headerlink" href="#apply_corrections_command" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">APPLY_CORRECTIONS_COMMAND</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalCommand</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>Put every underlined fix in. Payload: none. Handled while <a href="#registeryellowmist">registerYellowMist</a> is active.</p>
+<hr />
+<h3 id="restore_punctuation_command">RESTORE_PUNCTUATION_COMMAND<a class="headerlink" href="#restore_punctuation_command" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">RESTORE_PUNCTUATION_COMMAND</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalCommand</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>Restore punctuation in the selection or current paragraph (asynchronous). Payload: none.</p>
+<hr />
+<h3 id="translate_selection_command">TRANSLATE_SELECTION_COMMAND<a class="headerlink" href="#translate_selection_command" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">TRANSLATE_SELECTION_COMMAND</span><span class="o">:</span><span class="w"> </span><span class="kt">LexicalCommand</span><span class="o">&lt;</span><span class="nx">TranslateRequest</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>Translate the selection or current paragraph (asynchronous). Payload: a <a href="#translaterequest">TranslateRequest</a>.</p>
+<h2 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h2>
+<h3 id="fixkind">FixKind<a class="headerlink" href="#fixkind" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">FixKind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"spelling"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"context"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"accents"</span><span class="p">;</span>
+</code></pre></div>
+<p>The kinds of autocorrect fix: <code>"spelling"</code> (a typo), <code>"context"</code> (a real word used wrongly), <code>"accents"</code>
+(missing tone marks or accents).</p>
+<hr />
+<h3 id="editorfix">EditorFix<a class="headerlink" href="#editorfix" title="Permanent link">&para;</a></h3>
+<p>One underlined autocorrect fix. Offsets count UTF-16 code units in the text of one block (paragraph, heading,
+list item...), the way <code>node.getTextContent()</code> reads it.</p>
+<h4 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="property-key"></a> <code>key</code></td>
+<td><code>string</code></td>
+<td>the Lexical key of the block (paragraph, heading, list item...) the fix is in</td>
+</tr>
+<tr>
+<td><a id="property-from"></a> <code>from</code></td>
+<td><code>number</code></td>
+<td>where the word starts in the block's text</td>
+</tr>
+<tr>
+<td><a id="property-to"></a> <code>to</code></td>
+<td><code>number</code></td>
+<td>where the word ends in the block's text (exclusive)</td>
+</tr>
+<tr>
+<td><a id="property-before"></a> <code>before</code></td>
+<td><code>string</code></td>
+<td>the text as typed</td>
+</tr>
+<tr>
+<td><a id="property-after"></a> <code>after</code></td>
+<td><code>string</code></td>
+<td>the suggested text</td>
+</tr>
+<tr>
+<td><a id="property-kind"></a> <code>kind?</code></td>
+<td><a href="#fixkind"><code>FixKind</code></a></td>
+<td>what kind of fix it is, when the client says</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="clientsuggestion">ClientSuggestion<a class="headerlink" href="#clientsuggestion" title="Permanent link">&para;</a></h3>
+<p>A next-word suggestion, as the client's <code>suggest</code> returns it.</p>
+<h4 id="properties_1">Properties<a class="headerlink" href="#properties_1" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="property-text"></a> <code>text</code></td>
+<td><code>string</code></td>
+<td>the suggested text, inserted as is after the caret ("" for none)</td>
+</tr>
+<tr>
+<td><a id="property-source"></a> <code>source</code></td>
+<td><code>string</code></td>
+<td>where it came from (the model, or the word-list fallback)</td>
+</tr>
+<tr>
+<td><a id="property-score"></a> <code>score</code></td>
+<td><code>number</code></td>
+<td>how sure the model is</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="clientmendresult">ClientMendResult<a class="headerlink" href="#clientmendresult" title="Permanent link">&para;</a></h3>
+<p>A whole-text autocorrect result, as the client's <code>mend</code> returns it.</p>
+<h4 id="properties_2">Properties<a class="headerlink" href="#properties_2" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="property-text-1"></a> <code>text</code></td>
+<td><code>string</code></td>
+<td>the text after the changes the model is sure of</td>
+</tr>
+<tr>
+<td><a id="property-suggestion"></a> <code>suggestion</code></td>
+<td><code>string</code></td>
+<td>the text with every suggested change; compared word by word for the underlines</td>
+</tr>
+<tr>
+<td><a id="property-mode"></a> <code>mode</code></td>
+<td><code>string</code></td>
+<td>how the text was handled</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="clientfix">ClientFix<a class="headerlink" href="#clientfix" title="Permanent link">&para;</a></h3>
+<p>One positioned fix, as the client's <code>check</code> returns it. Offsets count UTF-16 code units in the checked text.</p>
+<h4 id="properties_3">Properties<a class="headerlink" href="#properties_3" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="property-start"></a> <code>start</code></td>
+<td><code>number</code></td>
+<td>where the word starts</td>
+</tr>
+<tr>
+<td><a id="property-end"></a> <code>end</code></td>
+<td><code>number</code></td>
+<td>where the word ends (exclusive)</td>
+</tr>
+<tr>
+<td><a id="property-before-1"></a> <code>before</code></td>
+<td><code>string</code></td>
+<td>the text as typed</td>
+</tr>
+<tr>
+<td><a id="property-after-1"></a> <code>after</code></td>
+<td><code>string</code></td>
+<td>the suggested text</td>
+</tr>
+<tr>
+<td><a id="property-kind-1"></a> <code>kind</code></td>
+<td><a href="#fixkind"><code>FixKind</code></a></td>
+<td>what kind of fix it is</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="yellowmistclient">YellowMistClient<a class="headerlink" href="#yellowmistclient" title="Permanent link">&para;</a></h3>
+<p>Where the models run: the <code>yellowmist</code> package by default, or an object with the same functions that forwards
+to a Web Worker.</p>
+<h4 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h4>
+<h5 id="suggest">suggest()<a class="headerlink" href="#suggest" title="Permanent link">&para;</a></h5>
+<div class="highlight"><pre><span></span><code><span class="nx">suggest</span><span class="p">(</span>
+<span class="w">   </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span>
+<span class="w">   </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span>
+<span class="w">   </span><span class="nx">opts</span><span class="o">?:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">eagerness?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">fallback?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">ClientSuggestion</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>next-word suggestion for the text before the caret</p>
+<h6 id="parameters_8">Parameters<a class="headerlink" href="#parameters_8" title="Permanent link">&para;</a></h6>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>opts?</code></td>
+<td>{ <code>eagerness?</code>: <code>number</code>; <code>fallback?</code>: <code>boolean</code>; }</td>
+</tr>
+<tr>
+<td><code>opts.eagerness?</code></td>
+<td><code>number</code></td>
+</tr>
+<tr>
+<td><code>opts.fallback?</code></td>
+<td><code>boolean</code></td>
+</tr>
+</tbody>
+</table>
+<h6 id="returns_8">Returns<a class="headerlink" href="#returns_8" title="Permanent link">&para;</a></h6>
+<p><code>Promise</code>\&lt;<a href="#clientsuggestion"><code>ClientSuggestion</code></a>&gt;</p>
+<h5 id="mend">mend()<a class="headerlink" href="#mend" title="Permanent link">&para;</a></h5>
+<div class="highlight"><pre><span></span><code><span class="nx">mend</span><span class="p">(</span>
+<span class="w">   </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span>
+<span class="w">   </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span>
+<span class="w">   </span><span class="nx">opts</span><span class="o">?:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">eagerness?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">ClientMendResult</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>the whole-text autocorrect; used for the underlines when <code>check</code> is missing</p>
+<h6 id="parameters_9">Parameters<a class="headerlink" href="#parameters_9" title="Permanent link">&para;</a></h6>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>opts?</code></td>
+<td>{ <code>eagerness?</code>: <code>number</code>; }</td>
+</tr>
+<tr>
+<td><code>opts.eagerness?</code></td>
+<td><code>number</code></td>
+</tr>
+</tbody>
+</table>
+<h6 id="returns_9">Returns<a class="headerlink" href="#returns_9" title="Permanent link">&para;</a></h6>
+<p><code>Promise</code>\&lt;<a href="#clientmendresult"><code>ClientMendResult</code></a>&gt;</p>
+<h5 id="punct">punct()<a class="headerlink" href="#punct" title="Permanent link">&para;</a></h5>
+<div class="highlight"><pre><span></span><code><span class="nx">punct</span><span class="p">(</span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>punctuation and capitals; used by restorePunctuation</p>
+<h6 id="parameters_10">Parameters<a class="headerlink" href="#parameters_10" title="Permanent link">&para;</a></h6>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td><code>string</code></td>
+</tr>
+</tbody>
+</table>
+<h6 id="returns_10">Returns<a class="headerlink" href="#returns_10" title="Permanent link">&para;</a></h6>
+<p><code>Promise</code>\&lt;<code>string</code>&gt;</p>
+<h5 id="check">check()?<a class="headerlink" href="#check" title="Permanent link">&para;</a></h5>
+<div class="highlight"><pre><span></span><code><span class="nx">check</span><span class="o">?</span><span class="p">(</span>
+<span class="w">   </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span>
+<span class="w">   </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span>
+<span class="w">   </span><span class="nx">opts</span><span class="o">?:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">eagerness?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">kinds?</span><span class="o">:</span><span class="w"> </span><span class="kt">FixKind</span><span class="p">[];</span>
+<span class="p">}</span>
+<span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">ClientFix</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>positioned fixes (yellowmist 0.1.24+); used for the underlines when present</p>
+<h6 id="parameters_11">Parameters<a class="headerlink" href="#parameters_11" title="Permanent link">&para;</a></h6>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>opts?</code></td>
+<td>{ <code>eagerness?</code>: <code>number</code>; <code>kinds?</code>: <a href="#fixkind"><code>FixKind</code></a>[]; }</td>
+</tr>
+<tr>
+<td><code>opts.eagerness?</code></td>
+<td><code>number</code></td>
+</tr>
+<tr>
+<td><code>opts.kinds?</code></td>
+<td><a href="#fixkind"><code>FixKind</code></a>[]</td>
+</tr>
+</tbody>
+</table>
+<h6 id="returns_11">Returns<a class="headerlink" href="#returns_11" title="Permanent link">&para;</a></h6>
+<p><code>Promise</code>\&lt;<a href="#clientfix"><code>ClientFix</code></a>[]&gt;</p>
+<h5 id="ignore">ignore()?<a class="headerlink" href="#ignore" title="Permanent link">&para;</a></h5>
+<div class="highlight"><pre><span></span><code><span class="nx">ignore</span><span class="o">?</span><span class="p">(</span><span class="nx">word</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">lang?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">unknown</span><span class="p">;</span>
+</code></pre></div>
+<p>keep a word as typed from now on (yellowmist 0.1.24+); used by ignoreFix</p>
+<h6 id="parameters_12">Parameters<a class="headerlink" href="#parameters_12" title="Permanent link">&para;</a></h6>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>word</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>lang?</code></td>
+<td><code>string</code></td>
+</tr>
+</tbody>
+</table>
+<h6 id="returns_12">Returns<a class="headerlink" href="#returns_12" title="Permanent link">&para;</a></h6>
+<p><code>unknown</code></p>
+<h5 id="translate">translate()?<a class="headerlink" href="#translate" title="Permanent link">&para;</a></h5>
+<div class="highlight"><pre><span></span><code><span class="nx">translate</span><span class="o">?</span><span class="p">(</span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">opts</span><span class="o">:</span><span class="w"> </span><span class="kt">TranslateRequest</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">from</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="p">})</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>translation (yellowmist 0.3.0+); used by translateSelection</p>
+<h6 id="parameters_13">Parameters<a class="headerlink" href="#parameters_13" title="Permanent link">&para;</a></h6>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>opts</code></td>
+<td><a href="#translaterequest"><code>TranslateRequest</code></a> &amp; { <code>from</code>: <code>string</code>; }</td>
+</tr>
+</tbody>
+</table>
+<h6 id="returns_13">Returns<a class="headerlink" href="#returns_13" title="Permanent link">&para;</a></h6>
+<p><code>Promise</code>\&lt;<code>string</code>&gt;</p>
+<hr />
+<h3 id="translaterequest">TranslateRequest<a class="headerlink" href="#translaterequest" title="Permanent link">&para;</a></h3>
+<p>What translateSelection translates into, and how (the yellowmist translate options).</p>
+<h4 id="properties_4">Properties<a class="headerlink" href="#properties_4" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="property-to-1"></a> <code>to</code></td>
+<td><code>string</code></td>
+<td>the language to translate into, e.g. "fra_Latn"</td>
+</tr>
+<tr>
+<td><a id="property-from-1"></a> <code>from?</code></td>
+<td><code>string</code></td>
+<td>the text's language; default the document's (the <code>lang</code> option)</td>
+</tr>
+<tr>
+<td><a id="property-size"></a> <code>size?</code></td>
+<td><code>"auto"</code> | <code>"standard"</code> | <code>"mini"</code></td>
+<td>"auto" (default), "standard" or "mini" (smaller, faster)</td>
+</tr>
+<tr>
+<td><a id="property-allowoptin"></a> <code>allowOptIn?</code></td>
+<td><code>boolean</code></td>
+<td>also use opt-in models (low quality, or unclear training-data licence)</td>
+</tr>
+<tr>
+<td><a id="property-pivot"></a> <code>pivot?</code></td>
+<td><code>boolean</code></td>
+<td>with no model for the pair, go through English (default true)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="fixrect">FixRect<a class="headerlink" href="#fixrect" title="Permanent link">&para;</a></h3>
+<p>Where an underlined word is on screen, in viewport (client) coordinates.</p>
+<h4 id="properties_5">Properties<a class="headerlink" href="#properties_5" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="property-left"></a> <code>left</code></td>
+<td><code>number</code></td>
+<td>left edge</td>
+</tr>
+<tr>
+<td><a id="property-right"></a> <code>right</code></td>
+<td><code>number</code></td>
+<td>right edge</td>
+</tr>
+<tr>
+<td><a id="property-top"></a> <code>top</code></td>
+<td><code>number</code></td>
+<td>top edge</td>
+</tr>
+<tr>
+<td><a id="property-bottom"></a> <code>bottom</code></td>
+<td><code>number</code></td>
+<td>bottom edge</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="yellowmistoptions">YellowMistOptions<a class="headerlink" href="#yellowmistoptions" title="Permanent link">&para;</a></h3>
+<p>Settings for <a href="#registeryellowmist">registerYellowMist</a> and <code>&lt;YellowMistPlugin /&gt;</code>.</p>
+<h4 id="properties_6">Properties<a class="headerlink" href="#properties_6" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="property-lang"></a> <code>lang?</code></td>
+<td><code>string</code> | (() =&gt; <code>string</code>)</td>
+<td>FLORES-style language label of the document, e.g. "yor_Latn", or a function returning it per call (default "eng_Latn")</td>
+</tr>
+<tr>
+<td><a id="property-client"></a> <code>client?</code></td>
+<td><a href="#yellowmistclient"><code>YellowMistClient</code></a></td>
+<td>where the models run; default: the yellowmist package on the main thread</td>
+</tr>
+<tr>
+<td><a id="property-ghosttext"></a> <code>ghostText?</code></td>
+<td><code>boolean</code></td>
+<td>next-word suggestions at the caret (default true)</td>
+</tr>
+<tr>
+<td><a id="property-autocorrect"></a> <code>autocorrect?</code></td>
+<td><code>boolean</code></td>
+<td>underline words autocorrect would change (default true)</td>
+</tr>
+<tr>
+<td><a id="property-eagerness"></a> <code>eagerness?</code></td>
+<td><code>number</code> | (() =&gt; <code>number</code>)</td>
+<td>how often suggestions and underlines appear, 0-1: 0.5 = each language's calibrated setting, higher = more, lower = fewer; a number or a function returning it per call (default 0.5)</td>
+</tr>
+<tr>
+<td><a id="property-suggestdelay"></a> <code>suggestDelay?</code></td>
+<td><code>number</code></td>
+<td>ms after typing stops before asking for a suggestion (default 300)</td>
+</tr>
+<tr>
+<td><a id="property-correctdelay"></a> <code>correctDelay?</code></td>
+<td><code>number</code></td>
+<td>ms after typing stops before checking the paragraph (default 800)</td>
+</tr>
+<tr>
+<td><a id="property-onerror"></a> <code>onError?</code></td>
+<td>(<code>e</code>: <code>unknown</code>) =&gt; <code>void</code></td>
+<td>called with any model error (download failed, unsupported language...); default console.warn</td>
+</tr>
+<tr>
+<td><a id="property-kinds"></a> <code>kinds?</code></td>
+<td><a href="#fixkind"><code>FixKind</code></a>[] | (() =&gt; <a href="#fixkind"><code>FixKind</code></a>[])</td>
+<td>which autocorrect fixes to underline (default all): "spelling", "context", "accents"</td>
+</tr>
+<tr>
+<td><a id="property-fallback"></a> <code>fallback?</code></td>
+<td><code>boolean</code> | (() =&gt; <code>boolean</code>)</td>
+<td>the word-list fallback for ghost text (default true)</td>
+</tr>
+<tr>
+<td><a id="property-onfixclick"></a> <code>onFixClick?</code></td>
+<td>(<code>fix</code>: <a href="#editorfix"><code>EditorFix</code></a>, <code>rect</code>: <a href="#fixrect"><code>FixRect</code></a>, <code>editor</code>: <code>LexicalEditor</code>) =&gt; <code>void</code></td>
+<td>called when an underlined word is clicked, with the fix and where it is on screen (e.g. to show a menu with acceptFix / ignoreFix)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+<!-- Olaverse Labs branded footer -->
+<footer class="md-footer">
+  <div class="ov-footer-brand">
+    <span>Built by</span>
+    <a href="https://github.com/Olaverse-Labs" target="_blank" class="ov-logo-pill">
+      <img src="../../../assets/logo.png" alt="Olaverse Logo" style="width: 18px; height: 18px; object-fit: contain;">
+      Olaverse Labs
+    </a>
+    <span style="opacity:0.3">·</span>
+    <a href="https://www.olaverselab.com/" target="_blank">Main Site</a>
+    <span style="opacity:0.3">·</span>
+    <a href="https://Olaverse-Labs.github.io/olaverse/" target="_blank">Olaverse SDK</a>
+    <span style="opacity:0.3">·</span>
+    <a href="https://github.com/Olaverse-Labs/yellowmist" target="_blank">GitHub</a>
+    <span style="opacity:0.3">·</span>
+    <a href="https://huggingface.co/olaverse" target="_blank">Hugging Face</a>
+  </div>
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid" style="text-align:center; padding: 0.5rem 1rem 0.9rem; color: var(--md-default-fg-color--light); font-size: 0.75rem; opacity: 0.7;">
+      &copy; 2026 Olaverse Labs &nbsp;·&nbsp; Apache 2.0 License
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.instant", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@
         <link rel="prev" href="../rust/">
       
       
-        <link rel="next" href="../custom-models/">
+        <link rel="next" href="../guides/web-worker/">
       
       
         
@@ -52,6 +52,8 @@
         <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
@@ -345,6 +347,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../guides/web-worker/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../tutorials/react-autocorrect/" class="md-tabs__link">
+          
+  
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../custom-models/" class="md-tabs__link">
           
   
@@ -381,14 +423,53 @@
   
   
   
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/" class="md-tabs__link">
+          
+  
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
     <li class="md-tabs__item">
-      <a href="../reference/" class="md-tabs__link">
+      <a href="../troubleshooting/" class="md-tabs__link">
         
   
   
     
   
-  API reference
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://github.com/Olaverse-Labs/yellowmist/blob/main/CONTRIBUTING.md" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
 
       </a>
     </li>
@@ -872,6 +953,94 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keyboard-shortcuts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard shortcuts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#styling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Styling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#translating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Translating
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixes-one-by-one" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -882,8 +1051,63 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#plain-prosemirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plain ProseMirror
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lexical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lexical
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quill
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ckeditor-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CKEditor 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tinymce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TinyMCE
+      
+    </span>
+  </a>
   
 </li>
       
@@ -936,7 +1160,7 @@
   <span class="md-ellipsis">
     
   
-    Your own models
+    Guides
   
 
     
@@ -949,6 +1173,320 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/web-worker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Worker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/bundlers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bundlers (Vite, webpack, Next.js)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/react-native/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    React Native
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/offline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offline deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/low-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones and small devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/react-autocorrect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autocorrect in a React app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/node-translation-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation server in Node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your own models
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1054,6 +1592,58 @@
   
   
   
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../reference/" class="md-nav__link">
         
@@ -1062,7 +1652,293 @@
   <span class="md-ellipsis">
     
   
-    API reference
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/js/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JavaScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tiptap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TipTap and ProseMirror plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/lexical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lexical plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/quill/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quill plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/ckeditor5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CKEditor 5 plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tinymce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TinyMCE plugin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/Olaverse-Labs/yellowmist/blob/main/CONTRIBUTING.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
   
 
     
@@ -1141,6 +2017,94 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keyboard-shortcuts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keyboard shortcuts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#styling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Styling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#translating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Translating
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixes-one-by-one" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1151,8 +2115,63 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#plain-prosemirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plain ProseMirror
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lexical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lexical
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quill
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ckeditor-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CKEditor 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tinymce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TinyMCE
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1188,6 +2207,10 @@
 
 
 <h1 id="editor-plugins">Editor plugins<a class="headerlink" href="#editor-plugins" title="Permanent link">&para;</a></h1>
+<p>YellowMIST has plugins for <a href="#tiptap-and-prosemirror">TipTap and ProseMirror</a>, <a href="#lexical">Lexical</a>,
+<a href="#quill">Quill</a>, <a href="#ckeditor-5">CKEditor 5</a> and <a href="#tinymce">TinyMCE</a>. Each gives ghost text, autocorrect underlines,
+punctuation restore and translation, with the same settings and the models on the device. For smooth typing, run
+the models in a <a href="../guides/web-worker/">Web Worker</a> and pass a <code>client</code>.</p>
 <h2 id="tiptap-and-prosemirror">TipTap and ProseMirror<a class="headerlink" href="#tiptap-and-prosemirror" title="Permanent link">&para;</a></h2>
 <p><code>yellowmist-tiptap</code> adds on-device writing help to any TipTap or ProseMirror editor:</p>
 <ul>
@@ -1196,9 +2219,16 @@
   a real word used wrongly, tone marks), with the fix on hover. Click handling lets you accept or ignore each one;
   <code>applyCorrections</code> accepts them all.</li>
 <li><strong>Restore punctuation:</strong> puts back punctuation and capitals in the selection or the current paragraph.</li>
+<li><strong>Translate:</strong> replaces the selection or the current paragraph with its translation, each paragraph on its own
+  (<a href="../translation/">Translation</a> lists the pairs).</li>
 </ul>
+<p>The full list of exports and types is in the <a href="../api/tiptap/">plugin API reference</a>.</p>
+<h3 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>yellowmist-tiptap
 </code></pre></div>
+<p><code>yellowmist</code> is installed with it. <code>@tiptap/core</code>, <code>prosemirror-state</code> and <code>prosemirror-view</code> are peer
+dependencies: your editor already has them.</p>
+<h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Editor</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@tiptap/core"</span><span class="p">;</span>
 <span class="k">import</span><span class="w"> </span><span class="nx">StarterKit</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@tiptap/starter-kit"</span><span class="p">;</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">YellowMist</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yellowmist-tiptap"</span><span class="p">;</span>
@@ -1208,20 +2238,16 @@
 <span class="w">  </span><span class="nx">element</span><span class="o">:</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#editor"</span><span class="p">),</span>
 <span class="w">  </span><span class="nx">extensions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">StarterKit</span><span class="p">,</span><span class="w"> </span><span class="nx">YellowMist</span><span class="p">.</span><span class="nx">configure</span><span class="p">({</span><span class="w"> </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="w"> </span><span class="p">})],</span>
 <span class="p">});</span>
-
-<span class="nx">editor</span><span class="p">.</span><span class="nx">commands</span><span class="p">.</span><span class="nx">applyCorrections</span><span class="p">();</span>
-<span class="nx">editor</span><span class="p">.</span><span class="nx">commands</span><span class="p">.</span><span class="nx">restorePunctuation</span><span class="p">();</span>
 </code></pre></div>
-<p>Plain ProseMirror (no TipTap needed):</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">yellowMistPlugins</span><span class="p">,</span><span class="w"> </span><span class="nx">applyCorrections</span><span class="p">,</span><span class="w"> </span><span class="nx">restorePunctuation</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yellowmist-tiptap/prosemirror"</span><span class="p">;</span>
-
-<span class="kd">const</span><span class="w"> </span><span class="nx">opts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="s2">"swh_Latn"</span><span class="w"> </span><span class="p">};</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">EditorState</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span><span class="w"> </span><span class="nx">schema</span><span class="p">,</span><span class="w"> </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="p">[...</span><span class="nx">yellowMistPlugins</span><span class="p">(</span><span class="nx">opts</span><span class="p">)]</span><span class="w"> </span><span class="p">});</span>
-</code></pre></div>
+<p>By default the models run on the main thread. For smooth typing, run them in a Web Worker and pass a <code>client</code>
+(<a href="../guides/web-worker/">Web Worker guide</a>).</p>
+<h3 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h3>
+<p>Pass these to <code>YellowMist.configure({ ... })</code> (or to <code>yellowMistPlugins(...)</code> in plain ProseMirror).</p>
 <table>
 <thead>
 <tr>
-<th>Option</th>
+<th>Setting</th>
+<th>Type</th>
 <th>Default</th>
 <th>What it does</th>
 </tr>
@@ -1229,60 +2255,161 @@
 <tbody>
 <tr>
 <td><code>lang</code></td>
+<td><code>string</code> or <code>() =&gt; string</code></td>
 <td><code>"eng_Latn"</code></td>
-<td>the document's language label, or a function returning it</td>
+<td>the document's language label; a function is called on every check, so it can follow the user's choice</td>
 </tr>
 <tr>
 <td><code>ghostText</code></td>
+<td><code>boolean</code></td>
 <td><code>true</code></td>
 <td>next-word suggestions at the cursor</td>
 </tr>
 <tr>
 <td><code>autocorrect</code></td>
+<td><code>boolean</code></td>
 <td><code>true</code></td>
 <td>underline words autocorrect would change</td>
 </tr>
 <tr>
 <td><code>eagerness</code></td>
+<td><code>number</code> or <code>() =&gt; number</code></td>
 <td><code>0.5</code></td>
-<td>how often suggestions and underlines appear, 0–1: higher shows more; a number or a function</td>
+<td>how often suggestions and underlines appear, 0–1: 0.5 is each language's calibrated setting, higher shows more</td>
 </tr>
 <tr>
-<td><code>suggestDelay</code> / <code>correctDelay</code></td>
-<td><code>300</code> / <code>800</code></td>
-<td>ms after typing stops before each check</td>
+<td><code>suggestDelay</code></td>
+<td><code>number</code> (ms)</td>
+<td><code>300</code></td>
+<td>wait after typing stops before asking for a suggestion</td>
 </tr>
 <tr>
-<td><code>client</code></td>
-<td>the <code>yellowmist</code> package</td>
-<td>where the models run; pass an object with <code>suggest</code>, <code>mend</code>, <code>punct</code> (and <code>check</code>, <code>ignore</code> for fixes one by one) that forwards to a Web Worker</td>
-</tr>
-<tr>
-<td><code>onError</code></td>
-<td><code>console.warn</code></td>
-<td>model errors</td>
+<td><code>correctDelay</code></td>
+<td><code>number</code> (ms)</td>
+<td><code>800</code></td>
+<td>wait after typing stops before checking the paragraph</td>
 </tr>
 <tr>
 <td><code>kinds</code></td>
+<td><code>FixKind[]</code> or a function</td>
 <td>all</td>
-<td>which fixes to underline: <code>"spelling"</code>, <code>"context"</code> (a real word used wrongly), <code>"accents"</code>; an array or a function</td>
+<td>which fixes to underline: <code>"spelling"</code>, <code>"context"</code> (a real word used wrongly), <code>"accents"</code></td>
 </tr>
 <tr>
 <td><code>fallback</code></td>
+<td><code>boolean</code> or a function</td>
 <td><code>true</code></td>
 <td><code>false</code>: ghost text only from the model, never the word-list fallback</td>
 </tr>
 <tr>
+<td><code>client</code></td>
+<td><code>YellowMistClient</code></td>
+<td>the <code>yellowmist</code> package</td>
+<td>where the models run: an object with <code>suggest</code>, <code>mend</code>, <code>punct</code>, and optionally <code>check</code>, <code>ignore</code> (fixes one by one) and <code>translate</code></td>
+</tr>
+<tr>
+<td><code>onError</code></td>
+<td><code>(e) =&gt; void</code></td>
+<td><code>console.warn</code></td>
+<td>model errors (download failed, language not supported, ...)</td>
+</tr>
+<tr>
 <td><code>onFixClick</code></td>
+<td><code>(fix, rect, view) =&gt; void</code></td>
 <td>none</td>
-<td>called with <code>(fix, rect, view)</code> when an underlined word is clicked</td>
+<td>called when an underlined word is clicked, with the fix and where it is on screen</td>
 </tr>
 </tbody>
 </table>
+<h3 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editor.commands.applyCorrections()</code></td>
+<td>makes every underlined fix; returns <code>false</code> when there is none</td>
+</tr>
+<tr>
+<td><code>editor.commands.restorePunctuation()</code></td>
+<td>puts back punctuation and capitals in the selection, or the current paragraph when nothing is selected</td>
+</tr>
+<tr>
+<td><code>editor.commands.translateSelection({ to, from?, size?, allowOptIn?, pivot? })</code></td>
+<td>replaces the selection, or the current paragraph, with its translation</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="nx">editor</span><span class="p">.</span><span class="nx">commands</span><span class="p">.</span><span class="nx">applyCorrections</span><span class="p">();</span>
+<span class="nx">editor</span><span class="p">.</span><span class="nx">commands</span><span class="p">.</span><span class="nx">restorePunctuation</span><span class="p">();</span>
+<span class="nx">editor</span><span class="p">.</span><span class="nx">commands</span><span class="p">.</span><span class="nx">translateSelection</span><span class="p">({</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="s2">"fra_Latn"</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// from the document's language</span>
+</code></pre></div>
+<p><code>restorePunctuation</code> and <code>translateSelection</code> return <code>true</code> at once and change the text when the model answers. If
+the text changes in the meantime, nothing is replaced.</p>
+<h3 id="keyboard-shortcuts">Keyboard shortcuts<a class="headerlink" href="#keyboard-shortcuts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>When</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tab</td>
+<td>ghost text is showing</td>
+<td>accepts the suggestion</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>ghost text is showing</td>
+<td>dismisses it</td>
+</tr>
+</tbody>
+</table>
+<p>Ghost text appears only when the cursor is at the end of a line; otherwise Tab works as usual.</p>
+<h3 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">&para;</a></h3>
+<p>The extension keeps no editor storage. <code>ignoreFix</code> adds the word to the <code>yellowmist</code> package's ignore list, which
+lives in memory: save <code>ignored()</code> and pass it to <code>ignore</code> when your app starts (see <a href="../autocorrect/">Autocorrect</a>).</p>
+<h3 id="styling">Styling<a class="headerlink" href="#styling" title="Permanent link">&para;</a></h3>
+<p><code>yellowmist-tiptap/style.css</code> has light and dark styles. The classes:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ym-ghost</code></td>
+<td>the grey suggestion text</td>
+</tr>
+<tr>
+<td><code>ym-mend</code></td>
+<td>every underlined word</td>
+</tr>
+<tr>
+<td><code>ym-spelling</code>, <code>ym-context</code>, <code>ym-accents</code></td>
+<td>added to <code>ym-mend</code> by kind</td>
+</tr>
+</tbody>
+</table>
+<h3 id="translating">Translating<a class="headerlink" href="#translating" title="Permanent link">&para;</a></h3>
+<p><code>translateSelection({ to, from?, size?, allowOptIn?, pivot? })</code> translates from the document's language (the <code>lang</code>
+setting) unless <code>from</code> is given. Each paragraph in the selection is translated on its own and stays a paragraph;
+inline formatting inside a translated paragraph becomes plain text. A custom <code>client</code> needs a
+<code>translate(text, { from, to, ... })</code> method (the <code>yellowmist</code> package's <code>translate</code>). The first translation into a
+language downloads its model (about 36–170 MB).</p>
 <h3 id="fixes-one-by-one">Fixes one by one<a class="headerlink" href="#fixes-one-by-one" title="Permanent link">&para;</a></h3>
-<p>Underlines are coloured by kind (<code>ym-spelling</code>, <code>ym-context</code>, <code>ym-accents</code>). <code>onFixClick</code> is called when one is
-clicked, so you can show a small menu; <code>acceptFix</code> makes that fix and <code>ignoreFix</code> keeps the word as typed from now
-on (the <a href="https://huggingface.co/spaces/olaverse/yellowmist-playground">playground</a> does exactly this):</p>
+<p><code>onFixClick</code> is called when an underline is clicked, so you can show a small menu; <code>acceptFix</code> makes that fix and
+<code>ignoreFix</code> keeps the word as typed from now on (the
+<a href="https://huggingface.co/spaces/olaverse/yellowmist-playground">playground</a> does exactly this):</p>
 <div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">YellowMist</span><span class="p">,</span><span class="w"> </span><span class="nx">acceptFix</span><span class="p">,</span><span class="w"> </span><span class="nx">ignoreFix</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yellowmist-tiptap"</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">opts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
@@ -1294,9 +2421,105 @@ on (the <a href="https://huggingface.co/spaces/olaverse/yellowmist-playground">p
 <span class="p">};</span>
 <span class="ow">new</span><span class="w"> </span><span class="nx">Editor</span><span class="p">({</span><span class="w"> </span><span class="nx">extensions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">StarterKit</span><span class="p">,</span><span class="w"> </span><span class="nx">YellowMist</span><span class="p">.</span><span class="nx">configure</span><span class="p">(</span><span class="nx">opts</span><span class="p">)]</span><span class="w"> </span><span class="p">});</span>
 </code></pre></div>
+<h3 id="plain-prosemirror">Plain ProseMirror<a class="headerlink" href="#plain-prosemirror" title="Permanent link">&para;</a></h3>
+<p>No TipTap needed. The same settings go to <code>yellowMistPlugins</code>, and each command is a function that takes the view:</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">EditorState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"prosemirror-state"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">yellowMistPlugins</span><span class="p">,</span><span class="w"> </span><span class="nx">applyCorrections</span><span class="p">,</span><span class="w"> </span><span class="nx">restorePunctuation</span><span class="p">,</span><span class="w"> </span><span class="nx">translateSelection</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yellowmist-tiptap/prosemirror"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">opts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="s2">"swh_Latn"</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">EditorState</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span><span class="w"> </span><span class="nx">schema</span><span class="p">,</span><span class="w"> </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="p">[...</span><span class="nx">yellowMistPlugins</span><span class="p">(</span><span class="nx">opts</span><span class="p">)]</span><span class="w"> </span><span class="p">});</span>
+
+<span class="nx">applyCorrections</span><span class="p">(</span><span class="nx">view</span><span class="p">);</span><span class="w">                              </span><span class="c1">// how many fixes were made</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">restorePunctuation</span><span class="p">(</span><span class="nx">view</span><span class="p">,</span><span class="w"> </span><span class="nx">opts</span><span class="p">);</span><span class="w">                </span><span class="c1">// true when the text was changed</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">translateSelection</span><span class="p">(</span><span class="nx">view</span><span class="p">,</span><span class="w"> </span><span class="nx">opts</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="s2">"eng_Latn"</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<h2 id="lexical">Lexical<a class="headerlink" href="#lexical" title="Permanent link">&para;</a></h2>
+<p><code>yellowmist-lexical</code> works with plain Lexical and with <code>@lexical/react</code>. Ghost text and underlines are drawn in a
+layer over the editor, so they never enter the editor state, its JSON or HTML export, or undo history.</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>yellowmist-lexical
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">registerYellowMist</span><span class="p">,</span><span class="w"> </span><span class="nx">applyCorrections</span><span class="p">,</span><span class="w"> </span><span class="nx">restorePunctuation</span><span class="p">,</span><span class="w"> </span><span class="nx">translateSelection</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yellowmist-lexical"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="s2">"yellowmist-lexical/style.css"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">registerYellowMist</span><span class="p">(</span><span class="nx">editor</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// stop() turns it off</span>
+
+<span class="nx">applyCorrections</span><span class="p">(</span><span class="nx">editor</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">restorePunctuation</span><span class="p">(</span><span class="nx">editor</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">translateSelection</span><span class="p">(</span><span class="nx">editor</span><span class="p">,</span><span class="w"> </span><span class="kc">undefined</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="s2">"fra_Latn"</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">YellowMistPlugin</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yellowmist-lexical/react"</span><span class="p">;</span>
+
+<span class="p">&lt;</span><span class="nt">LexicalComposer</span><span class="w"> </span><span class="na">initialConfig</span><span class="o">=</span><span class="p">{</span><span class="nx">config</span><span class="p">}&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">RichTextPlugin</span><span class="w"> </span><span class="na">contentEditable</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">ContentEditable</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="na">ErrorBoundary</span><span class="o">=</span><span class="p">{</span><span class="nx">LexicalErrorBoundary</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">YellowMistPlugin</span><span class="w"> </span><span class="na">lang</span><span class="o">=</span><span class="s">"yor_Latn"</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="p">&lt;/</span><span class="nt">LexicalComposer</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>The settings are the same as for TipTap. The commands <code>APPLY_CORRECTIONS_COMMAND</code>, <code>RESTORE_PUNCTUATION_COMMAND</code> and
+<code>TRANSLATE_SELECTION_COMMAND</code> can also be dispatched. Full list: <a href="../api/lexical/">Lexical plugin API</a>.</p>
+<h2 id="quill">Quill<a class="headerlink" href="#quill" title="Permanent link">&para;</a></h2>
+<p><code>yellowmist-quill</code> is a Quill 2 module. Ghost text and underlines are drawn in a layer over the editor, so the Delta
+(<code>getContents()</code>) never contains them.</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>yellowmist-quill
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">Quill</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"quill"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">YellowMist</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yellowmist-quill"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="s2">"yellowmist-quill/style.css"</span><span class="p">;</span>
+
+<span class="nx">Quill</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s2">"modules/yellowmist"</span><span class="p">,</span><span class="w"> </span><span class="nx">YellowMist</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">quill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Quill</span><span class="p">(</span><span class="s2">"#editor"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">theme</span><span class="o">:</span><span class="w"> </span><span class="s2">"snow"</span><span class="p">,</span><span class="w"> </span><span class="nx">modules</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">yellowmist</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">ym</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">quill</span><span class="p">.</span><span class="nx">getModule</span><span class="p">(</span><span class="s2">"yellowmist"</span><span class="p">);</span>
+<span class="nx">ym</span><span class="p">.</span><span class="nx">applyCorrections</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">restorePunctuation</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">translateSelection</span><span class="p">({</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="s2">"fra_Latn"</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<p>The settings are the same as for TipTap, under <code>modules.yellowmist</code>. Full list:
+<a href="../api/quill/">Quill plugin API</a>.</p>
+<h2 id="ckeditor-5">CKEditor 5<a class="headerlink" href="#ckeditor-5" title="Permanent link">&para;</a></h2>
+<p><code>yellowmist-ckeditor5</code> is a CKEditor 5 plugin (v43 and later). Ghost text and underlines are editing-view markers,
+so <code>getData()</code> never contains them, and they never enter undo history.</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>yellowmist-ckeditor5
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ClassicEditor</span><span class="p">,</span><span class="w"> </span><span class="nx">Essentials</span><span class="p">,</span><span class="w"> </span><span class="nx">Paragraph</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"ckeditor5"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">YellowMist</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yellowmist-ckeditor5"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="s2">"yellowmist-ckeditor5/style.css"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">editor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">ClassicEditor</span><span class="p">.</span><span class="nx">create</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#editor"</span><span class="p">),</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">licenseKey</span><span class="o">:</span><span class="w"> </span><span class="s2">"GPL"</span><span class="p">,</span><span class="w">              </span><span class="c1">// or your CKEditor commercial key</span>
+<span class="w">  </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">Essentials</span><span class="p">,</span><span class="w"> </span><span class="nx">Paragraph</span><span class="p">,</span><span class="w"> </span><span class="nx">YellowMist</span><span class="p">],</span>
+<span class="w">  </span><span class="nx">yellowmist</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="w"> </span><span class="p">},</span>
+<span class="p">});</span>
+
+<span class="nx">editor</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="s2">"yellowmistApplyCorrections"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">editor</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="s2">"yellowmistRestorePunctuation"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">editor</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="s2">"yellowmistTranslate"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="s2">"fra_Latn"</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<p>Each command's change is one undo step. Full list: <a href="../api/ckeditor5/">CKEditor 5 plugin API</a>.</p>
+<h2 id="tinymce">TinyMCE<a class="headerlink" href="#tinymce" title="Permanent link">&para;</a></h2>
+<p><code>yellowmist-tinymce</code> is a TinyMCE 7 plugin, with commands, toolbar buttons and menu items. Ghost text and
+underlines are marked as TinyMCE "bogus" elements, so <code>getContent()</code> and undo levels never contain them.</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>yellowmist-tinymce
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">tinymce</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"tinymce"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">registerYellowMist</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yellowmist-tinymce"</span><span class="p">;</span>
+
+<span class="nx">registerYellowMist</span><span class="p">(</span><span class="nx">tinymce</span><span class="p">);</span><span class="w">   </span><span class="c1">// once, before tinymce.init</span>
+
+<span class="nx">tinymce</span><span class="p">.</span><span class="nx">init</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">selector</span><span class="o">:</span><span class="w"> </span><span class="s2">"#editor"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">license_key</span><span class="o">:</span><span class="w"> </span><span class="s2">"gpl"</span><span class="p">,</span><span class="w">           </span><span class="c1">// or your TinyMCE licence key</span>
+<span class="w">  </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="s2">"yellowmist"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">toolbar</span><span class="o">:</span><span class="w"> </span><span class="s2">"undo redo | yellowmistcorrect yellowmistpunctuation yellowmisttranslate"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">yellowmist</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lang</span><span class="o">:</span><span class="w"> </span><span class="s2">"yor_Latn"</span><span class="w"> </span><span class="p">},</span>
+<span class="p">});</span>
+
+<span class="nx">tinymce</span><span class="p">.</span><span class="nx">activeEditor</span><span class="p">.</span><span class="nx">execCommand</span><span class="p">(</span><span class="s2">"yellowmistTranslate"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="s2">"fra_Latn"</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<p>TinyMCE's content is in an iframe: the plugin adds its styles there, and your <code>content_css</code> / <code>content_style</code> can
+override them. Full list: <a href="../api/tinymce/">TinyMCE plugin API</a>.</p>
 <h2 id="more-editors">More editors<a class="headerlink" href="#more-editors" title="Permanent link">&para;</a></h2>
-<p>Plugins for Lexical, Quill, CKEditor, TinyMCE, a browser extension, VS Code, Obsidian, WordPress and Office are
-planned. They all build on the same JavaScript package.</p>
+<p>A browser extension and plugins for VS Code, Obsidian, WordPress and Office are planned. They all build on the same
+JavaScript package.</p>
 
 
 
