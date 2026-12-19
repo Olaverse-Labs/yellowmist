@@ -10,21 +10,69 @@ import { use } from "../pool.js";
 const ENDS = new Set([".", "!", "?", "…", "。", "؟", "।"]);
 const CHUNK = 100;
 
+/**
+ * Options for {@link translate}. `from` and `to` are required.
+ *
+ * @category Option types
+ */
 export interface TranslateOptions {
+  /**
+   * The language of the text, a FLORES-style label such as `"eng_Latn"`.
+   *
+   * @defaultValue required
+   */
   from: string;
+  /**
+   * The language to translate into, e.g. `"fra_Latn"`.
+   *
+   * @defaultValue required
+   */
   to: string;
-  /** "auto" (default): restore punctuation first when the text has no sentence marks; true always; false never. */
+  /**
+   * Restore punctuation with {@link yellowmist!punct | punct} before translating: `"auto"` when the text has no sentence marks and at
+   * least three words, `true` always, `false` never. Skipped without an error when punct does not support `from`.
+   *
+   * @defaultValue `"auto"`
+   */
   punct?: "auto" | boolean;
+  /**
+   * `"auto"`, `"int8"` or `"fp32"`.
+   *
+   * @defaultValue `"auto"`
+   */
   precision?: Precision;
-  /** "auto" (default: the standard model, or mini when that is the only one), "standard" or "mini" (smaller, faster) */
+  /**
+   * `"auto"` (the standard model, or mini when that is the only one), `"standard"` or `"mini"` (smaller, faster).
+   * See {@link translateSizes}. When the call goes through English, a hop that lacks the size uses `"auto"`.
+   *
+   * @defaultValue `"auto"`
+   */
   size?: "auto" | "standard" | "mini";
-  /** your own model: a Hub repo id or a base URL of a folder with translate.json (e.g. from yellowmist export-translate) */
+  /**
+   * Your own model: a Hub repo id or a base URL of a folder with `translate.json` (e.g. from
+   * `yellowmist export-translate`). Used for the whole call; `pivot`, `size` and `allowOptIn` are then ignored.
+   *
+   * @defaultValue the built-in model for the `from>to` pair
+   */
   model?: string;
+  /**
+   * Hub revision (branch, tag or commit) of `model`.
+   *
+   * @defaultValue `"main"`
+   */
   revision?: string;
-  /** with no model for the pair, translate through English (default true) */
+  /**
+   * With no model for the pair, translate through English (`from` to `eng_Latn`, then `eng_Latn` to `to`).
+   *
+   * @defaultValue `true`
+   */
   pivot?: boolean;
-  /** also use opt-in models: low quality (FLORES chrF below 35) or trained partly on data whose licence is unclear.
-   * Unset: YELLOWMIST_ALLOW_OPT_IN=1 in Node turns it on; otherwise false. */
+  /**
+   * Also use opt-in models: low quality (FLORES chrF below 35) or trained partly on data whose licence is unclear.
+   *
+   * @defaultValue `false`; in Node, `true` when the `YELLOWMIST_ALLOW_OPT_IN` environment variable is `1`, `true`,
+   *   `yes` or `on`
+   */
   allowOptIn?: boolean;
 }
 
@@ -41,13 +89,30 @@ export function optInDefault(): boolean {
 
 const why = (key: string): string => entries()[key]?.opt_in_reason ?? "its training-data licence is unclear";
 
-/** Every built-in translation pair, e.g. ["eng_Latn>fra_Latn"]. Opt-in pairs only when asked. */
+/**
+ * Every built-in translation pair. Pairs reachable only through English are not listed.
+ *
+ * @param includeOptIn - also list opt-in pairs (see {@link TranslateOptions.allowOptIn}). Default: `false`, or
+ *   `true` when `YELLOWMIST_ALLOW_OPT_IN` is set in Node.
+ * @returns `"from>to"` keys, sorted, e.g. `["eng_Latn>fra_Latn", ...]`
+ *
+ * @category Translation
+ */
 export function translatePairs(includeOptIn?: boolean): string[] {
   const inc = includeOptIn ?? optInDefault();
   return Object.entries(entries()).filter(([, e]) => inc || !e.opt_in).map(([k]) => k).sort();
 }
 
-/** The model sizes built in for a pair: ["standard", "mini"], ["standard"] or ["mini"]. */
+/**
+ * The model sizes built in for a pair.
+ *
+ * @param from - the source language, e.g. `"eng_Latn"`
+ * @param to - the target language, e.g. `"fra_Latn"`
+ * @returns `["standard", "mini"]`, `["standard"]` or `["mini"]`; `[]` when the pair has no model of its own (it may
+ *   still be translated through English)
+ *
+ * @category Translation
+ */
 export function translateSizes(from: string, to: string): string[] {
   const e = entries()[`${from}>${to}`];
   return e ? SIZES.filter(z => z in sizesOf(e)) : [];
@@ -253,8 +318,31 @@ function langsOf(ref: ModelRef): string[] {
 
 export const needsPunct = (s: string): boolean => !Array.from(s).some(c => ENDS.has(c)) && s.split(" ").length >= 3;
 
-/** Translate `text` (FLORES-style labels): await translate("how are you", { from: "eng_Latn", to: "fra_Latn" }).
- * With no model for the pair it goes through English (pivot: false turns that off). */
+/**
+ * Translate text with small third-party models (OPUS-MT). With no model for the pair it goes through English
+ * (`pivot: false` turns that off).
+ *
+ * The text is normalised (NFKC, runs of whitespace made one space), split into sentences (and 100-word pieces when
+ * a sentence is longer), and each piece is translated on its own.
+ *
+ * @param text - the text to translate
+ * @param opts - {@link TranslateOptions}; `from` and `to` are required
+ * @returns the translation; `""` when the text is empty or only whitespace
+ *
+ * @throws
+ * - {@link YellowMistError} when the pair has no model (and none through English, or `pivot` is `false`);
+ *   when the pair or a hop through English is opt-in and `allowOptIn` is not set; when the pair has no model of
+ *   the `size` asked for; or when your own multi-target `model` does not translate into `to`.
+ * - `Error` when `size` or `precision` is not one of the allowed values, or when a model file cannot be
+ *   downloaded.
+ *
+ * @example
+ * ```js
+ * await ym.translate("how are you", { from: "eng_Latn", to: "fra_Latn" });
+ * ```
+ *
+ * @category Translation
+ */
 export async function translate(text: string, opts: TranslateOptions): Promise<string> {
   const size = opts.size ?? "auto";
   if (!["auto", ...SIZES].includes(size)) throw new Error("size must be 'auto', 'standard' or 'mini'");

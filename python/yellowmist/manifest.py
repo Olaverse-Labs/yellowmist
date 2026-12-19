@@ -15,7 +15,11 @@ from .text import SCRIPT_REGION, main_script
 
 
 class YellowMistError(ValueError):
-    pass
+    """A wrong language, region, task or translation pair. The message says what is available.
+
+    A subclass of `ValueError`, so `except ValueError` catches it too. Download and runtime errors (from
+    `huggingface_hub` and `onnxruntime`) are not wrapped in it.
+    """
 
 
 @dataclass(frozen=True)
@@ -52,7 +56,18 @@ def ref(task: str, region: str) -> ModelRef:
 
 
 def languages(task: str) -> list[str]:
-    """Every language label a task supports, e.g. languages("punct") -> ["afr_Latn", "amh_Ethi", ...]."""
+    """Every language label a task supports, e.g. `languages("punct")` -> `["afr_Latn", "amh_Ethi", ...]`.
+
+    Args:
+        task: A task name: `"punct"`, `"switch"`, `"segment"`, `"glide"` (for `suggest`) or `"mend"` (see
+            `tasks()`), or one added with `register`. Translation pairs are listed by `translate_pairs` instead.
+
+    Returns:
+        The labels, sorted, including those of models added with `register`.
+
+    Raises:
+        YellowMistError: `task` is unknown.
+    """
     return sorted(_task(task)["home"])
 
 
@@ -68,13 +83,30 @@ _PREFER: dict[tuple[str, str], str] = {}      # (task, lang) -> region chosen wi
 
 
 def prefer(lang: str, region: str | None, task: str | None = None) -> list[str]:
-    """Serve `lang` from `region` from now on, instead of its default region (e.g. prefer("eng_Latn", "WA")).
+    """Serve `lang` from `region` from now on, instead of its default region.
 
-    task:   only this task ("punct", "switch", "glide", "mend", "segment"); default every task with a `region`
-            model that covers `lang`.
-    region: None goes back to the default region.
-    Returns the tasks it applies to. A language served from another region uses that model's settings for it,
-    or the model's defaults where it has none."""
+    The choice lasts for this process. A language served from another region uses that model's settings for it,
+    or the model's defaults where it has none. A later `register` for the language wins over it.
+
+    Args:
+        lang: A FLORES-style label such as `"eng_Latn"`.
+        region: A region code such as `"WA"` or `"EU"`. `None` goes back to the default region.
+        task: Only this task (`"punct"`, `"switch"`, `"glide"`, `"mend"`, `"segment"`). Default: every task with
+            a `region` model that covers `lang`.
+
+    Returns:
+        The tasks it applies to. With `region=None`, the tasks the choice was cleared for.
+
+    Raises:
+        YellowMistError: `task` is unknown, `task`'s `region` model does not exist or does not cover `lang`, or
+            (with no `task`) no model for `region` covers `lang`.
+
+    Example:
+        ```python
+        ym.prefer("eng_Latn", "WA")            # every task
+        ym.prefer("eng_Latn", None)            # back to the default
+        ```
+    """
     names = [task] if task else list(manifest()["tasks"])
     if region is None:
         for t in names:
@@ -95,7 +127,11 @@ def prefer(lang: str, region: str | None, task: str | None = None) -> list[str]:
 
 
 def preferences() -> dict:
-    """The choices made with prefer(): {task: {lang: region}}."""
+    """The choices made with `prefer`.
+
+    Returns:
+        `{task: {lang: region}}`. Empty when nothing was chosen.
+    """
     out: dict = {}
     for (t, l), r in _PREFER.items():
         out.setdefault(t, {})[l] = r
@@ -150,8 +186,31 @@ def for_text(task: str, text: str) -> ModelRef:
 
 
 def register(task: str, source: str, languages: list[str] | None = None, revision: str = "main") -> ModelRef:
-    """Use your own model (e.g. one made with yellowmist.train) for `task`: a local folder or a Hub repo id. Its
-    languages (from the model's files unless given) are then served by it, ahead of the built-in models."""
+    """Use your own model (e.g. one made with `yellowmist.train`) for `task`.
+
+    From then on its languages are served by it, ahead of the built-in models and of earlier `prefer` choices.
+    The registration lasts for this process.
+
+    Args:
+        task: The task it serves, e.g. `"punct"` or `"switch"`. A new task name is added if unknown.
+        source: A local folder or a Hub repo id.
+        languages: The languages it serves. Default: read from the model's files (punct.json glyphs, else
+            vocab.json labels; onnx.json classes win when present, without `"other"`).
+        revision: Hub revision of `source`.
+
+    Returns:
+        The model's reference (task, region `"CUSTOMn"`, repo, revision, languages).
+
+    Raises:
+        OSError: `languages` is not given and the model's vocab.json cannot be read (for a Hub repo, the
+            `huggingface_hub` download error).
+
+    Example:
+        ```python
+        ym.register("switch", "./my-switch")
+        ym.switch("Mo fẹ́ go to the market", langs=["yor_Latn", "eng_Latn"])   # uses ./my-switch
+        ```
+    """
     from pathlib import Path
     m = manifest()
     t = m["tasks"].setdefault(task, {"stability": "custom", "models": {}, "home": {}})

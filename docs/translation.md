@@ -17,11 +17,19 @@ ym.translate_pairs()                                                      # the 
 
 ```js
 await ym.translate("Good morning, how are you?", { from: "eng_Latn", to: "fra_Latn" });
+await ym.translate("Bonjour, comment allez-vous ?", { from: "fra_Latn", to: "deu_Latn" });   // through English
+await ym.translate("...", { from: "eng_Latn", to: "fra_Latn", size: "mini" });
 ym.translatePairs();
+ym.translateSizes("eng_Latn", "fra_Latn");    // ["standard", "mini"]
 ```
 
 ```rust
+use yellowmist::{Size, TranslateOptions};
+
 let s = yellowmist::translate("Good morning, how are you?", "eng_Latn", "fra_Latn")?;
+let o = TranslateOptions { size: Size::Mini, ..Default::default() };
+let s = yellowmist::translate_with("Good morning, how are you?", "eng_Latn", "fra_Latn", &o)?;
+let pairs = yellowmist::translate_pairs(false);      // true: with opt-in pairs
 ```
 
 ```bash
@@ -54,6 +62,16 @@ ym.translate("...", "eng_Latn", "hau_Latn", allow_opt_in=True)
 ym.translate_pairs(include_opt_in=True)
 ```
 
+```js
+await ym.translate("...", { from: "eng_Latn", to: "hau_Latn", allowOptIn: true });
+ym.translatePairs(true);
+```
+
+```rust
+let o = yellowmist::TranslateOptions { allow_opt_in: true, ..Default::default() };
+yellowmist::translate_with("...", "eng_Latn", "hau_Latn", &o)?;
+```
+
 `YELLOWMIST_ALLOW_OPT_IN=1` in the environment makes opt-in pairs usable by default (Python, Node and Rust); an
 explicit `allow_opt_in` (JavaScript `allowOptIn`) still wins. Without it, an opt-in pair raises an error that says
 why it is opt-in.
@@ -70,6 +88,16 @@ yellowmist export-translate ./my-marian-model --out ./mine --from eng_Latn --to 
 
 ```python
 ym.translate("Good morning", "eng_Latn", "hau_Latn", model="./en-ha")
+```
+
+```js
+// a Hub repo id, or the base URL of a folder with translate.json
+await ym.translate("Good morning", { from: "eng_Latn", to: "hau_Latn", model: "me/my-mt" });
+```
+
+```rust
+let o = yellowmist::TranslateOptions { model: Some("./en-ha".into()), ..Default::default() };
+yellowmist::translate_with("Good morning", "eng_Latn", "hau_Latn", &o)?;
 ```
 
 The export checks the ONNX model against the original before it saves (decoder scores within 1e-3, the same tokens

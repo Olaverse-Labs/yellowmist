@@ -8,6 +8,8 @@ On-device writing help for [TipTap](https://tiptap.dev) and ProseMirror editors,
   tone marks and accents) get a wavy underline with the suggestion on hover. Nothing changes until you apply it.
 - **Restore punctuation:** puts back punctuation and capitals in the selection or the current paragraph, in the
   language's own marks.
+- **Translate:** replaces the selection or the current paragraph with its translation, each paragraph on its own
+  (yellowmist 0.3.0+; [the pairs](https://olaverse-labs.github.io/yellowmist/translation/)).
 
 ```bash
 npm install yellowmist-tiptap
@@ -26,16 +28,18 @@ const editor = new Editor({
 
 editor.commands.applyCorrections();     // apply every underlined suggestion
 editor.commands.restorePunctuation();   // selection, or the current paragraph
+editor.commands.translateSelection({ to: "fra_Latn" });   // from the document's language; also from, size, allowOptIn
 ```
 
 Plain ProseMirror (no TipTap needed):
 
 ```js
-import { yellowMistPlugins, applyCorrections, restorePunctuation } from "yellowmist-tiptap/prosemirror";
+import { yellowMistPlugins, applyCorrections, restorePunctuation, translateSelection } from "yellowmist-tiptap/prosemirror";
 const opts = { lang: "swh_Latn" };
 const state = EditorState.create({ schema, plugins: [...yellowMistPlugins(opts)] });
 applyCorrections(view);
 await restorePunctuation(view, opts);
+await translateSelection(view, opts, { to: "eng_Latn" });
 ```
 
 ## Options

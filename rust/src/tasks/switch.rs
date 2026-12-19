@@ -10,13 +10,16 @@ const EOT: i64 = 3;
 /// One word and its language: a FLORES-style label, or "other" for numbers, punctuation and symbols.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Word {
+    /// the word, after Unicode NFC normalisation
     pub text: String,
+    /// a FLORES-style label such as "hin_Latn", or "other"
     pub lang: String,
     /// the model's probability for that label
     pub score: f64,
 }
 
-/// Options for `switch_with`.
+/// Options for [`switch_with`]. The model is picked from `model`, else `langs`, else `region`, else the script of
+/// the text.
 #[derive(Debug, Clone, Default)]
 pub struct SwitchOptions {
     /// The languages this user writes, e.g. ["hin_Latn", "eng_Latn"]. Answers are limited to those (plus "other").
@@ -24,24 +27,47 @@ pub struct SwitchOptions {
     pub langs: Option<Vec<String>>,
     /// A region code (WA, ESA, AMR, AP, EU, AR, INN, INS, CY, ET, OA, SEA) when the languages are not known.
     pub region: Option<String>,
+    /// Which ONNX file to run (default: the model's recommended one).
     pub precision: Precision,
     /// Your own model for this call: a Hub repo id or a local folder.
     pub model: Option<String>,
+    /// Hub revision of `model`; default "main".
     pub revision: Option<String>,
-    /// How readily a word is marked as switching away from the text's main language, 0-1 (0.5 = the model as is).
+    /// How readily a word is marked as switching away from the text's main language, 0-1 (0.5 = the model as is;
+    /// 1 = other languages' odds x4, 0 = /4). `Word::score` stays the model's own probability.
     pub sensitivity: Option<f64>,
 }
 
-/// The language of every whitespace-separated word, the region picked from the script of the text.
+/// The language of every whitespace-separated word, the region picked from the script of the text. Latin script
+/// spans several regions, so for Latin text use [`switch_langs`] or [`switch_with`] with a `region`.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when the region cannot be picked from the script alone; download or ONNX Runtime
+/// errors.
 pub fn switch(text: &str) -> Result<Vec<Word>> {
     switch_with(text, &SwitchOptions::default())
 }
 
-/// The language of every word, limited to the languages this user writes.
+/// The language of every word, limited to the languages this user writes (plus "other"). Returns one [`Word`] per
+/// whitespace-separated word.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when a language is not supported or no single model covers all of them; download or ONNX
+/// Runtime errors.
 pub fn switch_langs(text: &str, langs: &[&str]) -> Result<Vec<Word>> {
     switch_with(text, &SwitchOptions { langs: Some(langs.iter().map(|s| s.to_string()).collect()), ..Default::default() })
 }
 
+/// [`switch`] with options: `langs`, `region`, `sensitivity`, `precision`, your own `model` and its `revision`.
+/// Returns one [`Word`] per whitespace-separated word; empty for blank text.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when `sensitivity` is outside 0-1, a language in `langs` is not supported, no single model
+/// covers all of `langs`, `region` is unknown, or the region cannot be picked from the script; download or ONNX
+/// Runtime errors.
 pub fn switch_with(text: &str, o: &SwitchOptions) -> Result<Vec<Word>> {
     if let Some(s) = o.sensitivity {
         if !(0.0..=1.0).contains(&s) {

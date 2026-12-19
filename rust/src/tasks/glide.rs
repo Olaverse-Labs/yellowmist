@@ -27,8 +27,11 @@ use crate::text::{char_len, skip_chars, split_ws, take_chars};
 /// its confidence.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Suggestion {
+    /// what to insert after the cursor; "" = nothing worth showing
     pub text: String,
+    /// "glide" (the model), "bigram" (the word-list fallback) or ""
     pub source: String,
+    /// the confidence, 0-1; 0.0 when there is no suggestion
     pub score: f64,
 }
 
@@ -38,14 +41,17 @@ impl Suggestion {
     }
 }
 
-/// Options for `suggest_with`. Unset fields keep the language's calibrated settings.
+/// Options for [`suggest_with`]. Unset fields keep the language's calibrated settings; explicit settings win over
+/// `eagerness`.
 #[derive(Debug, Clone, Default)]
 pub struct SuggestOptions {
+    /// `Fp32` runs the fp32 file; otherwise the int8 file.
     pub precision: Precision,
     /// A region code (e.g. "WA") to use instead of the language's default (see `prefer`).
     pub region: Option<String>,
     /// Your own model for this call: a Hub repo id or a local folder.
     pub model: Option<String>,
+    /// Hub revision of `model`; default "main".
     pub revision: Option<String>,
     /// One knob, 0-1: 0.5 = calibrated, higher = more suggestions, lower = fewer.
     pub eagerness: Option<f64>,
@@ -344,11 +350,24 @@ fn num(s: &serde_json::Map<String, Value>, k: &str) -> Option<f64> {
     s.get(k).and_then(|v| v.as_f64())
 }
 
-/// What to suggest after `text` (the text typed so far, cursor at the end), in language `lang`.
+/// What to suggest after `text` (the text typed so far, cursor at the end), in language `lang`. Returns a
+/// [`Suggestion`] with empty `text` when nothing is confident enough to show.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when `lang` is not supported or the `region` model does not cover it;
+/// [`crate::Error::Download`], [`crate::Error::Onnx`] or [`crate::Error::Io`] when the model cannot be fetched or run.
+/// [`crate::Error::Tokenizer`] when the tokenizer fails.
 pub fn suggest(text: &str, lang: &str) -> Result<Suggestion> {
     suggest_with(text, lang, &SuggestOptions::default())
 }
 
+/// [`suggest`] with options: `eagerness`, `cutoff`, `bigram_cutoff`, `min_chars`, `fallback`, `precision`,
+/// `region`, your own `model` and its `revision`.
+///
+/// # Errors
+///
+/// As [`suggest`], and [`crate::Error::YellowMist`] when `eagerness` is outside 0-1.
 pub fn suggest_with(text: &str, lang: &str, o: &SuggestOptions) -> Result<Suggestion> {
     let rev = o.revision.clone().unwrap_or_else(|| "main".into());
     let g = get(&pick("glide", lang, o.model.as_deref(), &rev, o.region.as_deref())?, o.precision)?;
@@ -382,7 +401,14 @@ pub fn suggest_with(text: &str, lang: &str, o: &SuggestOptions) -> Result<Sugges
     Ok(Suggestion::none())
 }
 
-/// The calibrated settings `suggest` uses for `lang` (glide_cutoff, bigram_cutoff, min_chars, ...).
+/// The calibrated settings [`suggest`] uses for `lang` (glide_cutoff, bigram_cutoff, min_chars, ...): the model's
+/// defaults with the language's own values on top. `o`'s `model`, `revision`, `region` and `precision` choose the
+/// model; the other fields are not used. Loads the model if needed.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when `lang` is not supported or the `region` model does not cover it;
+/// [`crate::Error::Download`], [`crate::Error::Onnx`] or [`crate::Error::Io`] when the model cannot be fetched or run.
 pub fn suggest_settings(lang: &str, o: &SuggestOptions) -> Result<serde_json::Map<String, Value>> {
     let rev = o.revision.clone().unwrap_or_else(|| "main".into());
     let g = get(&pick("glide", lang, o.model.as_deref(), &rev, o.region.as_deref())?, o.precision)?;

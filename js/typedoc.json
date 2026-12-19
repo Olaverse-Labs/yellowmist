@@ -1,0 +1,55 @@
+{
+  "$schema": "https://typedoc-plugin-markdown.org/schema.json",
+  "entryPoints": [
+    "src/index.ts"
+  ],
+  "tsconfig": "tsconfig.json",
+  "out": "../docs/api/js",
+  "plugin": [
+    "typedoc-plugin-markdown"
+  ],
+  "name": "yellowmist",
+  "readme": "none",
+  "outputFileStrategy": "modules",
+  "entryFileName": "index.md",
+  "hidePageHeader": true,
+  "hideBreadcrumbs": true,
+  "disableSources": true,
+  "excludeInternal": true,
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "excludeExternals": true,
+  "categorizeByGroup": false,
+  "categoryOrder": [
+    "Punctuation",
+    "Language of every word",
+    "Word boundaries",
+    "Next-word suggestions",
+    "Autocorrect",
+    "Translation",
+    "Models and memory",
+    "Setup",
+    "Option types",
+    "Result types",
+    "Errors",
+    "*"
+  ],
+  "sort": [
+    "source-order"
+  ],
+  "useCodeBlocks": true,
+  "expandObjects": true,
+  "expandParameters": true,
+  "parametersFormat": "table",
+  "interfacePropertiesFormat": "table",
+  "classPropertiesFormat": "table",
+  "typeDeclarationFormat": "table",
+  "propertyMembersFormat": "table",
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "notDocumented": true
+  },
+  "treatWarningsAsErrors": false,
+  "defaultCategory": "Aliases"
+}

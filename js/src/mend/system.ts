@@ -12,8 +12,14 @@ import { mendSettings } from "../eager.js";
 
 const PUNCT = new Set(Array.from(".,;:!?\"'()[]«»“”‘’…"));
 const ALPHA = /^\p{L}+$/u;
-export const KINDS = ["spelling", "context", "accents"] as const;
-export type Kind = typeof KINDS[number];
+/**
+ * A kind of autocorrect fix: `"spelling"` (not a word), `"context"` (a real word used wrongly) or `"accents"` (tone
+ * marks or accents put back).
+ *
+ * @category Option types
+ */
+export type Kind = "spelling" | "context" | "accents";
+export const KINDS: readonly Kind[] = ["spelling", "context", "accents"];
 const ALPHA_APOS = (s: string) => ALPHA.test(s.replace(/['’]/g, ""));
 const LX_CACHE = new Map<Lexicon, Map<string, number>>();
 
@@ -56,12 +62,18 @@ export function matchCase(src: string, w: string): string {
   return w;
 }
 
+/**
+ * The result of {@link mend}.
+ *
+ * @category Result types
+ */
 export interface MendResult {
-  /** what to show: the corrected text when the language's mode is "auto", else the input */
+  /** what to show: the corrected text when `mode` is `"auto"`, else the input as given */
   text: string;
   /** the model's corrected text, whatever the mode */
   suggestion: string;
-  /** "auto" (apply), "suggest" (offer, do not apply) or "off" */
+  /** the mode used (the `mode` option, else the language's calibrated mode): `"auto"` (apply), `"suggest"` (offer,
+   * do not apply) or `"off"` */
   mode: string;
 }
 

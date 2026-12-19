@@ -10,20 +10,26 @@ await ym.switch("Niko busy sana leo", { langs: ["swh_Latn", "eng_Latn"] });
 await ym.segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai");
 await ym.suggest("Thank you very much for your", "eng_Latn");
 await ym.mend("Mo fe lo si oja", "yor_Latn");
+await ym.translate("Good morning, how are you?", { from: "eng_Latn", to: "fra_Latn" });
 ```
 
 `switch` is a reserved word in JavaScript: with named imports use `switchLangs`.
 
 ## In the browser
 
-- **Use a Web Worker.** Run the models in a worker so typing never waits on a model, and call
+- **Use a Web Worker** ([how](guides/web-worker.md)). Run the models in a worker so typing never waits on a model, and call
   `ym.preload("punct", { lang: "yor_Latn" })` there at start-up.
 - Files are cached with the Cache API after the first download.
+- **Memory:** loaded models stay under 512 MB together; the ones used longest ago are freed first. On phones, set a
+  lower limit with `ym.setMemoryLimit(150)`; `ym.loaded()` lists what is in memory and
+  `await ym.unload({ task: "translate" })` frees one task's models ([Memory](getting-started.md#memory)).
+- **Translation** downloads one model per language pair (about 36–170 MB); use `size: "mini"` where a pair has one,
+  and `ym.translateSizes(from, to)` to see which ([Translation](translation.md)).
 - Set where ONNX Runtime loads its WebAssembly from, for example a CDN:
 
 ```js
 import * as ort from "onnxruntime-web";
-ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.0/dist/";
+ort.env.wasm.wasmPaths = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ort.env.versions.web}/dist/`;   // the installed version
 ym.configure({ ort });
 ```
 

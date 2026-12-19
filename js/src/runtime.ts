@@ -26,6 +26,12 @@ export async function createSession(o: any, bytes: Uint8Array, extra?: Record<st
   }
 }
 
+/**
+ * Which model file to run: `"auto"` (the file the model recommends), `"int8"` (smaller, faster) or `"fp32"` (full
+ * precision). Each precision is a separate model in memory.
+ *
+ * @category Option types
+ */
 export type Precision = "auto" | "int8" | "fp32";
 
 let ortImpl: any = null;

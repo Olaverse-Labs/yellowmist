@@ -1,0 +1,81 @@
+{
+  "name": "yellowmist-lexical",
+  "version": "0.3.0",
+  "description": "YellowMIST for Lexical: next-word ghost text, autocorrect underlines, punctuation restore and translation in 100+ languages, on-device.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./style.css": "./style.css"
+  },
+  "files": [
+    "dist",
+    "style.css",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "docs": "typedoc --options typedoc.json",
+    "test:e2e": "npm run build && node test/e2e.mjs"
+  },
+  "keywords": [
+    "lexical",
+    "editor",
+    "autocorrect",
+    "spellcheck",
+    "autocomplete",
+    "translation",
+    "multilingual",
+    "on-device"
+  ],
+  "license": "Apache-2.0",
+  "author": "Olaverse",
+  "peerDependencies": {
+    "@lexical/react": ">=0.20.0",
+    "lexical": ">=0.20.0",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@lexical/react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "yellowmist": "file:../../js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Olaverse-Labs/yellowmist.git",
+    "directory": "plugins/lexical"
+  },
+  "homepage": "https://olaverse-labs.github.io/yellowmist/editor-plugins/",
+  "bugs": {
+    "url": "https://github.com/Olaverse-Labs/yellowmist/issues"
+  },
+  "devDependencies": {
+    "@lexical/history": "^0.54.0",
+    "@lexical/react": "^0.54.0",
+    "@lexical/rich-text": "^0.54.0",
+    "@types/react": "^19.3.4",
+    "esbuild": "^0.28.2",
+    "lexical": "^0.54.0",
+    "onnxruntime-web": "^1.31.1",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typescript": "^5.9.3"
+  }
+}

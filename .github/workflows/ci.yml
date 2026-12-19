@@ -33,8 +33,6 @@ jobs:
           npm ci
           npm run build
           npm test
-      - name: Build the TipTap plugin
-        working-directory: plugins/tiptap
+      - name: Build the editor plugins
         run: |
-          npm ci
-          npm run build
+          for dir in plugins/*/; do (cd "$dir" && npm ci && npm run build) || exit 1; done

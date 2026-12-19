@@ -14,6 +14,7 @@ use std::collections::HashSet;
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Instant;
 
+/// The memory limit when neither [`set_memory_limit`] nor `YELLOWMIST_MAX_MEMORY_MB` sets one, in MB.
 pub const DEFAULT_MB: f64 = 512.0;
 
 thread_local! {
@@ -29,8 +30,11 @@ pub(crate) fn add_file(path: &std::path::Path) {
 /// A model in memory (see [`loaded`]).
 #[derive(Debug, Clone)]
 pub struct LoadedModel {
+    /// the task: "punct", "switch", "segment", "glide", "mend" or "translate"
     pub task: String,
+    /// the repo id or folder, with the subfolder
     pub model: String,
+    /// the precision it was loaded with
     pub precision: Precision,
     /// size of its ONNX files, MB
     pub mb: f64,
@@ -65,12 +69,15 @@ fn limit_of(p: &Pool) -> Option<f64> {
     (mb > 0.0).then_some(mb)
 }
 
-/// The limit in MB (`None`: no limit).
+/// The most memory the loaded models may take together, in MB (`None`: no limit). Set with [`set_memory_limit`],
+/// else `YELLOWMIST_MAX_MEMORY_MB`, else 512.
 pub fn memory_limit() -> Option<f64> {
     limit_of(&pool().lock().unwrap())
 }
 
-/// Most memory (MB) the loaded models may take together; `None` or 0: no limit. Applies at once.
+/// Set the most memory (MB) the loaded models may take together; `None` or 0: no limit. Applies at once: the models
+/// used longest ago are freed until the rest fit, except ones a call is running on. A model counts as the size of
+/// its ONNX files. Wins over `YELLOWMIST_MAX_MEMORY_MB`.
 pub fn set_memory_limit(mb: Option<f64>) {
     let mut p = pool().lock().unwrap();
     p.limit = Some(mb.unwrap_or(0.0));
@@ -155,7 +162,7 @@ pub fn unload_where(task: Option<&str>, lang: Option<&str>) -> usize {
     n - p.entries.len()
 }
 
-/// The models in memory, most recently used first.
+/// The models in memory, most recently used first. See [`LoadedModel`].
 pub fn loaded() -> Vec<LoadedModel> {
     let p = pool().lock().unwrap();
     p.entries.iter().rev().map(|e| LoadedModel {

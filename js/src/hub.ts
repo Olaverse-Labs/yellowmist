@@ -3,19 +3,68 @@
 // unless a custom store is configured).
 import type { ModelRef } from "./manifest.js";
 
+/**
+ * A file cache for model files, set with `configure({ store })`. Keys are the files' full URLs.
+ *
+ * The default store is the Cache API (cache `"yellowmist-v1"`) in browsers and service workers, a folder on disk
+ * in Node (`~/.cache/yellowmist`, or the `YELLOWMIST_CACHE` environment variable), and memory elsewhere (e.g.
+ * React Native).
+ *
+ * @example
+ * ```js
+ * const files = new Map();
+ * ym.configure({ store: { get: async (k) => files.get(k) ?? null, put: async (k, d) => { files.set(k, d); } } });
+ * ```
+ *
+ * @category Setup
+ */
 export interface Store {
+  /**
+   * Read a cached file.
+   *
+   * @param key - the file's URL
+   * @returns its bytes, or `null` when it is not cached (it is then downloaded and passed to `put`)
+   */
   get(key: string): Promise<Uint8Array | null>;
+  /**
+   * Keep a downloaded file.
+   *
+   * @param key - the file's URL
+   * @param data - its bytes
+   */
   put(key: string, data: Uint8Array): Promise<void>;
 }
 
+/**
+ * Where model files come from and where they are kept. Set with {@link configure}.
+ *
+ * @category Setup
+ */
 export interface Config {
-  /** Hugging Face token, only needed for private models (development). Never ship one in a public app. */
+  /**
+   * Hugging Face token, only needed for private models (development). Never ship one in a public app.
+   *
+   * @defaultValue none; in Node, the `HF_TOKEN` environment variable
+   */
   hfToken?: string;
-  /** Where files come from; default https://huggingface.co. A mirror or your own CDN can serve the same paths. */
+  /**
+   * Where files come from. A mirror or your own CDN can serve the same paths
+   * (`{host}/{repo}/resolve/{revision}/{file}`).
+   *
+   * @defaultValue `"https://huggingface.co"`
+   */
   host?: string;
-  /** Custom file store (e.g. IndexedDB, React Native file system). */
+  /**
+   * Custom file store (e.g. IndexedDB, a React Native file system). See {@link Store}.
+   *
+   * @defaultValue the Cache API in browsers, `~/.cache/yellowmist` (or `YELLOWMIST_CACHE`) in Node, memory elsewhere
+   */
   store?: Store;
-  /** A custom fetch (e.g. with a proxy). */
+  /**
+   * A custom fetch (e.g. with a proxy).
+   *
+   * @defaultValue the global `fetch`
+   */
   fetch?: typeof fetch;
 }
 

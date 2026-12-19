@@ -46,6 +46,27 @@ plugins:
   - mkdocs-jupyter:
       execute: false
       include_source: true
+  - mkdocstrings:
+      default_handler: python
+      handlers:
+        python:
+          paths: [python]
+          options:
+            docstring_style: google
+            docstring_section_style: table
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: false
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            heading_level: 3
+            separate_signature: true
+            show_signature_annotations: true
+            signature_crossrefs: true
+            show_bases: true
+            merge_init_into_class: true
+            members_order: source
+            filters: ["!^_"]
 
 extra_css:
   - stylesheets/extra.css
@@ -85,9 +106,29 @@ nav:
   - JavaScript and the browser: javascript.md
   - Rust: rust.md
   - Editor plugins: editor-plugins.md
+  - Guides:
+      - Web Worker: guides/web-worker.md
+      - Bundlers (Vite, webpack, Next.js): guides/bundlers.md
+      - React Native: guides/react-native.md
+      - Offline deployment: guides/offline.md
+      - Phones and small devices: guides/low-memory.md
+  - Tutorials:
+      - Autocorrect in a React app: tutorials/react-autocorrect.md
+      - Translation server in Node: tutorials/node-translation-server.md
   - Your own models:
       - Fine-tune and register: custom-models.md
       - Fine-tuning notebook: notebook.ipynb
   - Models and benchmarks: models.md
-  - API reference: reference.md
+  - API reference:
+      - Overview: reference.md
+      - Python: api/python.md
+      - JavaScript: api/js/index.md
+      - Rust: api/rust.md
+      - TipTap and ProseMirror plugin: api/tiptap/index.md
+      - Lexical plugin: api/lexical/index.md
+      - Quill plugin: api/quill/index.md
+      - CKEditor 5 plugin: api/ckeditor5/index.md
+      - TinyMCE plugin: api/tinymce/index.md
+  - Troubleshooting: troubleshooting.md
+  - Contributing: https://github.com/Olaverse-Labs/yellowmist/blob/main/CONTRIBUTING.md
   - Changelog: changelog.md

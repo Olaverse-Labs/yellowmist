@@ -1,5 +1,9 @@
 # API reference
 
+This page is a summary. The full reference, with every argument, return value and error, is in
+[Python API](api/python.md), [JavaScript API](api/js/index.md), [Rust API](api/rust.md) and the
+[editor plugin API](api/tiptap/index.md).
+
 The Python and JavaScript packages share names and options. In JavaScript every task returns a Promise and options
 go in a final object (`{ langs, precision, model }`).
 
@@ -30,7 +34,7 @@ Every task also takes:
 | `precision` | `"auto"` | `"auto"`, `"int8"` or `"fp32"` |
 | `model` | built-in | your own model: Hub repo id, local folder (Python) or base URL (JavaScript) |
 | `revision` | `"main"` | Hub revision of `model` |
-| `region` | the language's default | a region code (`"WA"`, `"EU"`, ...) whose model should serve this call; see [Choosing a region](models.md#choosing-a-region) |
+| `region` | the language's default | a region code (`"WA"`, `"EU"`, ...) whose model should serve this call (not `translate`, which picks its model by pair); see [Choosing a region](models.md#choosing-a-region) |
 
 Task settings (each defaults to the language's calibrated value; see the task pages):
 

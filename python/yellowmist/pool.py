@@ -32,7 +32,13 @@ def files_mb(*paths) -> float:
 
 
 def memory_limit() -> float | None:
-    """The limit in MB (None: no limit)."""
+    """The most memory the loaded models may take together.
+
+    Set with `set_memory_limit`, else `YELLOWMIST_MAX_MEMORY_MB`, else 512.
+
+    Returns:
+        The limit in MB, or `None` for no limit.
+    """
     if _LIMIT:
         mb = _LIMIT[0]
     else:
@@ -45,7 +51,14 @@ def memory_limit() -> float | None:
 
 
 def set_memory_limit(mb: float | None) -> None:
-    """Most memory (MB) the loaded models may take together; None or 0: no limit. Applies at once."""
+    """Set the most memory (MB) the loaded models may take together.
+
+    Applies at once: when the loaded models take more, the ones used longest ago are freed. A model counts as the
+    size of its ONNX files. Wins over `YELLOWMIST_MAX_MEMORY_MB`.
+
+    Args:
+        mb: The limit in MB. `None` or 0: no limit.
+    """
     with _LOCK:
         _LIMIT[:] = [float(mb or 0)]
         _fit(None)
@@ -106,7 +119,10 @@ def _matches(e: _Entry, task: str | None, lang: str | None) -> bool:
 
 
 def unload(task: str | None = None, lang: str | None = None) -> int:
-    """Free loaded models: all of them, or one task's, or the ones serving a language. Returns how many."""
+    """Free loaded models: all of them, or one task's, or the ones serving a language. Returns how many.
+
+    `yellowmist.unload` is the public form of this function.
+    """
     import gc
     with _LOCK:
         gone = [k for k, e in _POOL.items() if _matches(e, task, lang)]
@@ -117,7 +133,13 @@ def unload(task: str | None = None, lang: str | None = None) -> int:
 
 
 def loaded() -> list[dict]:
-    """The models in memory, most recently used first: task, model, precision, mb, last_used (seconds ago)."""
+    """The models in memory, most recently used first.
+
+    Returns:
+        One dict per model: `task` (e.g. `"punct"`, `"glide"`, `"translate"`), `model` (the repo id or folder,
+        with the subfolder), `precision` (as asked for), `mb` (size of its ONNX files) and `last_used` (seconds
+        ago).
+    """
     now = time.time()
     with _LOCK:
         return [{"task": e.task, "model": e.model, "precision": e.precision, "mb": round(e.mb, 1),

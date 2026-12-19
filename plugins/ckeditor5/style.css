@@ -1,0 +1,17 @@
+/* YellowMIST editor styles: import "yellowmist-ckeditor5/style.css" or copy these. Same classes as yellowmist-tiptap. */
+.ym-ghost { color: #8a8577; opacity: 0.75; pointer-events: none; user-select: none; }
+.ym-mend { text-decoration: underline wavy #d4543a; text-decoration-skip-ink: none; text-underline-offset: 3px; cursor: help; }
+@media (prefers-color-scheme: dark) {
+  .ym-ghost { color: #a39d8e; }
+  .ym-mend { text-decoration-color: #ff8a6e; }
+}
+.ym-mend.ym-spelling { text-decoration-color: #d4543a; }
+.ym-mend.ym-context { text-decoration-color: #8a4fd1; }
+.ym-mend.ym-accents { text-decoration-color: #2e9a63; text-decoration-style: dotted; }
+@media (prefers-color-scheme: dark) {
+  .ym-mend.ym-spelling { text-decoration-color: #ff8a6e; }
+  .ym-mend.ym-context { text-decoration-color: #b993ff; }
+  .ym-mend.ym-accents { text-decoration-color: #5fd39a; }
+}
+/* CKEditor 5: keep the ghost text's spaces (CKEditor writes typed spaces as &nbsp;, the suggestion has plain ones). */
+.ck.ck-editor__editable .ym-ghost { white-space: pre-wrap; }

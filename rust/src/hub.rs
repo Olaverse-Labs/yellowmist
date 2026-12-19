@@ -2,7 +2,7 @@
 //! cache (works offline afterwards). A local folder works as a repo too (your own models).
 //!
 //! Cache: `YELLOWMIST_CACHE`, else the platform cache folder + "yellowmist". Token for private models: `HF_TOKEN`,
-//! else the Hugging Face CLI's saved token. Host: `HF_ENDPOINT` (default https://huggingface.co).
+//! else the Hugging Face CLI's saved token. Host: `HF_ENDPOINT` (default <https://huggingface.co>).
 
 use std::io::Read;
 use std::path::{Path, PathBuf};

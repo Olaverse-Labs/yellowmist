@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://olaverse-labs.github.io/yellowmist/
+    about: Guides, tutorials, API reference and troubleshooting.
+  - name: Try it in the playground
+    url: https://huggingface.co/spaces/olaverse/yellowmist-playground
+    about: See what the models do in your language before you report.

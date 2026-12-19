@@ -22,7 +22,16 @@ def _text(a) -> str:
     return a.text if a.text is not None else sys.stdin.read()
 
 
-def main(argv=None) -> int:
+def main(argv: list[str] | None = None) -> int:
+    """Run the `yellowmist` command.
+
+    Args:
+        argv: The arguments, without the program name. Default: `sys.argv[1:]`.
+
+    Returns:
+        The exit code: 0 on success; 2 on a `YellowMistError` (the message goes to stderr) or when
+        `export-translate` lacks its extra packages. Other errors are raised.
+    """
     import yellowmist as ym
     ap = argparse.ArgumentParser(prog="yellowmist", description="Tiny on-device text models for every language.")
     ap.add_argument("--version", action="version", version=f"yellowmist {ym.__version__}")

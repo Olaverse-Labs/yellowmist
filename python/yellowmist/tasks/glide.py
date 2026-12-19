@@ -24,6 +24,15 @@ from .. import eager as E
 
 @dataclass(frozen=True)
 class Suggestion:
+    """What `suggest` offers after the cursor.
+
+    Attributes:
+        text: What to insert after the cursor. `""` means nothing is worth showing. When the last word is half
+            typed, it starts with the rest of that word.
+        source: `"glide"` (the model), `"bigram"` (the word-list fallback) or `""` (nothing).
+        score: The confidence of the suggestion, 0-1; 0.0 when there is none.
+    """
+
     text: str           # what to insert after the cursor ("" = nothing worth showing)
     source: str         # "glide", "bigram" or ""
     score: float
@@ -128,18 +137,42 @@ _UNSET = object()
 
 
 def suggest(text: str, lang: str, precision: str = "auto", model: str | None = None, revision: str = "main", *,
-            cutoff: float | None = None, bigram_cutoff=_UNSET, min_chars: int | None = None,
+            cutoff: float | None = None, bigram_cutoff: float | None = _UNSET,  # type: ignore[assignment]
+            min_chars: int | None = None,
             eagerness: float | None = None, region: str | None = None, fallback: bool = True) -> Suggestion:
     """What to suggest after `text` (the text typed so far, cursor at the end), in language `lang`.
-    Returns Suggestion("", "", 0.0) when nothing is confident enough to show.
 
-    The language's calibrated settings apply unless you pass your own:
-      eagerness      one knob, 0-1: 0.5 = calibrated, higher = more suggestions, lower = fewer
-      cutoff         Glide's confidence cutoff, 0-1 (higher: fewer, safer suggestions)
-      bigram_cutoff  the word-list fallback's cutoff, 0-1; None turns the fallback off
-      min_chars      shortest suggestion worth showing, in characters
-      region         a region code (e.g. "WA") to use instead of the language's default (see yellowmist.prefer)
-      fallback       False: only the model's own suggestions, never the word-list bigram fallback"""
+    The model finishes the word being typed, then keeps going while its confidence stays above `cutoff`. When it
+    has nothing confident to say, a word-list bigram fallback may answer instead. The language's calibrated
+    settings apply unless you pass your own (see `suggest_settings`); explicit settings win over `eagerness`.
+
+    Args:
+        text: The text typed so far. The cursor is at the end.
+        lang: A FLORES-style label such as `"swh_Latn"`. See `languages("glide")`.
+        precision: `"fp32"` runs the fp32 file; anything else runs the int8 file.
+        model: Your own model for this call: a Hub repo id or a local folder.
+        revision: Hub revision of `model`.
+        cutoff: The model's confidence cutoff, 0-1. Higher gives fewer, safer suggestions.
+        bigram_cutoff: The word-list fallback's cutoff, 0-1. `None` turns the fallback off. Left out: calibrated.
+        min_chars: The shortest suggestion worth showing, in characters.
+        eagerness: One knob, 0-1. 0.5 = calibrated, higher = more suggestions, lower = fewer.
+        region: A region code (e.g. `"WA"`) to use instead of the language's default (see `prefer`).
+        fallback: `False`: only the model's own suggestions, never the word-list fallback.
+
+    Returns:
+        A `Suggestion(text, source, score)`. `Suggestion("", "", 0.0)` when nothing is confident enough to show.
+
+    Raises:
+        YellowMistError: `lang` is not supported, or the `region` model does not cover it.
+        ValueError: `eagerness` is outside 0-1.
+
+    Example:
+        ```python
+        s = ym.suggest("Nitakupigia simu bada", "swh_Latn")
+        if s.text:
+            print(s.text, s.source, s.score)
+        ```
+    """
     g = _load(M.pick("glide", lang, model, revision, region), precision)
     s = g.settings(lang)
     if eagerness is not None:
@@ -163,6 +196,22 @@ def suggest(text: str, lang: str, precision: str = "auto", model: str | None = N
 
 
 def settings(lang: str, model: str | None = None, revision: str = "main", region: str | None = None) -> dict:
-    """The calibrated settings `suggest` uses for `lang` (glide_cutoff, bigram_cutoff, min_chars, ...)."""
+    """The calibrated settings `suggest` uses for `lang` (glide_cutoff, bigram_cutoff, min_chars, ...).
+
+    Loads the model if it is not loaded yet.
+
+    Args:
+        lang: A FLORES-style label such as `"eng_Latn"`.
+        model: Your own model: a Hub repo id or a local folder.
+        revision: Hub revision of `model`.
+        region: A region code whose model to read the settings from (see `prefer`).
+
+    Returns:
+        The settings as a dict: the model's defaults with the language's own values on top. Keys include
+        `glide_cutoff`, `bigram_cutoff` (`None`: no fallback) and `min_chars`.
+
+    Raises:
+        YellowMistError: `lang` is not supported, or the `region` model does not cover it.
+    """
     g = _load(M.pick("glide", lang, model, revision, region), "auto")
     return g.settings(lang)

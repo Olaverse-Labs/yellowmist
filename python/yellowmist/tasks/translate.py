@@ -43,14 +43,32 @@ def _entries() -> dict:
 
 
 def pairs(include_opt_in: bool | None = None) -> list[str]:
-    """Every built-in translation pair, e.g. ["eng_Latn>fra_Latn", ...]. Opt-in pairs (see translate) only when asked
-    (include_opt_in=True, or YELLOWMIST_ALLOW_OPT_IN=1 when left unset)."""
+    """Every built-in translation pair, e.g. `["eng_Latn>fra_Latn", ...]`.
+
+    Pairs reached only by going through English are not listed.
+
+    Args:
+        include_opt_in: Also list opt-in pairs (see `translate`). `None`: only when the environment has
+            `YELLOWMIST_ALLOW_OPT_IN=1`.
+
+    Returns:
+        The pairs as `"src>tgt"` strings, sorted.
+    """
     inc = opt_in_default() if include_opt_in is None else include_opt_in
     return sorted(k for k, e in _entries().items() if inc or not e.get("opt_in"))
 
 
 def sizes(src: str, tgt: str) -> list[str]:
-    """The model sizes built in for a pair: ["standard", "mini"], ["standard"] or ["mini"]."""
+    """The model sizes built in for a pair.
+
+    Args:
+        src: Source language label, e.g. `"eng_Latn"`.
+        tgt: Target language label.
+
+    Returns:
+        `["standard", "mini"]`, `["standard"]` or `["mini"]`; `[]` when the pair has no model of its own (it may
+        still translate through English). Opt-in pairs are included.
+    """
     e = _entries().get(f"{src}>{tgt}")
     return [] if e is None else [z for z in SIZES if z in _sizes(e)]
 
@@ -252,15 +270,44 @@ def needs_punct(s: str) -> bool:
 def translate(text: str, src: str, tgt: str, *, punct: str | bool = "auto", precision: str = "auto",
               size: str = "auto", model: str | None = None, revision: str = "main", pivot: bool = True,
               allow_opt_in: bool | None = None) -> str:
-    """Translate `text` from `src` to `tgt` (FLORES-style labels, e.g. "eng_Latn" -> "fra_Latn").
+    """Translate `text` from `src` to `tgt` (FLORES-style labels, e.g. `"eng_Latn"` -> `"fra_Latn"`).
 
-    punct: "auto" restores punctuation first when the text has no sentence marks (speech transcripts, chat), True
-           always, False never. Needs a punct model for `src`; skipped if there is none.
-    size: "auto" (the standard model, or mini when that is the only one), "standard" or "mini" (smaller, faster).
-    model: a Hub repo id or local folder with a translate.json: your own model (e.g. from `yellowmist export-translate`).
-    pivot: with no model for the pair, translate through English (src -> eng_Latn -> tgt).
-    allow_opt_in: also use opt-in models: low quality (FLORES chrF below 35) or trained partly on data whose licence
-                  is unclear (see translate_pairs). Unset: YELLOWMIST_ALLOW_OPT_IN=1 turns it on for the process."""
+    The text is normalised (NFKC, single spaces), split into sentences, and each sentence is translated with
+    greedy decoding.
+
+    Args:
+        text: The text to translate.
+        src: Source language label.
+        tgt: Target language label.
+        punct: `"auto"` restores punctuation first when the text has no sentence marks and at least three words
+            (speech transcripts, chat), `True` always, `False` never. Needs a punct model for `src`; skipped if
+            there is none.
+        precision: `"auto"`, `"int8"` or `"fp32"`.
+        size: `"auto"` (the standard model, or mini when that is the only one), `"standard"` or `"mini"`
+            (smaller, faster). When going through English, a leg without that size uses `"auto"`.
+        model: Your own model: a Hub repo id or a local folder with a translate.json (e.g. from
+            `yellowmist export-translate`). `size`, `pivot` and `allow_opt_in` then do not apply.
+        revision: Hub revision of `model`.
+        pivot: With no model for the pair, translate through English (`src` -> `eng_Latn` -> `tgt`).
+        allow_opt_in: Also use opt-in models: low quality (FLORES chrF below 35) or trained partly on data whose
+            licence is unclear (see `translate_pairs`). `None`: `YELLOWMIST_ALLOW_OPT_IN=1` turns it on for the
+            process.
+
+    Returns:
+        The translated text. `""` for empty or blank text.
+
+    Raises:
+        ValueError: `size` is not `"auto"`, `"standard"` or `"mini"`, or `precision` is not one the model has.
+        YellowMistError: No model for the pair (and no route through English); the model, or one leg through
+            English, is opt-in and `allow_opt_in` is off; the pair has no model of the `size` asked for; or a
+            model with several targets does not translate into `tgt`.
+
+    Example:
+        ```python
+        ym.translate("how are you i hope all is well", "eng_Latn", "fra_Latn")
+        ym.translate("Good morning", "eng_Latn", "hau_Latn", size="mini")
+        ```
+    """
     if size not in ("auto",) + SIZES:
         raise ValueError("size must be 'auto', 'standard' or 'mini'")
     if model:

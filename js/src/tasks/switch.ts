@@ -4,31 +4,94 @@ import { nfc, wordGroups } from "../text.js";
 
 const EOT = 3;
 
+/**
+ * One word of the text and its language, from {@link switchLangs}.
+ *
+ * @category Result types
+ */
 export interface Word {
+  /** the word as it appears in the text (NFC-normalised), split at whitespace; punctuation stays attached */
   text: string;
-  /** FLORES-style label, or "other" for numbers, punctuation and symbols */
+  /** FLORES-style label, e.g. `"hin_Latn"`, or `"other"` for numbers, punctuation and symbols */
   lang: string;
-  /** the model's probability for that label */
+  /** the model's probability for that label, 0-1 (`sensitivity` does not change it) */
   score: number;
 }
 
+/**
+ * Options for {@link switchLangs}. The model is chosen from `model`, else `langs`, else `region`, else the script
+ * of the text.
+ *
+ * @category Option types
+ */
 export interface SwitchOptions {
-  /** the languages this user writes, e.g. ["hin_Latn", "eng_Latn"]: much more accurate, and needed for Latin
-   * script unless `region` is given */
+  /**
+   * The languages this user writes, e.g. `["hin_Latn", "eng_Latn"]`. Much more accurate: each word gets one of
+   * these (or `"other"`). Needed for Latin-script text unless `region` is given. All of them must be served by one
+   * regional model.
+   *
+   * @defaultValue `undefined`: each word may get any language of the chosen model
+   */
   langs?: string[];
-  /** WA, ESA, AMR, AP, EU, AR, INN, INS, CY, ET, OA or SEA, when langs is not known */
+  /**
+   * The region whose model to use when `langs` is not known: `"WA"`, `"ESA"`, `"AMR"`, `"AP"`, `"EU"`, `"AR"`,
+   * `"INN"`, `"INS"`, `"CY"`, `"ET"`, `"OA"` or `"SEA"`.
+   *
+   * @defaultValue picked from the script of the `text` (every script except Latin)
+   */
   region?: string;
+  /**
+   * `"auto"`, `"int8"` or `"fp32"`.
+   *
+   * @defaultValue `"auto"`
+   */
   precision?: Precision;
-  /** your own model for this call: a Hub repo id or a base URL (e.g. one made with yellowmist.train) */
+  /**
+   * Your own model for this call: a Hub repo id or a base URL (e.g. one made with yellowmist.train).
+   *
+   * @defaultValue the built-in model for `langs` or `region`
+   */
   model?: string;
+  /**
+   * Hub revision (branch, tag or commit) of `model`.
+   *
+   * @defaultValue `"main"`
+   */
   revision?: string;
-  /** how readily a word is marked as switching away from the text's main language, 0-1: 0.5 = the model as is,
-   * 1 = other languages' odds x4 (more switches caught, more false alarms), 0 = /4. `score` stays the model's own
-   * probability for the chosen label. */
+  /**
+   * How readily a word is marked as switching away from the text's main language, 0-1: 0.5 = the model as is,
+   * 1 = other languages' odds x4 (more switches caught, more false alarms), 0 = odds /4. `score` stays the model's
+   * own probability for the chosen label.
+   *
+   * @defaultValue `0.5`
+   */
   sensitivity?: number;
 }
 
-/** The language of every whitespace-separated word. */
+/**
+ * The language of every whitespace-separated word, for text that mixes languages (code-switching).
+ *
+ * Exported as both `switch` and `switchLangs`; `switch` is a reserved word, so use `switchLangs` with named
+ * imports.
+ *
+ * @param text - the text
+ * @param opts - {@link SwitchOptions}; naming the user's languages with `langs` is strongly advised
+ * @returns one {@link Word} per whitespace-separated word, in order; `[]` for empty text
+ *
+ * @throws
+ * - {@link YellowMistError} when `sensitivity` is outside 0-1; when a label in `langs` is not supported, or
+ *   no single model covers all of `langs`; when `region` is unknown; or, with neither `langs` nor `region`, when the
+ *   text is in Latin script (or a script no model is picked by), since the model cannot be chosen from it.
+ * - `Error` when a model file cannot be downloaded.
+ *
+ * @example
+ * ```js
+ * await ym.switchLangs("Yaar aaj office mein meetings thi", { langs: ["hin_Latn", "eng_Latn"] });
+ * // [{ text: "Yaar", lang: "hin_Latn", score: ... }, ..., { text: "office", lang: "eng_Latn", ... }, ...]
+ * ```
+ *
+ * @category Language of every word
+ */
 export async function switchLangs(text: string, opts: SwitchOptions = {}): Promise<Word[]> {
   const sens = opts.sensitivity;
   if (sens !== undefined && sens !== null && !(sens >= 0 && sens <= 1)) throw new YellowMistError("sensitivity must be between 0 and 1");

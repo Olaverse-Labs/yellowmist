@@ -14,6 +14,14 @@ EOT = 3
 
 @dataclass(frozen=True)
 class Word:
+    """One word from `switch` and its language.
+
+    Attributes:
+        text: The word, as in the input after Unicode NFC normalisation.
+        lang: A FLORES-style label such as `"hin_Latn"`, or `"other"` for numbers, punctuation and symbols.
+        score: The model's probability for that label, 0-1. `sensitivity` does not change it.
+    """
+
     text: str
     lang: str           # FLORES-style label, or "other" for numbers, punctuation and symbols
     score: float        # the model's probability for that label
@@ -32,14 +40,38 @@ def switch(text: str, langs: list[str] | None = None, region: str | None = None,
            sensitivity: float | None = None) -> list[Word]:
     """The language of every whitespace-separated word.
 
-    langs:  the languages this user writes, e.g. ["hin_Latn", "eng_Latn"]. Answers are limited to those (plus
-            "other"). Much more accurate than choosing among every language of a region, and required for Latin
-            script unless `region` is given.
-    region: a region code (WA, ESA, AMR, AP, EU, AR, INN, INS, CY, ET, OA, SEA) when langs is not known.
-    model:  use your own model for this call (a Hub repo id or a local folder, e.g. made with yellowmist.train).
-    sensitivity: how readily a word is marked as switching away from the text's main language, 0-1. 0.5 = the
-            model as is; 1 = other languages' odds x4 (catches more switches, more false alarms); 0 = /4.
-            `score` stays the model's own probability for the chosen label."""
+    The model is chosen in this order: `model`, then a region that covers every language in `langs`, then
+    `region`, then the region of the text's script. Latin script spans several regions, so Latin text needs
+    `langs` or `region`.
+
+    Args:
+        text: The text. Words are split on whitespace.
+        langs: The languages this user writes, e.g. `["hin_Latn", "eng_Latn"]`. Answers are limited to those
+            (plus `"other"`). Much more accurate than choosing among every language of a region. When given,
+            `region` is not used.
+        region: A region code (`WA`, `ESA`, `AMR`, `AP`, `EU`, `AR`, `INN`, `INS`, `CY`, `ET`, `OA`, `SEA`) when
+            `langs` is not known.
+        precision: `"auto"`, `"int8"` or `"fp32"`.
+        model: Your own model for this call: a Hub repo id or a local folder (e.g. made with `yellowmist.train`).
+        revision: Hub revision of `model`.
+        sensitivity: How readily a word is marked as switching away from the text's main language, 0-1.
+            `None` or 0.5 = the model as is; 1 = other languages' odds x4 (catches more switches, more false
+            alarms); 0 = odds /4. `score` stays the model's own probability for the chosen label.
+
+    Returns:
+        One `Word(text, lang, score)` per word, in order. `[]` for empty or blank text.
+
+    Raises:
+        ValueError: `sensitivity` is outside 0-1, or `precision` is not `"auto"`, `"int8"` or `"fp32"`.
+        YellowMistError: A language in `langs` is not supported, no single model covers all of `langs`, `region`
+            is unknown, or the model cannot be picked from the script alone (pass `langs` or `region`).
+
+    Example:
+        ```python
+        for w in ym.switch("Yaar aaj office mein meetings thi", langs=["hin_Latn", "eng_Latn"]):
+            print(w.text, w.lang, round(w.score, 2))
+        ```
+    """
     if sensitivity is not None and not 0.0 <= float(sensitivity) <= 1.0:
         raise ValueError("sensitivity must be between 0 and 1")
     words = nfc(text).split()

@@ -10,15 +10,20 @@ use crate::mend::{split_core, Kind, MendModel, MendResult, Over};
 use crate::runtime::Precision;
 use crate::text::{nfc, pieces_at_spaces, pieces_with_tokens};
 
-/// Options for `mend_with` and `flag_with`. Unset fields keep the language's calibrated settings.
+/// Options for [`mend_with`], [`flag_with`] and [`check_with`]. Unset fields keep the language's calibrated
+/// settings; explicit settings win over `eagerness`. [`flag_with`] reads only `threshold`, `eagerness` and the
+/// model choice.
 #[derive(Debug, Clone)]
 pub struct MendOptions {
     /// false skips the tone-mark and accent pass.
     pub restore: bool,
+    /// Which ONNX file to run (default: the model's recommended one).
     pub precision: Precision,
+    /// A region code (e.g. "WA") instead of the language's default (see [`crate::prefer`]).
     pub region: Option<String>,
     /// Your own model for this call: a Hub repo id or a local folder.
     pub model: Option<String>,
+    /// Hub revision of `model`; default "main".
     pub revision: Option<String>,
     /// One knob, 0-1: 0.5 = calibrated, higher = more corrections, lower = fewer.
     pub eagerness: Option<f64>,
@@ -110,11 +115,23 @@ fn model(lang: &str, o: &MendOptions) -> Result<Arc<MendModel>> {
 
 /// Fix typos and real-word errors, and put back missing tone marks and accents. `text` in the result is what to show:
 /// the correction when the language's calibrated mode is "auto", otherwise the input unchanged ("suggest": offer it,
-/// e.g. underline; "off": not reliable enough for this language).
+/// e.g. underline; "off": not reliable enough for this language). `suggestion` is the correction whatever the mode.
+/// Words given to [`ignore`] are never changed.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when `lang` is not supported or the `region` model does not cover it;
+/// [`crate::Error::Download`], [`crate::Error::Onnx`] or [`crate::Error::Io`] when the model cannot be fetched or run.
 pub fn mend(text: &str, lang: &str) -> Result<MendResult> {
     mend_with(text, lang, &MendOptions::default())
 }
 
+/// [`mend`] with options (see [`MendOptions`]).
+///
+/// # Errors
+///
+/// As [`mend`], and [`crate::Error::YellowMist`] when `mode` is not "auto", "suggest" or "off", or `eagerness` is outside
+/// 0-1.
 pub fn mend_with(text: &str, lang: &str, o: &MendOptions) -> Result<MendResult> {
     let m = model(lang, o)?;
     let over = o.over();
@@ -135,11 +152,23 @@ pub fn mend_with(text: &str, lang: &str, o: &MendOptions) -> Result<MendResult> 
     Ok(MendResult { text: if mode == "auto" { sugg.clone() } else { text.to_string() }, suggestion: sugg, mode })
 }
 
-/// Spell-check view: every space-separated word with true where the model thinks it is wrong.
+/// Spell-check view: every space-separated word with true where the model thinks it is wrong. Words given to
+/// [`ignore`] are never flagged.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when `lang` is not supported or the `region` model does not cover it;
+/// [`crate::Error::Download`], [`crate::Error::Onnx`] or [`crate::Error::Io`] when the model cannot be fetched or run.
 pub fn flag(text: &str, lang: &str) -> Result<Vec<(String, bool)>> {
     flag_with(text, lang, &MendOptions::default())
 }
 
+/// [`flag`] with options: `threshold` (how sure the model must be that a word is wrong, 0-1), `eagerness`,
+/// `precision`, `region`, your own `model` and its `revision`.
+///
+/// # Errors
+///
+/// As [`flag`], and [`crate::Error::YellowMist`] when `eagerness` is outside 0-1.
 pub fn flag_with(text: &str, lang: &str, o: &MendOptions) -> Result<Vec<(String, bool)>> {
     let m = model(lang, o)?;
     let over = Over { tau: o.threshold, eagerness: o.eagerness, ..Default::default() };
@@ -154,21 +183,36 @@ pub fn flag_with(text: &str, lang: &str, o: &MendOptions) -> Result<Vec<(String,
 /// One fix from `check`: replace `text[start..end]` (= `before`, byte offsets) with `after`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Fix {
+    /// where the change starts in the text you passed, a byte offset
     pub start: usize,
+    /// where it ends (exclusive), a byte offset
     pub end: usize,
+    /// the text there now
     pub before: String,
+    /// what it becomes
     pub after: String,
+    /// what kind of fix it is
     pub kind: Kind,
 }
 
 /// The fixes Mend would make, as edits, in order and never overlapping. Show them (e.g. underline), then make the
-/// ones the person accepts with `apply`. Words given to `ignore` are never changed.
+/// ones the person accepts with [`apply`]. Words given to [`ignore`] are never changed. When only the word changes,
+/// the fix covers the word without its surrounding punctuation.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when `lang` is not supported or the `region` model does not cover it;
+/// [`crate::Error::Download`], [`crate::Error::Onnx`] or [`crate::Error::Io`] when the model cannot be fetched or run.
 pub fn check(text: &str, lang: &str) -> Result<Vec<Fix>> {
     check_with(text, lang, &MendOptions::default(), None)
 }
 
 /// `range`: (start, end) byte offsets; only words overlapping it are fixed, the rest of the text is still read as
 /// context (parts of a long text far outside it are skipped). `o.restore` and `o.mode` do not apply here.
+///
+/// # Errors
+///
+/// As [`check`], and [`crate::Error::YellowMist`] when `eagerness` is outside 0-1.
 pub fn check_with(text: &str, lang: &str, o: &MendOptions, range: Option<(usize, usize)>) -> Result<Vec<Fix>> {
     let m = model(lang, o)?;
     let over = Over { tau: o.threshold, margin: o.margin, min_conf: o.restore_confidence, eagerness: o.eagerness, ..Default::default() };
@@ -218,7 +262,7 @@ pub fn check_with(text: &str, lang: &str, o: &MendOptions, range: Option<(usize,
 }
 
 /// `text` with these fixes made. A fix whose `before` no longer matches the text at its place (the text changed
-/// since `check`) is skipped, as is one overlapping an earlier fix.
+/// since [`check`]) is skipped, as is one overlapping an earlier fix. Loads no model and never fails.
 pub fn apply(text: &str, fixes: &[Fix]) -> String {
     let mut fs: Vec<&Fix> = fixes.iter().collect();
     fs.sort_by_key(|f| (f.start, f.end));

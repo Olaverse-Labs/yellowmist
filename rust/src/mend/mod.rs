@@ -42,7 +42,9 @@ pub enum Kind {
 }
 
 impl Kind {
+    /// Every kind: the default for `MendOptions::kinds`.
     pub const ALL: [Kind; 3] = [Kind::Spelling, Kind::Context, Kind::Accents];
+    /// "spelling", "context" or "accents", as in the Python and JavaScript packages.
     pub fn as_str(&self) -> &'static str {
         match self {
             Kind::Spelling => "spelling",

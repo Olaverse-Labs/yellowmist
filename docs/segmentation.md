@@ -9,6 +9,18 @@ ym.segment("ภาษาไทยไม่มีช่องว่างระ�
 ym.segment("ຂ້ອຍຮັກພາສາລາວ", "lao_Laoo")
 ```
 
+```js
+const words = await ym.segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai");
+```
+
+```rust
+let words = yellowmist::segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai")?;   // Vec<String>
+```
+
+```bash
+yellowmist segment "ภาษาไทยไม่มีช่องว่างระหว่างคำ" --lang tha_Thai
+```
+
 Labels: `tha_Thai`, `lao_Laoo`, `khm_Khmr`, `mya_Mymr`. Thai keeps any spaces as word breaks; for the other scripts
 spaces are removed first, as in training.
 

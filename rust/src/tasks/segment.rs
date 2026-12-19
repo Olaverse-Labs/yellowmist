@@ -7,11 +7,22 @@ use crate::text::{nfc, pieces_at_spaces};
 use crate::Options;
 
 /// Split text into words. `lang`: "tha_Thai", "lao_Laoo", "khm_Khmr" or "mya_Mymr".
-/// Thai keeps its spaces as word breaks; for the other scripts spaces are removed first, as in training.
+/// Thai keeps its spaces as word breaks; for the other scripts spaces are removed first, as in training. Returns the
+/// words in order; empty for blank text.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when `lang` is not supported or the `region` model does not cover it;
+/// [`crate::Error::Download`], [`crate::Error::Onnx`] or [`crate::Error::Io`] when the model cannot be fetched or run.
 pub fn segment(text: &str, lang: &str) -> Result<Vec<String>> {
     segment_with(text, lang, &Options::default())
 }
 
+/// [`segment`] with options: `precision`, `region`, your own `model` and its `revision`.
+///
+/// # Errors
+///
+/// As [`segment`].
 pub fn segment_with(text: &str, lang: &str, o: &Options) -> Result<Vec<String>> {
     let m = load(&pick("segment", lang, o.model.as_deref(), &o.revision(), o.region.as_deref())?, o.precision, "segment")?;
     let mut text = nfc(text);

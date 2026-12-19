@@ -75,6 +75,17 @@ def match_case(src: str, w: str) -> str:
 
 @dataclass(frozen=True)
 class Fix:
+    """One edit from `check`: replace `text[start:end]` (which is `before`) with `after`.
+
+    Attributes:
+        start: Where the change starts in the text you passed, as a character offset.
+        end: Where it ends (exclusive).
+        before: The text there now.
+        after: What it becomes.
+        kind: `"spelling"` (not a word), `"context"` (a real word used wrongly) or `"accents"` (tone marks or
+            accents put back).
+    """
+
     start: int          # where the change starts in the text you passed (a character offset)
     end: int            # where it ends (exclusive)
     before: str         # the text there now
@@ -84,6 +95,14 @@ class Fix:
 
 @dataclass(frozen=True)
 class MendResult:
+    """The result of `mend`.
+
+    Attributes:
+        text: What to show: the corrected text when the mode is `"auto"`, else the input unchanged.
+        suggestion: The model's corrected text, whatever the mode.
+        mode: `"auto"` (apply), `"suggest"` (offer, do not apply) or `"off"` (the language is not supported well).
+    """
+
     text: str           # what to show: the corrected text when the language's mode is "auto", else the input
     suggestion: str     # the model's corrected text, whatever the mode
     mode: str           # "auto" (apply), "suggest" (offer, do not apply) or "off" (language not supported well)

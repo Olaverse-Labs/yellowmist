@@ -223,13 +223,34 @@ def _session(path):
 def export(model: str, out: str | Path, *, src: str | None = None, tgt: str | None = None,
            targets: dict[str, str] | None = None, sentences: list[str] | None = None, revision: str | None = None,
            license: str | None = None, keep_fp32: bool = True, quiet: bool = False) -> dict:
-    """Convert `model` (a Hub repo id or a local folder with a Marian model) into `out`. Returns the report.
+    """Convert a Marian model into a folder `translate(..., model=out)` loads. Returns the report.
 
-    src / tgt: language labels like "eng_Latn"; worked out from Helsinki-NLP names when not given.
-    targets: for a model with several target languages, label -> the tag it expects at the start of the source text,
-             e.g. {"fra_Latn": ">>fra<<", "spa_Latn": ">>spa<<"}.
-    sentences: source sentences for the tokenizer and greedy checks (a few built-in English ones otherwise).
-    keep_fp32: also keep the fp32 files (int8 is the default the SDK loads; it is about a quarter of the size)."""
+    Needs `pip install "yellowmist[export]"`. The folder is built next to `out` and only moved into place when
+    every check passes; an existing `out` folder is then replaced.
+
+    Args:
+        model: A Hub repo id (e.g. `"Helsinki-NLP/opus-mt-en-ha"`) or a local folder with a Marian model.
+        out: The folder to write.
+        src: Source language label like `"eng_Latn"`. Worked out from Helsinki-NLP names when not given.
+        tgt: Target language label. Worked out from Helsinki-NLP names when not given (and `targets` is not).
+        targets: For a model with several target languages: label -> the tag it expects at the start of the
+            source text, e.g. `{"fra_Latn": ">>fra<<", "spa_Latn": ">>spa<<"}`.
+        sentences: Source sentences for the tokenizer and greedy checks. Default: a few built-in English ones.
+        revision: Hub revision of `model`.
+        license: The licence to record in translate.json. Default: read from the model card.
+        keep_fp32: Also keep the fp32 files. int8 is what the SDK loads by default; it is about a quarter of the
+            size.
+        quiet: Print nothing.
+
+    Returns:
+        The report (also saved as report.json): the checks against the original model, file sizes and time taken.
+
+    Raises:
+        ImportError: The `export` extra is not installed.
+        ValueError: `src`/`tgt` are not given and cannot be read from the model name, or the model's config is not
+            a Marian config this exporter handles.
+        RuntimeError: The converted model's scores differ from the original's (max |logit diff| >= 1e-3).
+    """
     import numpy as np
     import torch
     from transformers import MarianMTModel, MarianTokenizer
@@ -388,7 +409,19 @@ int8 {rep['int8_same_as_hf_greedy']} identical; decoder step max |logit diff| {r
 
 
 def push(folder: str | Path, repo: str, path_in_repo: str = "", private: bool = True) -> str:
-    """Upload an exported folder to the Hub (your repo). Returns the commit id."""
+    """Upload an exported folder to the Hub.
+
+    Creates the repo if needed. Needs a Hub token (`huggingface-cli login` or `HF_TOKEN`).
+
+    Args:
+        folder: The folder written by `export`.
+        repo: The Hub repo id, e.g. `"you/your-mt"`.
+        path_in_repo: A folder inside the repo. Default: the repo root.
+        private: Create the repo as private. An existing repo keeps its visibility.
+
+    Returns:
+        The commit id.
+    """
     from huggingface_hub import HfApi
     api = HfApi()
     api.create_repo(repo, private=private, exist_ok=True)

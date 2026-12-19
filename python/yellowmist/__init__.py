@@ -34,13 +34,37 @@ __all__ = ["translate", "translate_pairs", "translate_sizes", "punct", "switch",
 
 
 def tasks() -> dict:
-    """{task: stability} for every task this version ships, e.g. {"punct": "stable", ...}."""
+    """The tasks this version ships, and how stable each is.
+
+    Returns:
+        `{task: stability}`, e.g. `{"punct": "stable", ...}`. Tasks added with `register` show as `"custom"`.
+        Translation is not listed here (see `translate_pairs`).
+    """
     return {k: v.get("stability", "stable") for k, v in _manifest()["tasks"].items()}
 
 
 def preload(task: str, lang: str | None = None, region: str | None = None, precision: str = "auto",
             model: str | None = None) -> None:
-    """Download and load a model ahead of time (e.g. at app start), so the first call is fast."""
+    """Download and load a model ahead of time (e.g. at app start), so the first call is fast.
+
+    The model is chosen by `model`, else `region`, else `lang`. The loaded model counts against the memory limit.
+
+    Args:
+        task: `"punct"`, `"switch"`, `"segment"`, `"glide"` (for `suggest`) or `"mend"`.
+        lang: A language label; loads the model that serves it.
+        region: A region code; loads that region's model.
+        precision: `"auto"`, `"int8"` or `"fp32"`.
+        model: Your own model: a Hub repo id or a local folder.
+
+    Raises:
+        YellowMistError: None of `lang`, `region` and `model` is given; or, without `model`, the task is
+            unknown, the region does not exist, or the language is not supported.
+
+    Example:
+        ```python
+        ym.preload("mend", lang="yor_Latn")
+        ```
+    """
     from . import manifest as M
     if model:
         r = M.custom_ref(task, model)
@@ -61,8 +85,23 @@ def preload(task: str, lang: str | None = None, region: str | None = None, preci
 
 
 def unload(task: str | None = None, lang: str | None = None) -> int:
-    """Free loaded models (they load again on the next call): every one, or one task's (e.g. "translate"), or the
-    ones serving a language (lang="hau_Latn"), or both. Returns how many were freed. A call still running on a model
-    finishes first. See loaded() and set_memory_limit()."""
+    """Free loaded models. They load again on the next call.
+
+    A call still running on a model finishes first. See `loaded` and `set_memory_limit`.
+
+    Args:
+        task: Only this task's models (e.g. `"translate"`, `"glide"`). Default: every task.
+        lang: Only the models serving this language (e.g. `"hau_Latn"`). Default: every language.
+
+    Returns:
+        How many models were freed.
+
+    Example:
+        ```python
+        ym.unload("translate")          # every translation model
+        ym.unload(lang="hau_Latn")      # the ones serving Hausa
+        ym.unload()                     # all of them
+        ```
+    """
     from . import pool
     return pool.unload(task, lang)

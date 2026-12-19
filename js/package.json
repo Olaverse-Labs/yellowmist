@@ -20,7 +20,8 @@
   ],
   "scripts": {
     "build": "node scripts/copy-manifest.mjs && tsc -p tsconfig.json",
-    "test": "npm run build && node --test test/*.test.mjs"
+    "test": "npm run build && node --test test/*.test.mjs",
+    "docs": "node scripts/copy-manifest.mjs && typedoc --options typedoc.json"
   },
   "keywords": [
     "nlp",
@@ -39,6 +40,8 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "^5.6.0"
   },
   "engines": {

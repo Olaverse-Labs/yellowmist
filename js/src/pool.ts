@@ -8,14 +8,21 @@ import { forLanguage, type ModelRef } from "./manifest.js";
 
 export const DEFAULT_MB = 512;
 
-/** A model in memory (see loaded()). */
+/**
+ * A model in memory, as listed by {@link loaded}.
+ *
+ * @category Models and memory
+ */
 export interface LoadedModel {
+  /** the task it serves, e.g. `"punct"`, `"glide"`, `"mend"` or `"translate"` */
   task: string;
+  /** where it came from: the Hub repo id (plus its folder in the repo, if any), or your model's URL */
   model: string;
+  /** the precision it was loaded with, as asked: `"auto"`, `"int8"` or `"fp32"` */
   precision: string;
-  /** size of its ONNX files, MB */
+  /** size of its ONNX files in MB, to one decimal (a guide to the memory it takes, not an exact figure) */
   mb: number;
-  /** seconds since it was last used */
+  /** seconds since it was last used, to one decimal */
   lastUsed: number;
 }
 
@@ -27,6 +34,15 @@ interface Entry {
 const pool = new Map<string, Entry>();   // least recently used first
 let limit: number | undefined;           // set in code; the environment otherwise
 
+/**
+ * The most memory (MB) the loaded models may take together. When loading a model takes the total over it, the
+ * models used longest ago are freed first; the one just loaded is always kept.
+ *
+ * @returns the limit in MB, or `null` for no limit. Unless set with {@link setMemoryLimit}, it is the
+ *   `YELLOWMIST_MAX_MEMORY_MB` environment variable (Node), else 512.
+ *
+ * @category Models and memory
+ */
 export function memoryLimit(): number | null {
   let mb = limit;
   if (mb === undefined) {
@@ -36,7 +52,15 @@ export function memoryLimit(): number | null {
   return mb > 0 ? mb : null;
 }
 
-/** Most memory (MB) the loaded models may take together; null or 0: no limit. Applies at once. */
+/**
+ * Set the most memory (MB) the loaded models may take together. Applies at once: if the models loaded now take
+ * more, the ones used longest ago are freed (a model a call is running on is freed when that call ends). Each
+ * model counts as the size of its ONNX files.
+ *
+ * @param mb - the limit in MB; `null`, `0` or a negative number means no limit
+ *
+ * @category Models and memory
+ */
 export function setMemoryLimit(mb: number | null): void {
   limit = mb ?? 0;
   fit(null);
@@ -111,7 +135,13 @@ export function unloadModels(opts: { task?: string; lang?: string } = {}): numbe
   return n;
 }
 
-/** The models in memory, most recently used first. */
+/**
+ * The models in memory, most recently used first.
+ *
+ * @returns one {@link LoadedModel} per model; a model still loading is listed with `mb` 0
+ *
+ * @category Models and memory
+ */
 export function loaded(): LoadedModel[] {
   const now = Date.now();
   return [...pool.values()].reverse()

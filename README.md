@@ -44,11 +44,14 @@ browser, Node and Rust. Translation models are larger: about 36 MB (mini) to 170
 
 ## Use cases
 
-- **Speech-to-text clean-up:** punctuate and capitalise raw transcripts before they reach a reader or a downstream model.
+- **Speech-to-text clean-up:** punctuate and capitalise raw transcripts before they reach a reader or a downstream
+  model, then translate them if needed (translation restores punctuation first on its own).
 - **Keyboards, chat and messaging apps:** next-word suggestions, autocorrect and tone marks for languages the big
   keyboards serve badly, all on the device.
-- **Writing tools and editors:** ghost text, autocorrect underlines and "restore punctuation" in TipTap or ProseMirror
-  with one plugin.
+- **Writing tools and editors:** ghost text, autocorrect underlines, "restore punctuation" and "translate selection"
+  in TipTap or ProseMirror with one plugin.
+- **Offline translation:** translate messages, forms, help text or transcripts on the device, between English and
+  58 languages by default (and through English between them), in apps with no server or no connection.
 - **Code-switched text:** route support tickets, moderate posts or analyse social media written in two languages at once.
 - **Search and indexing for Thai, Lao, Khmer and Burmese:** split text into words before indexing or tokenising.
 - **Data pipelines:** clean, punctuate and language-tag multilingual corpora at scale on ordinary CPUs.
@@ -78,6 +81,7 @@ import * as ym from "yellowmist";
 
 await ym.punct("habari yako natumaini uko salama", "swh_Latn");
 await ym.switch("Voy al store, ¿necesitas something?", { langs: ["spa_Latn", "eng_Latn"] });
+await ym.translate("Good morning, how are you?", { from: "eng_Latn", to: "fra_Latn" });
 ```
 
 **Rust**
@@ -86,6 +90,7 @@ await ym.switch("Voy al store, ¿necesitas something?", { langs: ["spa_Latn", "e
 let s = yellowmist::suggest("Let me know if you have any ques", "eng_Latn")?;      // s.text == "tions"
 let p = yellowmist::punct("habari yako natumaini uko salama", "swh_Latn")?;
 let fixes = yellowmist::check("I recieve teh letter yesterday", "eng_Latn")?;  // fixes with positions, for editors
+let t = yellowmist::translate("Good morning, how are you?", "eng_Latn", "fra_Latn")?;
 ```
 
 **Command line**
@@ -132,7 +137,8 @@ new Editor({ extensions: [StarterKit, YellowMist.configure({ lang: "yor_Latn" })
 | [`python/`](python) | the `yellowmist` Python package, its command line, and `yellowmist[train]` for fine-tuning |
 | [`js/`](js) | the `yellowmist` npm package (browser and Node), same API |
 | [`rust/`](rust) | the `yellowmist` crate on crates.io, same models and results |
-| [`plugins/tiptap/`](plugins/tiptap) | `yellowmist-tiptap`: ghost text, autocorrect underlines and punctuation restore for TipTap and ProseMirror |
+| [`plugins/`](plugins) | editor plugins (ghost text, autocorrect underlines, punctuation restore, translate selection): `yellowmist-tiptap` (TipTap and ProseMirror), `yellowmist-lexical`, `yellowmist-quill`, `yellowmist-ckeditor5`, `yellowmist-tinymce` |
+| [`examples/`](examples) | the tutorial apps: autocorrect in React, a translation server in Node |
 | [`playground/`](playground) | the in-browser playground (a static Hugging Face Space) |
 | [`notebooks/`](notebooks) | the fine-tuning notebook (continue pretraining, fine-tune a task, export, share) |
 | [`docs/`](docs) | the documentation site (MkDocs) |
@@ -140,7 +146,11 @@ new Editor({ extensions: [StarterKit, YellowMist.configure({ lang: "yor_Latn" })
 The YellowMIST models are built on [Dew](https://pypi.org/project/dew-lm/), a Gated DeltaNet + attention architecture. Translation uses
 Helsinki-NLP's OPUS-MT (Marian) models, converted to ONNX.
 
-## Development
+## Contributing
+
+Contributions are welcome, and you don't need to write code: if a model gets something wrong in your language,
+[tell us](https://github.com/Olaverse-Labs/yellowmist/issues/new?template=language_feedback.yml) with the text you
+typed and what a speaker would expect. For code, docs and editor plugins, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bash
 cd python && pip install -e ".[dev]" && pytest          # Python
@@ -148,7 +158,7 @@ cd js && npm install && npm test                         # JavaScript
 cd rust && cargo test                                    # Rust
 ```
 
-Releases: every push to main publishes `0.1.N` (N = commits on main) to PyPI, npm and crates.io
+Releases: every push to main publishes `0.3.N` (N = commits on main) to PyPI, npm and crates.io
 ([`publish.yml`](.github/workflows/publish.yml)); a `vX.Y.0` tag starts a new line. The changelog is in the
 [docs](https://olaverse-labs.github.io/yellowmist/changelog/).
 

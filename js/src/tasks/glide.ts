@@ -11,7 +11,21 @@ import { Decoder, splitWord } from "./glide_decode.js";
 import { glideSettings } from "../eager.js";
 import { use } from "../pool.js";
 
-export interface Suggestion { text: string; source: "glide" | "bigram" | ""; score: number }
+/**
+ * What {@link suggest} offers to show after the cursor.
+ *
+ * @category Result types
+ */
+export interface Suggestion {
+  /** the text to show after what was typed (the rest of the current word and maybe more words); `""` when nothing
+   * is confident enough to show */
+  text: string;
+  /** `"glide"` (the model), `"bigram"` (the word-list fallback) or `""` (no suggestion) */
+  source: "glide" | "bigram" | "";
+  /** confidence, 0-1: for `"glide"` the product of the token probabilities, for `"bigram"` the word's share of the
+   * candidates; 0 when there is no suggestion */
+  score: number;
+}
 
 // A step model (Glide 1.1, Dew): reads one token per call and carries its state. States are kept per token prefix, so
 // the decoder's search, which extends the same prefixes one token at a time, costs one step per new token.
@@ -196,16 +210,43 @@ class Glide {
   }
 }
 
+/**
+ * Options for {@link suggest}: the {@link ModelOptions} plus the suggestion settings. Each setting defaults to the
+ * language's calibrated value (see {@link suggestSettings}).
+ *
+ * @category Option types
+ */
 export interface SuggestOptions extends ModelOptions {
-  /** Glide's confidence cutoff, 0-1 (higher: fewer, safer suggestions); default: the language's calibrated value */
+  /**
+   * Glide's confidence cutoff, 0-1 (higher: fewer, safer suggestions).
+   *
+   * @defaultValue the language's calibrated `glide_cutoff`
+   */
   cutoff?: number;
-  /** the word-list fallback's cutoff, 0-1; null turns the fallback off; default: calibrated */
+  /**
+   * The word-list fallback's cutoff, 0-1; `null` turns the fallback off.
+   *
+   * @defaultValue the language's calibrated `bigram_cutoff`
+   */
   bigramCutoff?: number | null;
-  /** false: only the model's own suggestions, never the word-list bigram fallback (default true) */
+  /**
+   * `false`: only the model's own suggestions, never the word-list bigram fallback.
+   *
+   * @defaultValue `true`
+   */
   fallback?: boolean;
-  /** shortest suggestion worth showing, in characters; default: calibrated */
+  /**
+   * Shortest suggestion worth showing, in characters (code points).
+   *
+   * @defaultValue the language's calibrated `min_chars` (4 when it has none)
+   */
   minChars?: number;
-  /** one knob, 0-1: 0.5 = calibrated, higher = more suggestions, lower = fewer (the settings above still win) */
+  /**
+   * One knob, 0-1: 0.5 = calibrated, higher = more suggestions (lower cutoffs, shorter suggestions allowed), lower
+   * = fewer. The settings above still win over it.
+   *
+   * @defaultValue `0.5`
+   */
   eagerness?: number;
 }
 
@@ -220,14 +261,50 @@ export function load(lang: string, opts: ModelOptions): Promise<Glide> {
   return withGlide(lang, opts, g => g);
 }
 
-/** The calibrated settings `suggest` uses for `lang` (glide_cutoff, bigram_cutoff, min_chars, ...). */
+/**
+ * The calibrated settings {@link suggest} uses for `lang`. Loads the model if needed.
+ *
+ * @param lang - the language label, e.g. `"swh_Latn"`
+ * @param opts - {@link ModelOptions}: which model's settings to read
+ * @returns the settings object from the model's calibration file, e.g. `{ glide_cutoff, bigram_cutoff, min_chars,
+ *   ... }`. A cutoff of `null` means that source is off for the language.
+ *
+ * @throws
+ * - {@link YellowMistError} when `lang` is not supported, or when the `region` model does not cover it or does
+ *   not exist.
+ * - `Error` when a model file cannot be downloaded.
+ *
+ * @category Next-word suggestions
+ */
 export async function suggestSettings(lang: string, opts: ModelOptions = {}): Promise<Record<string, any>> {
   return withGlide(lang, opts, g => g.settings(lang));
 }
 
-/** What to suggest after `text` (typed so far, cursor at the end) in language `lang`. text is "" when nothing is
- * confident enough to show. Each setting can be overridden in `opts`. Runs the network several times; for live
- * typing, call it from a Web Worker. */
+/**
+ * What to suggest after `text`: the end of the word being typed, or the next word or phrase (YellowMIST Glide).
+ * Glide suggests while its confidence stays above the language's cutoff; when it has nothing confident to say, a
+ * word-list bigram fallback may.
+ *
+ * Runs the network several times; for live typing, call it from a Web Worker.
+ *
+ * @param text - what was typed so far, with the cursor at the end
+ * @param lang - its language, e.g. `"swh_Latn"` (see `languages("glide")`)
+ * @param opts - {@link SuggestOptions}; each calibrated setting can be overridden
+ * @returns a {@link Suggestion}; its `text` is `""` when nothing is confident enough to show
+ *
+ * @throws
+ * - {@link YellowMistError} when `lang` is not supported, when the `region` model does not cover it or does
+ *   not exist, or when `eagerness` is outside 0-1.
+ * - `Error` when a model file cannot be downloaded.
+ *
+ * @example
+ * ```js
+ * const s = await ym.suggest("Nitakupigia simu bada", "swh_Latn");
+ * if (s.text) showGhostText(s.text);
+ * ```
+ *
+ * @category Next-word suggestions
+ */
 export async function suggest(text: string, lang: string, opts: SuggestOptions = {}): Promise<Suggestion> {
   return withGlide(lang, opts, async (g) => {
     let s = g.settings(lang);

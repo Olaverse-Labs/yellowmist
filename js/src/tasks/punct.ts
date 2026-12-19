@@ -6,8 +6,6 @@ import { DROP, P_DEFAULT, cps, nfc, piecesAtSpaces, punctMap, squash } from "../
 
 const CLASSES = ["none", "period", "comma", "question", "exclaim"];
 
-/** Put back punctuation and capitals, in the language's own marks. `lang` is a FLORES-style label such as
- * "yor_Latn" or "hin_Deva". Existing punctuation is removed first, so the output is the model's own. */
 /** Each word comes out lowercase, Capitalised or ALL CAPS, never "HELLo" (per-character predictions can disagree
  * inside a word). ALL CAPS needs every letter predicted upper; otherwise the first letter decides. */
 export function wordCase(p: string[], up: boolean[]): boolean[] {
@@ -28,6 +26,30 @@ export function wordCase(p: string[], up: boolean[]): boolean[] {
   return out;
 }
 
+/**
+ * Put back punctuation and capitals, in the language's own marks (। for Hindi, ። for Amharic, ، and ؟ for Arabic
+ * script). Sentence-end, comma, question and exclamation marks are restored.
+ *
+ * The text is NFC-normalised, its existing punctuation is removed and it is lowercased first, so the output is the
+ * model's own. Runs of whitespace become one space. Languages written without capitals get punctuation only.
+ *
+ * @param text - the text, with or without punctuation
+ * @param lang - its language, a FLORES-style label such as `"yor_Latn"` or `"hin_Deva"` (see `languages("punct")`)
+ * @param opts - {@link ModelOptions}: `precision`, `model`, `revision`, `region`
+ * @returns the text with punctuation and capitals; `""` when the text has no words
+ *
+ * @throws
+ * - {@link YellowMistError} when no built-in model supports `lang` (the message suggests close labels), or
+ *   when the `region` model does not cover it or does not exist.
+ * - `Error` when a model file cannot be downloaded, or when your own `model` has no tag for `lang`.
+ *
+ * @example
+ * ```js
+ * await ym.punct("e kaaro bawo ni", "yor_Latn");
+ * ```
+ *
+ * @category Punctuation
+ */
 export async function punct(text: string, lang: string, opts: ModelOptions = {}): Promise<string> {
   return withModel("punct", pick("punct", lang, opts.model, opts.revision, opts.region), opts.precision ?? "auto", async (m) => {
     if (!m.extra.punct) m.extra.punct = await fetchJson(m.ref, "punct.json");

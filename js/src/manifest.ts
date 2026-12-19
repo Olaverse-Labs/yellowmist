@@ -3,7 +3,23 @@
 import builtin from "./manifest_data.js";
 import { SCRIPT_REGION, mainScript } from "./text.js";
 
+/**
+ * The error YellowMIST throws for a wrong argument: an unsupported language, an unknown task or region, a region
+ * whose model does not cover the language, a setting out of range, or a translation pair with no model. The
+ * message says what was wrong and, where it can, what to use instead (e.g. close language labels).
+ *
+ * Failed downloads are plain `Error`s, not this class.
+ *
+ * @example
+ * ```js
+ * try { await ym.punct(text, lang); }
+ * catch (e) { if (e instanceof ym.YellowMistError) showUnsupported(e.message); else throw e; }
+ * ```
+ *
+ * @category Errors
+ */
 export class YellowMistError extends Error {
+  /** @param message - what was wrong */
   constructor(message: string) { super(message); this.name = "YellowMistError"; }
 }
 
@@ -31,7 +47,21 @@ export function ref(t: string, region: string): ModelRef {
   return { task: t, region, repo: m.repo, revision: m.revision, languages: m.languages, stability: x.stability ?? "stable", subfolder: m.subfolder };
 }
 
-/** Every language label a task supports, e.g. languages("punct"). */
+/**
+ * Every language label a task supports, sorted.
+ *
+ * @param t - the task: `"punct"`, `"switch"`, `"segment"`, `"glide"` (next-word suggestions) or `"mend"`
+ *   (autocorrect). Translation pairs are listed by {@link translatePairs} instead.
+ * @returns FLORES-style labels, e.g. `["afr_Latn", "amh_Ethi", ...]`
+ * @throws {@link YellowMistError} when the task is unknown.
+ *
+ * @example
+ * ```js
+ * ym.languages("punct").includes("yor_Latn");   // true
+ * ```
+ *
+ * @category Models and memory
+ */
 export function languages(t: string): string[] { return Object.keys(task(t).home).sort(); }
 
 function suggest(t: string, lang: string): string {
@@ -45,10 +75,26 @@ const preferred = new Map<string, string>();       // "task\u0000lang" -> region
 const key = (t: string, lang: string) => `${t}\u0000${lang}`;
 
 /**
- * Serve `lang` from `region` from now on, instead of its default region (e.g. prefer("eng_Latn", "WA")).
- * `task`: only this task; default every task with a `region` model that covers `lang`. `region` null goes back
- * to the default. Returns the tasks it applies to. A language served from another region uses that model's
- * settings for it, or the model's defaults where it has none.
+ * Serve `lang` from `region` from now on, instead of its default region. A language served from another region
+ * uses that model's settings for it, or the model's defaults where it has none. A `region` option on a single
+ * call still wins.
+ *
+ * @param lang - the language label, e.g. `"eng_Latn"`
+ * @param region - the region code, e.g. `"WA"`; `null` goes back to the default region
+ * @param opts - optional settings
+ * @param opts.task - only this task. Default: every task whose `region` model covers `lang`.
+ * @returns the tasks the choice applies to (with `region` `null`: the tasks it was cleared for)
+ *
+ * @throws {@link YellowMistError} when no model for `region` covers `lang`; with `opts.task`, also when the task
+ *   or the region is unknown.
+ *
+ * @example
+ * ```js
+ * ym.prefer("eng_Latn", "WA");          // English from the WA models, for every task that has one
+ * ym.prefer("eng_Latn", null);          // back to the default
+ * ```
+ *
+ * @category Models and memory
  */
 export function prefer(lang: string, region: string | null, opts: { task?: string } = {}): string[] {
   const names = opts.task ? [opts.task] : Object.keys(current.tasks ?? {});
@@ -66,7 +112,13 @@ export function prefer(lang: string, region: string | null, opts: { task?: strin
   return done;
 }
 
-/** The choices made with prefer(): {task: {lang: region}}. */
+/**
+ * The choices made with {@link prefer}.
+ *
+ * @returns `{ task: { lang: region } }`, e.g. `{ punct: { eng_Latn: "WA" } }`
+ *
+ * @category Models and memory
+ */
 export function preferences(): Record<string, Record<string, string>> {
   const out: Record<string, Record<string, string>> = {};
   for (const [k, r] of preferred) { const [t, l] = k.split("\u0000"); (out[t] ??= {})[l] = r; }

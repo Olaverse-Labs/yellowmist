@@ -1,0 +1,19 @@
+/* YellowMIST editor styles: import "yellowmist-lexical/style.css" or copy these. */
+/* Ghost text and underlines are drawn in .ym-layer, an overlay outside the editor, so they never enter the
+   editor state. The underline spans hold transparent copies of the words; only the wavy line shows. */
+.ym-layer { pointer-events: none; }
+.ym-ghost { color: #8a8577; opacity: 0.75; pointer-events: none; user-select: none; }
+.ym-mend { text-decoration: underline wavy #d4543a; text-decoration-skip-ink: none; text-underline-offset: 3px; cursor: help; }
+.ym-layer .ym-mend { color: transparent; user-select: none; }
+@media (prefers-color-scheme: dark) {
+  .ym-ghost { color: #a39d8e; }
+  .ym-mend { text-decoration-color: #ff8a6e; }
+}
+.ym-mend.ym-spelling { text-decoration-color: #d4543a; }
+.ym-mend.ym-context { text-decoration-color: #8a4fd1; }
+.ym-mend.ym-accents { text-decoration-color: #2e9a63; text-decoration-style: dotted; }
+@media (prefers-color-scheme: dark) {
+  .ym-mend.ym-spelling { text-decoration-color: #ff8a6e; }
+  .ym-mend.ym-context { text-decoration-color: #b993ff; }
+  .ym-mend.ym-accents { text-decoration-color: #5fd39a; }
+}

@@ -21,8 +21,12 @@ import json
 import random
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
+
+if TYPE_CHECKING:
+    import torch
 
 from ..text import P_ALL, nfc
 
@@ -44,7 +48,16 @@ def _device(device=None):
 # --- the encoder ------------------------------------------------------------------------------------
 
 class Encoder:
-    """A YellowMIST character encoder (Dew hybrid, 15M parameters) with its vocabulary."""
+    """A YellowMIST character encoder (Dew hybrid, 15M parameters) with its vocabulary.
+
+    Make one with `Encoder.load`. Needs `pip install "yellowmist[train]"`.
+
+    Attributes:
+        model: The PyTorch model (`dew.DewForMaskedLM`).
+        vocab: Every token: special tokens, language tags (`<|lang:xxx_Xxxx|>`) and characters.
+        labels: The language labels it knows.
+        source: Where it was loaded from.
+    """
 
     def __init__(self, model, vocab: list[str], labels: list[str], source: str):
         self.model, self.vocab, self.labels, self.source = model, vocab, labels, source
@@ -52,8 +65,21 @@ class Encoder:
 
     @classmethod
     def load(cls, region_or_path: str, revision: str | None = None) -> "Encoder":
-        """A region code ("WA", "EU", ...), a Hub repo id, a folder inside a Hub repo ("org/repo/WA", as in the
-        one-repo releases), or a local folder (config.json, model.safetensors, vocab.json)."""
+        """Load an encoder.
+
+        Args:
+            region_or_path: A region code (`"WA"`, `"EU"`, ...: `olaverse/YellowMIST-Encoder-15M-<region>`), a Hub
+                repo id, a folder inside a Hub repo (`"org/repo/WA"`, as in the one-repo releases), or a local
+                folder with config.json, model.safetensors and vocab.json.
+            revision: Hub revision. Default: the repo's default branch.
+
+        Returns:
+            The encoder, on the CPU.
+
+        Raises:
+            ImportError: The `train` extra is not installed.
+            OSError: The Hub repo or a file in it cannot be found or downloaded.
+        """
         from dew import DewForMaskedLM
         p = Path(region_or_path)
         if not p.is_dir():
@@ -69,17 +95,33 @@ class Encoder:
         return cls(model, list(v["vocab"]), list(v["labels"]), str(region_or_path))
 
     def tag(self, lang: str) -> int:
+        """The vocabulary id of `lang`'s language tag.
+
+        Raises:
+            ValueError: The encoder does not know `lang` (add it with `add_languages`).
+        """
         t = f"<|lang:{lang}|>"
         if t not in self.ids:
             raise ValueError(f"{lang} is not in this encoder; add it with enc.add_languages({{'{lang}': texts}})")
         return self.ids[t]
 
     def encode(self, text: str) -> list[int]:
+        """Character ids for `text`; characters not in the vocabulary become `<unk>`."""
         return [self.ids.get(c, UNK) for c in text]
 
     def add_languages(self, texts: dict[str, list[str]], min_char_count: int = 20) -> list[str]:
-        """Add language tags (and characters seen at least `min_char_count` times) for new languages; the new
-        embeddings start from the mean of the existing ones. Returns the characters added."""
+        """Add language tags, and characters seen often enough, for languages the encoder has not seen.
+
+        The new embeddings start from the mean of the existing ones. Train afterwards (e.g.
+        `continue_pretraining`) so they learn something.
+
+        Args:
+            texts: `{language label: [paragraphs]}`. Labels the encoder knows already get no new tag.
+            min_char_count: A new character is added when it appears at least this many times.
+
+        Returns:
+            The characters added, sorted. `[]` when nothing was added.
+        """
         new_tags = [f"<|lang:{l}|>" for l in texts if f"<|lang:{l}|>" not in self.ids]
         counts: dict[str, int] = {}
         for ts in texts.values():
@@ -102,6 +144,13 @@ class Encoder:
         return new_chars
 
     def save(self, out: str | Path) -> Path:
+        """Save the encoder (PyTorch weights, config.json, vocab.json) to a folder; `Encoder.load` reads it back.
+
+        This is not a runtime model: fine-tune a task and save that (`TaskModel.save`) to use it with `register`.
+
+        Returns:
+            The folder.
+        """
         out = Path(out)
         out.mkdir(parents=True, exist_ok=True)
         self.model.save_pretrained(out)
@@ -124,9 +173,31 @@ def _mask(x, rate: float, first_char: int, V: int):
 
 
 def continue_pretraining(enc: Encoder, texts: dict[str, list[str]], steps: int = 2000, batch: int = 32, ctx: int = 512,
-                         lr: float = 2e-4, mask_rate: float = 0.15, device=None, log_every: int = 100, seed: int = 0) -> list[float]:
-    """Keep pretraining the encoder (masked characters) on your text: {language label: [paragraphs]}.
-    Returns the loss every `log_every` steps."""
+                         lr: float = 2e-4, mask_rate: float = 0.15, device: str | None = None, log_every: int = 100, seed: int = 0) -> list[float]:
+    """Keep pretraining the encoder on your text (masked characters, 3-character spans).
+
+    Trains `enc` in place, on a GPU when there is one, and prints the loss as it goes.
+
+    Args:
+        enc: The encoder, from `Encoder.load`.
+        texts: `{language label: [paragraphs]}`. Every label must be known to `enc` (see `Encoder.add_languages`).
+        steps: Training steps.
+        batch: Sequences per step.
+        ctx: Characters per sequence.
+        lr: Peak learning rate (warm-up, then linear decay to a tenth).
+        mask_rate: Share of characters masked.
+        device: A device name such as `"cuda"` or `"cpu"` (a `torch.device` works too). Default: `"cuda"` when
+            available, else `"cpu"`.
+        log_every: Record (and print) the loss every this many steps.
+        seed: Random seed for the batches.
+
+    Returns:
+        The loss at step 1 and every `log_every` steps.
+
+    Raises:
+        ValueError: A label in `texts` is not in the encoder, or there is not enough text (more than `ctx`
+            characters are needed; a few thousand at least).
+    """
     torch = _torch()
     dev = _device(device)
     rng = np.random.default_rng(seed)
@@ -170,7 +241,17 @@ def continue_pretraining(enc: Encoder, texts: dict[str, list[str]], steps: int =
 
 @dataclass
 class TaskModel:
-    """An encoder + head(s) fine-tuned for a task, ready to save in the yellowmist runtime format."""
+    """An encoder and its head(s) fine-tuned for a task, ready to save in the yellowmist runtime format.
+
+    Returned by `finetune_switch` and `finetune_punct`.
+
+    Attributes:
+        task: `"Switch"` or `"Punct"`.
+        enc: The fine-tuned encoder.
+        heads: The output heads (a `torch.nn.ModuleDict`).
+        classes: The output classes: the language labels plus `"other"` (Switch), or the punctuation classes.
+        extra: For Punct, what goes into punct.json (classes, the marks each language uses, cased languages).
+    """
     task: str                   # "Switch" or "Punct"
     enc: Encoder
     heads: object               # torch.nn.ModuleDict
@@ -178,8 +259,21 @@ class TaskModel:
     extra: dict = field(default_factory=dict)
 
     def save(self, out: str | Path, length: int = 256, check: bool = True) -> Path:
-        """Write config.json, vocab.json, the PyTorch weights and the ONNX export (+ onnx.json with a parity check).
-        The folder works with ym.register(task, folder) and can be pushed to the Hub as a model repo."""
+        """Write the model in the format the yellowmist runtime loads.
+
+        The folder gets config.json, vocab.json, the PyTorch weights (switch.pt or punct.pt, plus punct.json for
+        Punct), model.onnx, model.int8.onnx and onnx.json. It works with `ym.register(task, folder)` and
+        `model=folder`, and can be pushed to the Hub with `push_to_hub`.
+
+        Args:
+            out: The folder. Created if missing; files in it are overwritten.
+            length: The fixed sequence length of the ONNX model, in characters.
+            check: Compare the int8 ONNX model with PyTorch on random inputs. When fewer than 98% of the
+                predictions agree, onnx.json recommends the fp32 file instead.
+
+        Returns:
+            The folder.
+        """
         torch = _torch()
         out = Path(out)
         out.mkdir(parents=True, exist_ok=True)
@@ -196,8 +290,25 @@ class TaskModel:
         return out
 
 
-def export_onnx(enc, heads, out: Path, task: str, classes: list[str], length: int = 256, check: bool = True, encoder: Encoder | None = None) -> dict:
-    """ONNX export in the yellowmist runtime format: ids int64 [b, L] + mask float32 [b, L] -> head outputs."""
+def export_onnx(enc: torch.nn.Module, heads: torch.nn.ModuleDict, out: Path, task: str, classes: list[str], length: int = 256, check: bool = True, encoder: Encoder | None = None) -> dict:
+    """ONNX export in the yellowmist runtime format: ids int64 [b, L] + mask float32 [b, L] -> head outputs.
+
+    Most people call `TaskModel.save`, which calls this. Writes model.onnx, model.int8.onnx (weight-only int8)
+    and onnx.json to `out`.
+
+    Args:
+        enc: The encoder's inner torch module.
+        heads: The heads, a `torch.nn.ModuleDict`.
+        out: The folder (must exist).
+        task: `"Switch"`, `"Segment"` or `"Punct"`.
+        classes: The output classes (stored in onnx.json for Switch).
+        length: The fixed sequence length.
+        check: Run the int8 parity check (see `TaskModel.save`).
+        encoder: The `Encoder`, for its vocabulary size in the check.
+
+    Returns:
+        The contents of onnx.json.
+    """
     import os
     os.environ["DEW_NO_FLA"] = "1"
     torch = _torch()
@@ -294,10 +405,33 @@ def _pad(rows, L):
 
 
 def finetune_switch(enc: Encoder, texts: dict[str, list[str]], steps: int = 3000, batch: int = 32, ctx: int = 256,
-                    lr: float = 3e-4, mono: float = 0.3, ins: float = 0.5, device=None, seed: int = 0) -> TaskModel:
-    """Fine-tune a code-switching detector for the languages in `texts` ({label: [paragraphs]}, at least two).
-    Mixed examples are spliced from the paragraphs: alternating runs, or main-language text with 1-2 inserted
-    words of the other language (the commonest real pattern); 30% stay monolingual."""
+                    lr: float = 3e-4, mono: float = 0.3, ins: float = 0.5, device: str | None = None, seed: int = 0) -> TaskModel:
+    """Fine-tune a code-switching detector (Switch) for the languages in `texts`.
+
+    Mixed examples are spliced from the paragraphs: alternating runs, or main-language text with single inserted
+    words of the other language (the commonest real pattern). Words with no letters are labelled `"other"`. Trains
+    `enc` in place, on a GPU when there is one.
+
+    Args:
+        enc: The encoder, from `Encoder.load`.
+        texts: `{language label: [paragraphs]}`, at least two languages. Only paragraphs of 4 words or more are
+            used, and each language needs at least one.
+        steps: Training steps.
+        batch: Examples per step.
+        ctx: Characters per example.
+        lr: Peak learning rate.
+        mono: Share of examples that stay in one language.
+        ins: Among mixed examples, the share with inserted words rather than alternating runs.
+        device: A device name such as `"cuda"` or `"cpu"` (a `torch.device` works too). Default: `"cuda"` when
+            available, else `"cpu"`.
+        seed: Random seed for the examples.
+
+    Returns:
+        A `TaskModel` with classes = the labels in `texts` plus `"other"`. Save it with `.save(folder)`.
+
+    Raises:
+        ValueError: `texts` has fewer than two languages.
+    """
     torch = _torch()
     langs = list(texts)
     if len(langs) < 2:
@@ -359,8 +493,31 @@ PCLASSES = ["none", "period", "comma", "question", "exclaim"]
 
 
 def finetune_punct(enc: Encoder, texts: dict[str, list[str]], steps: int = 6000, batch: int = 64, ctx: int = 256,
-                   lr: float = 3e-4, device=None, seed: int = 0) -> TaskModel:
-    """Fine-tune punctuation + capitals restoration on your text ({label: [paragraphs with normal punctuation]})."""
+                   lr: float = 3e-4, device: str | None = None, seed: int = 0) -> TaskModel:
+    """Fine-tune punctuation and capitals (Punct) on your text.
+
+    Examples are your paragraphs with punctuation removed and letters lowercased; the model learns to put them
+    back. Each language keeps the marks it uses most (e.g. "؟" for Arabic). Capitals are learnt for Latin,
+    Cyrillic, Greek and Armenian scripts. Trains `enc` in place, on a GPU when there is one.
+
+    Args:
+        enc: The encoder, from `Encoder.load`. Every label in `texts` must be known to it.
+        texts: `{language label: [paragraphs with normal punctuation]}`.
+        steps: Training steps.
+        batch: Examples per step.
+        ctx: Characters per example.
+        lr: Peak learning rate.
+        device: A device name such as `"cuda"` or `"cpu"` (a `torch.device` works too). Default: `"cuda"` when
+            available, else `"cpu"`.
+        seed: Random seed for the batches.
+
+    Returns:
+        A `TaskModel`. Save it with `.save(folder)`.
+
+    Raises:
+        ValueError: No usable text (pieces need 20+ characters and some punctuation), or a label is not in the
+            encoder.
+    """
     torch = _torch()
     rng = random.Random(seed)
     cased_scripts = {"Latn", "Cyrl", "Grek", "Armn"}
@@ -405,7 +562,18 @@ def finetune_punct(enc: Encoder, texts: dict[str, list[str]], steps: int = 6000,
 
 
 def push_to_hub(folder: str | Path, repo_id: str, private: bool = True) -> str:
-    """Upload a saved model folder as a Hub model repo (private by default)."""
+    """Upload a saved model folder as a Hub model repo.
+
+    Creates the repo if needed. Needs a Hub token (`huggingface-cli login` or `HF_TOKEN`).
+
+    Args:
+        folder: The folder written by `TaskModel.save`.
+        repo_id: `"you/your-model"`.
+        private: Create the repo as private. An existing repo keeps its visibility.
+
+    Returns:
+        The repo's URL.
+    """
     from huggingface_hub import HfApi
     api = HfApi()
     api.create_repo(repo_id, private=private, exist_ok=True)

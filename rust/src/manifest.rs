@@ -80,7 +80,8 @@ pub fn translate_pairs(include_opt_in: bool) -> Vec<String> {
     state().lock().unwrap().translate.iter().filter(|(_, e)| include_opt_in || !e.opt_in).map(|(k, _)| k.clone()).collect()
 }
 
-/// The model sizes built in for a pair: ["standard", "mini"], ["standard"] or ["mini"].
+/// The model sizes built in for a pair: ["standard", "mini"], ["standard"] or ["mini"]; empty when the pair has no
+/// model of its own (it may still translate through English).
 pub fn translate_sizes(from: &str, to: &str) -> Vec<String> {
     let m = state().lock().unwrap();
     match m.translate.get(&format!("{from}>{to}")) {
@@ -115,12 +116,19 @@ pub(crate) fn translate_ref(key: &str, size: &str) -> Result<ModelRef> {
 /// One model: the repo, its pinned revision, and the folder inside the repo ("" = the repo root).
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ModelRef {
+    /// the task it serves
     pub task: String,
+    /// the region code ("WA", ...), "CUSTOM" for your own model, or the pair ("eng_Latn>fra_Latn") for translation
     pub region: String,
+    /// the Hub repo id, or a local folder
     pub repo: String,
+    /// the pinned revision
     pub revision: String,
+    /// the model's folder inside the repo ("" = the repo root)
     pub subfolder: String,
+    /// the languages it serves
     pub languages: Vec<String>,
+    /// "stable", or "custom" for your own model
     pub stability: String,
 }
 
@@ -172,7 +180,12 @@ pub fn model_ref(t: &str, region: &str) -> Result<ModelRef> {
     })
 }
 
-/// Every language label a task supports, e.g. `languages("punct")` -> ["afr_Latn", "amh_Ethi", ...].
+/// Every language label a task supports, sorted, e.g. `languages("punct")` -> ["afr_Latn", "amh_Ethi", ...]. Tasks:
+/// "punct", "switch", "segment", "glide" (for [`crate::suggest`]) and "mend".
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when the task is unknown.
 pub fn languages(t: &str) -> Result<Vec<String>> {
     let m = state().lock().unwrap();
     Ok(task(&m, t)?.home.keys().cloned().collect())
@@ -204,7 +217,12 @@ fn home(t: &str, lang: &str) -> Option<String> {
 
 /// Serve `lang` from `region` from now on, instead of its default region (e.g. `prefer("eng_Latn", Some("WA"), None)`).
 /// `task`: only this task; default every task with a `region` model that covers `lang`. `region: None` goes back to
-/// the default. Returns the tasks it applies to.
+/// the default. Returns the tasks it applies to. The choice lasts for this process.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when `only_task` is unknown, its `region` model does not exist or does not cover
+/// `lang`, or (with no task) no model for `region` covers `lang`.
 pub fn prefer(lang: &str, region: Option<&str>, only_task: Option<&str>) -> Result<Vec<String>> {
     let names: Vec<String> = match only_task {
         Some(t) => vec![t.to_string()],

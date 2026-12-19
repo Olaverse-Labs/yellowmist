@@ -40,10 +40,34 @@ def _word_case(p: str, up: list[bool]) -> list[bool]:
 
 
 def punct(text: str, lang: str, precision: str = "auto", model: str | None = None, revision: str = "main", *, region: str | None = None) -> str:
-    """Put back punctuation and capitals. `lang` is a FLORES-style label such as "yor_Latn" or "hin_Deva".
-    Existing punctuation is removed first, so the output is the model's own.
-    model: use your own model for this call (a Hub repo id or a local folder, e.g. one made with yellowmist.train).
-    region: a region code (e.g. "WA") to use instead of the language's default region (see yellowmist.prefer)."""
+    """Put back punctuation and capitals.
+
+    Existing punctuation is removed and the text is lowercased first, so the output is the model's own. Runs of
+    spaces become one space. Capitals are only added for languages whose script has them.
+
+    Args:
+        text: The text, with or without punctuation.
+        lang: A FLORES-style label such as `"yor_Latn"` or `"hin_Deva"`. See `languages("punct")`.
+        precision: `"auto"` (the model's recommended file), `"int8"` or `"fp32"`.
+        model: Your own model for this call: a Hub repo id or a local folder (e.g. one made with
+            `yellowmist.train`). Default: the built-in model for `lang`.
+        revision: Hub revision (branch, tag or commit) of `model`.
+        region: A region code (e.g. `"WA"`) whose model should serve this call instead of the language's default
+            region (see `prefer`).
+
+    Returns:
+        The text with punctuation and capitals, written in the language's own marks. `""` when nothing is left
+        after removing punctuation.
+
+    Raises:
+        YellowMistError: `lang` is not supported, or the `region` model does not cover it.
+        ValueError: `precision` is not `"auto"`, `"int8"` or `"fp32"`.
+
+    Example:
+        ```python
+        ym.punct("e kaaro bawo ni", "yor_Latn")
+        ```
+    """
     m = load(M.pick("punct", lang, model, revision, region), precision, "punct")
     pm = punct_map(lang)
     s = "".join(c for c in nfc(text) if c not in pm and c not in DROP).lower()

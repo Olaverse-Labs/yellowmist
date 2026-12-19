@@ -1,0 +1,54 @@
+name: Language feedback
+description: A model got something wrong in your language (suggestion, autocorrect, tone marks, punctuation, language of a word, word boundaries, translation).
+title: "[lang] "
+labels: ["language feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Reports from speakers are the best way to make the models better. One example per issue is fine; several are even better.
+  - type: input
+    id: lang
+    attributes:
+      label: Language label
+      description: FLORES-style label, e.g. yor_Latn, hin_Deva, swh_Latn. Not sure? Write the language name.
+    validations:
+      required: true
+  - type: dropdown
+    id: task
+    attributes:
+      label: Task
+      options:
+        - Autocorrect / tone marks (mend, check)
+        - Next-word suggestions (suggest)
+        - Punctuation and capitals (punct)
+        - Language of every word (switch)
+        - Word boundaries (segment)
+        - Translation (translate)
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: What you typed
+      description: The exact text, copied (not retyped), so accents and tone marks are kept.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What YellowMIST gave
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What a speaker would expect
+      description: And why, if it is not obvious (dialect, spelling convention, a name...).
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where you saw it
+      description: Library and version (e.g. Python 0.3.40), editor plugin, or the playground.

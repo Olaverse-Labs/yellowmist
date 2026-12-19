@@ -1,0 +1,21 @@
+name: Feature request
+description: A new task, option, language, editor or platform.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: The problem you're solving, in your app's terms.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How you'd like it to work
+      description: An example call or what the user would see.
+  - type: textarea
+    id: links
+    attributes:
+      label: Models or data
+      description: If you suggest a model or dataset, link it and its licence (it must allow commercial use).

@@ -1,0 +1,33 @@
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 42rem; padding: 0 1rem; }
+
+/* The textarea sits on top of a copy of its text (the backdrop). The copy is invisible except for the
+   underlines, so both layers must lay out text exactly the same way. */
+.editor { position: relative; }
+.editor textarea,
+.editor .backdrop {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.6rem;
+  border: 1px solid #999;
+  font: 16px/1.5 system-ui, sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.editor .backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: transparent;
+  border-color: transparent;
+  pointer-events: none;
+}
+.editor textarea { position: relative; background: transparent; resize: vertical; }
+
+.backdrop mark { color: transparent; background: none; text-decoration: underline wavy; text-decoration-skip-ink: none; }
+.backdrop mark.ym-spelling { text-decoration-color: #d33; }
+.backdrop mark.ym-context { text-decoration-color: #c80; }
+.backdrop mark.ym-accents { text-decoration-color: #36c; }
+
+.status { color: #555; }
+.fix small { color: #777; }

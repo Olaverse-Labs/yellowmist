@@ -26,6 +26,7 @@ pub enum Size {
     /// The standard model, or mini when that is the only one.
     #[default]
     Auto,
+    /// The standard model.
     Standard,
     /// Smaller and faster.
     Mini,
@@ -41,16 +42,19 @@ impl Size {
     }
 }
 
-/// Options for [`translate_with`].
+/// Options for [`translate_with`]. The default reads `YELLOWMIST_ALLOW_OPT_IN` for `allow_opt_in`.
 #[derive(Debug, Clone)]
 pub struct TranslateOptions {
     /// `Some(true)` always restores punctuation first, `Some(false)` never, `None` ("auto") only when the text has
     /// no sentence marks.
     pub punct: Option<bool>,
+    /// Which ONNX files to run (default: the model's recommended ones).
     pub precision: Precision,
+    /// Which built-in model size to use. Through English, a leg without that size uses `Size::Auto`.
     pub size: Size,
     /// Your own model: a Hub repo id or a local folder with a translate.json (e.g. from `yellowmist export-translate`).
     pub model: Option<String>,
+    /// Hub revision of `model`; default "main".
     pub revision: Option<String>,
     /// With no model for the pair, translate through English (default true).
     pub pivot: bool,
@@ -388,7 +392,14 @@ pub fn needs_punct(s: &str) -> bool {
     !s.chars().any(|c| ENDS.contains(&c)) && s.split(' ').count() >= 3
 }
 
-/// Translate `text` from `from` to `to` (FLORES-style labels, e.g. "eng_Latn" -> "fra_Latn").
+/// Translate `text` from `from` to `to` (FLORES-style labels, e.g. "eng_Latn" -> "fra_Latn"). With no model for
+/// the pair it goes through English. Text with no sentence marks gets its punctuation back first. Returns "" for
+/// blank text.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when there is no model for the pair (and no route through English), or the model or a leg
+/// through English is opt-in and `allow_opt_in` is off; download or ONNX Runtime errors.
 pub fn translate(text: &str, from: &str, to: &str) -> Result<String> {
     translate_with(text, from, to, &TranslateOptions::default())
 }
@@ -428,7 +439,13 @@ fn route(from: &str, to: &str, o: &TranslateOptions) -> Result<Vec<ModelRef>> {
                  if o.pivot { "" } else { " (pivot through English is off)" }))
 }
 
-/// Translate with options: size, your own model, pivot through English, opt-in models, punctuation first.
+/// Translate with options: size, your own model, pivot through English, opt-in models, punctuation first (see
+/// [`TranslateOptions`]). With `model` set, `size`, `pivot` and `allow_opt_in` do not apply.
+///
+/// # Errors
+///
+/// As [`translate`], and [`crate::Error::YellowMist`] when the pair has no model of the `size` asked for, the precision's
+/// files are missing, or a model with several targets does not translate into `to`.
 pub fn translate_with(text: &str, from: &str, to: &str, o: &TranslateOptions) -> Result<String> {
     let refs = match &o.model {
         Some(m) => vec![custom_ref("translate", m, o.revision.as_deref().unwrap_or("main"))],

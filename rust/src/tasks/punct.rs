@@ -51,11 +51,22 @@ fn word_case(p: &[char], up: &[bool]) -> Vec<bool> {
 }
 
 /// Put back punctuation and capitals. `lang` is a FLORES-style label such as "yor_Latn" or "hin_Deva".
-/// Existing punctuation is removed first, so the output is the model's own.
+/// Existing punctuation is removed and the text lowercased first, so the output is the model's own. Returns the
+/// text with punctuation and capitals in the language's own marks, or "" when nothing is left.
+///
+/// # Errors
+///
+/// [`crate::Error::YellowMist`] when `lang` is not supported or the `region` model does not cover it;
+/// [`crate::Error::Download`], [`crate::Error::Onnx`] or [`crate::Error::Io`] when the model cannot be fetched or run.
 pub fn punct(text: &str, lang: &str) -> Result<String> {
     punct_with(text, lang, &Options::default())
 }
 
+/// [`punct`] with options: `precision`, `region`, your own `model` and its `revision`.
+///
+/// # Errors
+///
+/// As [`punct`].
 pub fn punct_with(text: &str, lang: &str, o: &Options) -> Result<String> {
     let m = load(&pick("punct", lang, o.model.as_deref(), &o.revision(), o.region.as_deref())?, o.precision, "punct")?;
     let s: String = nfc(text).chars().filter(|c| punct_class(*c, lang).is_none() && !DROP.contains(c)).collect();

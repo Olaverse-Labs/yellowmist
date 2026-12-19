@@ -15,9 +15,12 @@ use crate::manifest::ModelRef;
 /// Which ONNX file to run: the folder's recommended one, int8 (smaller) or fp32.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum Precision {
+    /// The file the model recommends (usually int8).
     #[default]
     Auto,
+    /// The int8 file: smaller.
     Int8,
+    /// The fp32 file.
     Fp32,
 }
 

@@ -1,0 +1,61 @@
+{
+  "name": "yellowmist-ckeditor5",
+  "version": "0.3.0",
+  "description": "YellowMIST for CKEditor 5: next-word ghost text, autocorrect underlines, punctuation restore and translation in 100+ languages, on-device.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./style.css"
+  },
+  "files": [
+    "dist",
+    "style.css",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "docs": "typedoc --options typedoc.json",
+    "test:e2e": "npm run build && node test/e2e.mjs"
+  },
+  "keywords": [
+    "ckeditor5",
+    "ckeditor",
+    "autocomplete",
+    "autocorrect",
+    "spellcheck",
+    "translation",
+    "multilingual",
+    "on-device"
+  ],
+  "license": "Apache-2.0",
+  "author": "Olaverse",
+  "peerDependencies": {
+    "ckeditor5": ">=43.0.0"
+  },
+  "dependencies": {
+    "yellowmist": "file:../../js"
+  },
+  "devDependencies": {
+    "ckeditor5": "^49.3.1",
+    "esbuild": "^0.24.0",
+    "onnxruntime-web": "^1.31.1",
+    "playwright": "^1.56.0",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Olaverse-Labs/yellowmist.git",
+    "directory": "plugins/ckeditor5"
+  },
+  "homepage": "https://olaverse-labs.github.io/yellowmist/editor-plugins/",
+  "bugs": {
+    "url": "https://github.com/Olaverse-Labs/yellowmist/issues"
+  }
+}

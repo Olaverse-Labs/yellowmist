@@ -15,6 +15,14 @@ ym.punct("आज मौसम बहुत अच्छा है क्या �
 await ym.punct("sannu da zuwa yaya aiki", "hau_Latn");
 ```
 
+```rust
+let s = yellowmist::punct("sannu da zuwa yaya aiki", "hau_Latn")?;
+```
+
+```bash
+yellowmist punct "sannu da zuwa yaya aiki" --lang hau_Latn
+```
+
 - Any punctuation already in the text is removed first, so the output is the model's own.
 - Capitals are restored only for scripts that have them (Latin, Cyrillic, Greek, Armenian).
 - Long text is cut into pieces of about 256 characters at spaces.

@@ -2,6 +2,23 @@
 
 Every change to the main branch is released as `0.3.N` on PyPI, npm and crates.io (`0.2.N` before 0.3.0, `0.1.N` before 0.2.0).
 
+## Unreleased
+
+- **Editor plugin:** `translateSelection({ to })` in `yellowmist-tiptap` (TipTap command and ProseMirror function)
+  replaces the selection or the current paragraph with its translation.
+- **New editor plugins:** `yellowmist-lexical` (Lexical and `@lexical/react`), `yellowmist-quill` (Quill 2),
+  `yellowmist-ckeditor5` (CKEditor 5) and `yellowmist-tinymce` (TinyMCE 7), with the same features and settings as
+  the TipTap plugin: ghost text, autocorrect underlines, punctuation restore and translation
+  ([Editor plugins](editor-plugins.md)).
+- `yellowmist-tiptap`: `acceptFix` and `ignoreFix` no longer fail when autocorrect is off; `ignoreFix` errors go to
+  `onError`.
+- **Docs:** a full API reference for Python, JavaScript, Rust and every editor plugin, generated from the code;
+  guides (Web Worker, bundlers, React Native, offline deployment, phones and small devices); tutorials (autocorrect
+  in a React app, a translation server in Node); a troubleshooting page; JavaScript and Rust examples on every task
+  page; translation and the memory limit in the Rust and JavaScript pages.
+- [CONTRIBUTING.md](https://github.com/Olaverse-Labs/yellowmist/blob/main/CONTRIBUTING.md), issue forms (including
+  language feedback) and a pull request template.
+
 ## 0.3.0
 
 - **Translation:** `translate(text, src, tgt)` in Python, JavaScript and Rust, with Helsinki-NLP's

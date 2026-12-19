@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in a library or editor plugin doesn't work as documented.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - Python (yellowmist on PyPI)
+        - JavaScript (yellowmist on npm)
+        - Rust (yellowmist crate)
+        - yellowmist-tiptap
+        - yellowmist-lexical
+        - yellowmist-quill
+        - yellowmist-ckeditor5
+        - yellowmist-tinymce
+        - Docs
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: e.g. 0.3.40 (python -c "import yellowmist; print(yellowmist.__version__)", or npm ls yellowmist)
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Code to reproduce it
+      description: The smallest code that shows the problem.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Include the full error message.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Where it runs
+      description: OS, and Python / Node / browser / Rust version, bundler, editor version.

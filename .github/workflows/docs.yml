@@ -4,7 +4,10 @@ name: Deploy docs
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "notebooks/**", "mkdocs.yml", ".github/workflows/docs.yml"]
+    # the API reference is generated from the code: Python docstrings (mkdocstrings) and TSDoc (TypeDoc)
+    paths: ["docs/**", "notebooks/**", "mkdocs.yml", ".github/workflows/docs.yml", "python/yellowmist/**",
+            "js/src/**", "js/typedoc.json", "js/package.json", "plugins/*/src/**", "plugins/*/typedoc.json",
+            "plugins/*/package.json"]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +27,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install mkdocs-material mkdocs-jupyter
+      - run: pip install mkdocs-material mkdocs-jupyter "mkdocstrings[python]"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate the JavaScript API reference (TypeDoc, into docs/api/)
+        run: |
+          (cd js && npm ci && npm run build && npm run docs)
+          for dir in plugins/*/; do (cd "$dir" && npm ci && npm run docs) || exit 1; done
       - run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
