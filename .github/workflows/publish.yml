@@ -130,9 +130,11 @@ jobs:
         run: |
           # the plugins publish by trusted publishing (OIDC), which npm allows only once a package exists: a new
           # plugin's first release needs the NPM_TOKEN secret (then add the trusted publisher and delete the secret)
+          # one plugin failing does not stop the others; the step fails at the end if any did
+          failed=""
           for dir in plugins/*/; do
             name=$(node -p "require('./${dir}package.json').name")
-            (cd "$dir" && npm ci && npm run build && npm pkg set "dependencies.yellowmist=^$VERSION")   # the repo links ../../js
+            (cd "$dir" && npm ci && npm run build && npm pkg set "dependencies.yellowmist=^$VERSION") || { failed="$failed $name(build)"; continue; }   # the repo links ../../js
             if npm view "$name@$VERSION" version >/dev/null 2>&1; then echo "$name@$VERSION already published"; continue; fi
             if npm view "$name" name >/dev/null 2>&1; then
               npm config delete //registry.npmjs.org/:_authToken || true
@@ -141,8 +143,11 @@ jobs:
             else
               echo "::warning::$name is not on npm yet; add the NPM_TOKEN secret for its first release"; continue
             fi
-            (cd "$dir" && npm publish $PROVENANCE --access public $(bash ../../.github/scripts/npm_tag.sh "$name" "$VERSION"))
+            (cd "$dir" && npm publish $PROVENANCE --access public $(bash ../../.github/scripts/npm_tag.sh "$name" "$VERSION")) || {
+              echo "::error::$name@$VERSION was not published (a new package needs a token allowed to create packages, or a first publish by hand)"
+              failed="$failed $name"; }
           done
+          [ -z "$failed" ] || { echo "not published:$failed"; exit 1; }
 
   crates:
     needs: check
