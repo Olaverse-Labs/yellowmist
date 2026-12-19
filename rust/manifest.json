@@ -4676,5 +4676,3461 @@
     "zul_Latn": "ALL"
    }
   }
+ },
+ "translate": {
+  "afr_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "afr_Latn-eng_Latn/standard-opus-mt-af-en"
+   },
+   "opt_in": false
+  },
+  "als_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "als_Latn-eng_Latn/standard-opus-mt-sq-en"
+   },
+   "opt_in": false
+  },
+  "arb_Arab>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "arb_Arab-eng_Latn/mini-opus-mt_tiny_ara-eng",
+    "standard": "arb_Arab-eng_Latn/standard-opus-mt-ar-en"
+   },
+   "opt_in": false
+  },
+  "arb_Arab>pol_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "arb_Arab-pol_Latn/standard-opus-mt-ar-pl"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 18.9 on FLORES-200 (pass mark 35)"
+  },
+  "ase_Sgnw>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ase_Sgnw-eng_Latn/standard-opus-mt-ase-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "azj_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "azj_Latn-eng_Latn/standard-opus-mt-az-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 30.1 on FLORES-200 (pass mark 35)"
+  },
+  "azj_Latn>tur_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "azj_Latn-tur_Latn/standard-opus-mt-az-tr"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.6 on FLORES-200 (pass mark 35)"
+  },
+  "bcl_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "bcl_Latn-eng_Latn/standard-opus-mt-bcl-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "bel_Cyrl>spa_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "bel_Cyrl-spa_Latn/standard-opus-mt-be-es"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 22.6 on FLORES-200 (pass mark 35)"
+  },
+  "bem_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "bem_Latn-eng_Latn/standard-opus-mt-bem-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.6 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "ben_Beng>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ben_Beng-eng_Latn/standard-opus-mt-bn-en"
+   },
+   "opt_in": false
+  },
+  "bis_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "bis_Latn-eng_Latn/standard-opus-mt-bi-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "bul_Cyrl>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "bul_Cyrl-eng_Latn/standard-opus-mt-bg-en"
+   },
+   "opt_in": false
+  },
+  "bul_Cyrl>fra_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "bul_Cyrl-fra_Latn/standard-opus-mt-bg-fr"
+   },
+   "opt_in": false
+  },
+  "bzs_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "bzs_Latn-eng_Latn/standard-opus-mt-bzs-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "cat_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "cat_Latn-eng_Latn/mini-opus-mt_tiny_cat-eng",
+    "standard": "cat_Latn-eng_Latn/standard-opus-mt-ca-en"
+   },
+   "opt_in": false
+  },
+  "cat_Latn>por_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "cat_Latn-por_Latn/standard-opus-mt-ca-pt"
+   },
+   "opt_in": false
+  },
+  "cat_Latn>spa_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "cat_Latn-spa_Latn/mini-opus-mt_tiny_cat-spa",
+    "standard": "cat_Latn-spa_Latn/standard-opus-mt-ca-es"
+   },
+   "opt_in": false
+  },
+  "cau_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "cau_Latn-eng_Latn/standard-opus-mt-cau-en"
+   },
+   "opt_in": false
+  },
+  "ceb_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ceb_Latn-eng_Latn/standard-opus-mt-ceb-en"
+   },
+   "opt_in": false
+  },
+  "ces_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ces_Latn-eng_Latn/standard-opus-mt-cs-en"
+   },
+   "opt_in": false
+  },
+  "chk_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "chk_Latn-eng_Latn/standard-opus-mt-chk-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "crs_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "crs_Latn-eng_Latn/standard-opus-mt-crs-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "cym_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "cym_Latn-eng_Latn/standard-opus-mt-cy-en"
+   },
+   "opt_in": false
+  },
+  "dan_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "dan_Latn-eng_Latn/standard-opus-mt-da-en"
+   },
+   "opt_in": false
+  },
+  "dan_Latn>nno_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "dan_Latn-nob_Latn/standard-opus-mt-da-no"
+   },
+   "opt_in": false
+  },
+  "dan_Latn>nob_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "dan_Latn-nob_Latn/standard-opus-mt-da-no"
+   },
+   "opt_in": false
+  },
+  "deu_Latn>arb_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-arb_Arab/standard-opus-mt-de-ar"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 1.6 on FLORES-200 (pass mark 35)"
+  },
+  "deu_Latn>arz_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-arb_Arab/standard-opus-mt-de-ar"
+   },
+   "opt_in": false
+  },
+  "deu_Latn>bul_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-bul_Cyrl/standard-opus-mt-de-bg"
+   },
+   "opt_in": false
+  },
+  "deu_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "deu_Latn-eng_Latn/mini-opus-mt_tiny_deu-eng",
+    "standard": "deu_Latn-eng_Latn/standard-opus-mt-de-en"
+   },
+   "opt_in": false
+  },
+  "deu_Latn>hrv_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-hrv_Latn/standard-opus-mt-de-hr"
+   },
+   "opt_in": false
+  },
+  "deu_Latn>lit_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-lit_Latn/standard-opus-mt-de-lt"
+   },
+   "opt_in": false
+  },
+  "deu_Latn>nno_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-nob_Latn/standard-opus-mt-de-no"
+   },
+   "opt_in": false
+  },
+  "deu_Latn>nob_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-nob_Latn/standard-opus-mt-de-no"
+   },
+   "opt_in": false
+  },
+  "deu_Latn>pol_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-pol_Latn/standard-opus-mt-de-pl"
+   },
+   "opt_in": false
+  },
+  "deu_Latn>vie_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-vie_Latn/standard-opus-mt-de-vi"
+   },
+   "opt_in": false
+  },
+  "deu_Latn>yue_Hant": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-zho_Hans/standard-opus-mt-de-ZH"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 14.2 on FLORES-200 (pass mark 35)"
+  },
+  "deu_Latn>zho_Hans": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-zho_Hans/standard-opus-mt-de-ZH"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 16.1 on FLORES-200 (pass mark 35)"
+  },
+  "deu_Latn>zsm_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "deu_Latn-zsm_Latn/standard-opus-mt-de-ms"
+   },
+   "opt_in": false
+  },
+  "efi_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "efi_Latn-eng_Latn/standard-opus-mt-efi-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "ell_Grek>arz_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ell_Grek-arb_Arab/standard-opus-mt-el-ar"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.9 on FLORES-200 (pass mark 35)"
+  },
+  "ell_Grek>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "ell_Grek-eng_Latn/mini-opus-mt_tiny_ell-eng"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>afr_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-afr_Latn/standard-opus-mt-en-af"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>als_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-als_Latn/standard-opus-mt-en-sq"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>arb_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-arb_Arab/standard-opus-mt-en-ar"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>arb_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-arb_Arab/standard-opus-mt-en-ar"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 0.7 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>arz_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-arb_Arab/standard-opus-mt-en-ar"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>azj_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.9 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>bak_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 23.4 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>bcl_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-bcl_Latn/standard-opus-mt-en-bcl"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>bem_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-bem_Latn/standard-opus-mt-en-bem"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>bis_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-bis_Latn/standard-opus-mt-en-bi"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>bos_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-srp_Cyrl/standard-opus-mt-tc-base-en-sh"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>bul_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-bul_Cyrl/standard-opus-mt-en-bg"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>bzs_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-bzs_Latn/standard-opus-mt-en-bzs"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>cat_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "eng_Latn-cat_Latn/mini-opus-mt_tiny_eng-cat",
+    "standard": "eng_Latn-cat_Latn/standard-opus-mt-en-ca"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>ceb_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pqw_Latn/standard-opus-mt-en-pqw"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>ces_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-ces_Latn/standard-opus-mt-en-cs"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>chk_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-chk_Latn/standard-opus-mt-en-chk"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>chv_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 25.1 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>crh_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 24.0 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>crs_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-crs_Latn/standard-opus-mt-en-crs"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>cym_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-cym_Latn/standard-opus-mt-en-cy"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.8 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>dan_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-dan_Latn/standard-opus-mt-en-da"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>deu_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "eng_Latn-deu_Latn/mini-opus-mt_tiny_eng-deu",
+    "standard": "eng_Latn-deu_Latn/standard-opus-mt-en-de"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>efi_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-efi_Latn/standard-opus-mt-en-efi"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>ell_Grek": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "eng_Latn-ell_Grek/mini-opus-mt_tiny_eng-ell",
+    "standard": "eng_Latn-ell_Grek/standard-opus-mt-en-el"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>epo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-epo_Latn/standard-opus-mt-en-eo"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>est_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-est_Latn/standard-opus-mt-en-et"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>eus_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-eus_Latn/standard-opus-mt-en-eu"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>ewe_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-ewe_Latn/standard-opus-mt-en-ee"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>fij_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-fij_Latn/standard-opus-mt-en-fj"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>fin_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-fin_Latn/standard-opus-mt-en-fi"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>fra_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "eng_Latn-fra_Latn/mini-opus-mt_tiny_eng-fra",
+    "standard": "eng_Latn-fra_Latn/standard-opus-mt-en-fr"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>gaa_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-gaa_Latn/standard-opus-mt-en-gaa"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>gaz_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-gaz_Latn/standard-opus-mt-en-om"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 29.8 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>gil_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-gil_Latn/standard-opus-mt-en-gil"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>gle_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-gle_Latn/standard-opus-mt-en-ga"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>glg_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-glg_Latn/standard-opus-mt-en-gl"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>guw_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-guw_Latn/standard-opus-mt-en-guw"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>hat_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-hat_Latn/standard-opus-mt-en-ht"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.0 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>hau_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-hau_Latn/standard-opus-mt-en-ha"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.7 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>heb_Hebr": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-heb_Hebr/standard-opus-mt-en-he"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>hil_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-hil_Latn/standard-opus-mt-en-hil"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>hin_Deva": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-hin_Deva/standard-opus-mt-en-hi"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.7 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>hmo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-hmo_Latn/standard-opus-mt-en-ho"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>hrv_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-srp_Cyrl/standard-opus-mt-tc-base-en-sh"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>hun_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-hun_Latn/standard-opus-mt-en-hu"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>hye_Armn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-hye_Armn/standard-opus-mt-en-hy"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>ibo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-ibo_Latn/standard-opus-mt-en-ig"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.7 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>ilo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pqw_Latn/standard-opus-mt-en-pqw"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>ind_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-ind_Latn/standard-opus-mt-en-id"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>isl_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-isl_Latn/standard-opus-mt-en-is"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>iso_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-iso_Latn/standard-opus-mt-en-iso"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>ita_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "eng_Latn-ita_Latn/mini-opus-mt_tiny_eng-ita",
+    "standard": "eng_Latn-ita_Latn/standard-opus-mt-en-it"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>jap_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-jap_Latn/standard-opus-mt-en-jap"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>jav_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pqw_Latn/standard-opus-mt-en-pqw"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 32.5 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>kaz_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 30.4 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>khk_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 30.2 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>kin_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-kin_Latn/standard-opus-mt-en-rw"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>kir_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.7 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>kon_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-kon_Latn/standard-opus-mt-en-kg"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>kqn_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-kqn_Latn/standard-opus-mt-en-kqn"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>kua_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-kua_Latn/standard-opus-mt-en-kj"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>kwn_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-kwn_Latn/standard-opus-mt-en-kwn"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>kwy_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-kwy_Latn/standard-opus-mt-en-kwy"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>lin_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-lin_Latn/standard-opus-mt-en-ln"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>loz_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-loz_Latn/standard-opus-mt-en-loz"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>lua_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-lua_Latn/standard-opus-mt-en-lua"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.8 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>lub_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-lub_Latn/standard-opus-mt-en-lu"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>lue_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-lue_Latn/standard-opus-mt-en-lue"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>lug_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-lug_Latn/standard-opus-mt-en-lg"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 29.8 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>luo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-luo_Latn/standard-opus-mt-en-luo"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 29.4 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>lus_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-lus_Latn/standard-opus-mt-en-lus"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 27.2 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>mah_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-mah_Latn/standard-opus-mt-en-mh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>mal_Mlym": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-mal_Mlym/standard-opus-mt-en-ml"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 32.3 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>mar_Deva": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-mar_Deva/standard-opus-mt-en-mr"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 11.3 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>mfe_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-mfe_Latn/standard-opus-mt-en-mfe"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 30.3 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>min_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pqw_Latn/standard-opus-mt-en-pqw"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.8 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>mkd_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-mkd_Cyrl/standard-opus-mt-en-mk"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>mlt_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-mlt_Latn/standard-opus-mt-en-mt"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>mos_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-mos_Latn/standard-opus-mt-en-mos"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 18.6 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>ndo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-ndo_Latn/standard-opus-mt-en-ng"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>niu_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-niu_Latn/standard-opus-mt-en-niu"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>nld_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "eng_Latn-nld_Latn/mini-opus-mt_tiny_eng-nld",
+    "standard": "eng_Latn-nld_Latn/standard-opus-mt-en-nl"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>nso_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-nso_Latn/standard-opus-mt-en-nso"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>nya_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-nya_Latn/standard-opus-mt-en-ny"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>nyk_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-nyk_Latn/standard-opus-mt-en-nyk"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>pag_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pqw_Latn/standard-opus-mt-en-pqw"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>pap_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pap_Latn/standard-opus-mt-en-pap"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>pis_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pis_Latn/standard-opus-mt-en-pis"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>plt_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pqw_Latn/standard-opus-mt-en-pqw"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>pon_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pon_Latn/standard-opus-mt-en-pon"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>ron_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-ron_Latn/standard-opus-mt-en-ro"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>run_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-run_Latn/standard-opus-mt-en-rn"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>rus_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "eng_Latn-rus_Cyrl/mini-opus-mt_tiny_eng-rus",
+    "standard": "eng_Latn-rus_Cyrl/standard-opus-mt-en-ru"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>sag_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-sag_Latn/standard-opus-mt-en-sg"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.5 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>slk_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-slk_Latn/standard-opus-mt-en-sk"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>smo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-smo_Latn/standard-opus-mt-en-sm"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>sna_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-sna_Latn/standard-opus-mt-en-sn"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>sot_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-sot_Latn/standard-opus-mt-en-st"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>spa_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "eng_Latn-spa_Latn/mini-opus-mt_tiny_eng-spa",
+    "standard": "eng_Latn-spa_Latn/standard-opus-mt-en-es"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>srp_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-srp_Cyrl/standard-opus-mt-tc-base-en-sh"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>sun_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pqw_Latn/standard-opus-mt-en-pqw"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.4 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>swe_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-swe_Latn/standard-opus-mt-en-sv"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>swh_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-swh_Latn/standard-opus-mt-en-sw"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>tah_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tah_Latn/standard-opus-mt-en-ty"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>tat_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.2 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>tdt_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tdt_Latn/standard-opus-mt-en-tdt"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>tgl_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tgl_Latn/standard-opus-mt-en-tl"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>tir_Ethi": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tir_Ethi/standard-opus-mt-en-ti"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 17.7 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>tiv_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tiv_Latn/standard-opus-mt-en-tiv"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>tll_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tll_Latn/standard-opus-mt-en-tll"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>toi_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-toi_Latn/standard-opus-mt-en-toi"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>ton_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-ton_Latn/standard-opus-mt-en-to"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>tpi_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tpi_Latn/standard-opus-mt-en-tpi"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>tsn_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tsn_Latn/standard-opus-mt-en-tn"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>tso_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tso_Latn/standard-opus-mt-en-ts"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>tuk_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 28.3 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>tur_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "eng_Latn-tur_Latn/mini-opus-mt_tiny_eng-tur",
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>tvl_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tvl_Latn/standard-opus-mt-en-tvl"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>twi_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-twi_Latn/standard-opus-mt-en-tw"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.5 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>tyv_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 18.8 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>uig_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 17.7 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-ukr_Cyrl/standard-opus-mt-en-uk"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>umb_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-umb_Latn/standard-opus-mt-en-umb"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 24.6 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>urd_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-urd_Arab/standard-opus-mt-en-ur"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 28.9 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>uzn_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-tut_Latn/standard-opus-mt-en-tut"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 28.4 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>vie_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-vie_Latn/standard-opus-mt-en-vi"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>war_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pqw_Latn/standard-opus-mt-en-pqw"
+   },
+   "opt_in": false
+  },
+  "eng_Latn>xho_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-xho_Latn/standard-opus-mt-en-xh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "eng_Latn>yue_Hant": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-zho_Hans/standard-opus-mt-en-zh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 13.0 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>zho_Hans": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-zho_Hans/standard-opus-mt-en-zh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 28.2 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>zho_Hant": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-zho_Hans/standard-opus-mt-en-zh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 15.6 on FLORES-200 (pass mark 35)"
+  },
+  "eng_Latn>zsm_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eng_Latn-pqw_Latn/standard-opus-mt-en-pqw"
+   },
+   "opt_in": false
+  },
+  "epo_Latn>bos_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "epo_Latn-srp_Cyrl/standard-opus-mt-eo-sh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 30.4 on FLORES-200 (pass mark 35)"
+  },
+  "epo_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "epo_Latn-eng_Latn/standard-opus-mt-eo-en"
+   },
+   "opt_in": false
+  },
+  "epo_Latn>hrv_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "epo_Latn-srp_Cyrl/standard-opus-mt-eo-sh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 29.4 on FLORES-200 (pass mark 35)"
+  },
+  "epo_Latn>pol_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "epo_Latn-pol_Latn/standard-opus-mt-eo-pl"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 23.1 on FLORES-200 (pass mark 35)"
+  },
+  "epo_Latn>por_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "epo_Latn-por_Latn/standard-opus-mt-eo-pt"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.0 on FLORES-200 (pass mark 35)"
+  },
+  "epo_Latn>srp_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "epo_Latn-srp_Cyrl/standard-opus-mt-eo-sh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 26.0 on FLORES-200 (pass mark 35)"
+  },
+  "est_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "est_Latn-eng_Latn/standard-opus-mt-et-en"
+   },
+   "opt_in": false
+  },
+  "eus_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eus_Latn-eng_Latn/standard-opus-mt-eu-en"
+   },
+   "opt_in": false
+  },
+  "eus_Latn>spa_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "eus_Latn-spa_Latn/standard-opus-mt-eu-es"
+   },
+   "opt_in": false
+  },
+  "ewe_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ewe_Latn-eng_Latn/standard-opus-mt-ee-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.4 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "fij_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fij_Latn-eng_Latn/standard-opus-mt-fj-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.4 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "fin_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fin_Latn-eng_Latn/standard-opus-mt-fi-en"
+   },
+   "opt_in": false
+  },
+  "fin_Latn>nno_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fin_Latn-nob_Latn/standard-opus-mt-fi-no"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 25.0 on FLORES-200 (pass mark 35)"
+  },
+  "fin_Latn>nob_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fin_Latn-nob_Latn/standard-opus-mt-fi-no"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 28.4 on FLORES-200 (pass mark 35)"
+  },
+  "fin_Latn>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fin_Latn-ukr_Cyrl/standard-opus-mt-tc-base-fi-uk"
+   },
+   "opt_in": false
+  },
+  "fin_Latn>yue_Hant": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fin_Latn-zho_Hans/standard-opus-mt-fi-ZH"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 12.7 on FLORES-200 (pass mark 35)"
+  },
+  "fin_Latn>zho_Hans": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fin_Latn-zho_Hans/standard-opus-mt-fi-ZH"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 8.5 on FLORES-200 (pass mark 35)"
+  },
+  "fra_Latn>arz_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fra_Latn-arb_Arab/standard-opus-mt-fr-ar"
+   },
+   "opt_in": false
+  },
+  "fra_Latn>bul_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fra_Latn-bul_Cyrl/standard-opus-mt-fr-bg"
+   },
+   "opt_in": false
+  },
+  "fra_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "fra_Latn-eng_Latn/mini-opus-mt_tiny_fra-eng",
+    "standard": "fra_Latn-eng_Latn/standard-opus-mt-fr-en"
+   },
+   "opt_in": false
+  },
+  "fra_Latn>nno_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fra_Latn-nob_Latn/standard-opus-mt-fr-no"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.5 on FLORES-200 (pass mark 35)"
+  },
+  "fra_Latn>nob_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fra_Latn-nob_Latn/standard-opus-mt-fr-no"
+   },
+   "opt_in": false
+  },
+  "fra_Latn>pol_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fra_Latn-pol_Latn/standard-opus-mt-fr-pl"
+   },
+   "opt_in": false
+  },
+  "fra_Latn>vie_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fra_Latn-vie_Latn/standard-opus-mt-fr-vi"
+   },
+   "opt_in": false
+  },
+  "fra_Latn>zsm_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "fra_Latn-zsm_Latn/standard-opus-mt-fr-ms"
+   },
+   "opt_in": false
+  },
+  "gaa_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "gaa_Latn-eng_Latn/standard-opus-mt-gaa-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "gaz_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "gaz_Latn-eng_Latn/standard-opus-mt-om-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 24.7 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "gil_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "gil_Latn-eng_Latn/standard-opus-mt-gil-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "gle_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "gle_Latn-eng_Latn/standard-opus-mt-ga-en"
+   },
+   "opt_in": false
+  },
+  "glg_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "glg_Latn-eng_Latn/standard-opus-mt-gl-en"
+   },
+   "opt_in": false
+  },
+  "glg_Latn>por_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "glg_Latn-por_Latn/standard-opus-mt-gl-pt"
+   },
+   "opt_in": false
+  },
+  "glg_Latn>spa_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "glg_Latn-spa_Latn/standard-opus-mt-gl-es"
+   },
+   "opt_in": false
+  },
+  "glv_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "glv_Latn-eng_Latn/standard-opus-mt-gv-en"
+   },
+   "opt_in": false
+  },
+  "guw_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "guw_Latn-eng_Latn/standard-opus-mt-guw-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "hat_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "hat_Latn-eng_Latn/standard-opus-mt-ht-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "hau_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "hau_Latn-eng_Latn/standard-opus-mt-ha-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 30.1 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "heb_Hebr>arb_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "heb_Hebr-arb_Arab/standard-opus-mt-he-ar"
+   },
+   "opt_in": false
+  },
+  "heb_Hebr>arz_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "heb_Hebr-arb_Arab/standard-opus-mt-he-ar"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.7 on FLORES-200 (pass mark 35)"
+  },
+  "heb_Hebr>deu_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "heb_Hebr-deu_Latn/standard-opus-mt-he-de"
+   },
+   "opt_in": false
+  },
+  "heb_Hebr>epo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "heb_Hebr-epo_Latn/standard-opus-mt-he-eo"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 23.4 on FLORES-200 (pass mark 35)"
+  },
+  "heb_Hebr>ita_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "heb_Hebr-ita_Latn/standard-opus-mt-he-it"
+   },
+   "opt_in": false
+  },
+  "heb_Hebr>rus_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "heb_Hebr-rus_Cyrl/standard-opus-mt-he-ru"
+   },
+   "opt_in": false
+  },
+  "heb_Hebr>spa_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "heb_Hebr-spa_Latn/standard-opus-mt-he-es"
+   },
+   "opt_in": false
+  },
+  "heb_Hebr>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "heb_Hebr-ukr_Cyrl/standard-opus-mt-he-uk"
+   },
+   "opt_in": false
+  },
+  "hil_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "hil_Latn-eng_Latn/standard-opus-mt-hil-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "hin_Deva>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "hin_Deva-eng_Latn/standard-opus-mt-hi-en"
+   },
+   "opt_in": false
+  },
+  "hmo_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "hmo_Latn-eng_Latn/standard-opus-mt-ho-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "hun_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "hun_Latn-eng_Latn/standard-opus-mt-hu-en"
+   },
+   "opt_in": false
+  },
+  "hun_Latn>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "hun_Latn-ukr_Cyrl/standard-opus-mt-tc-base-hu-uk"
+   },
+   "opt_in": false
+  },
+  "hye_Armn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "hye_Armn-eng_Latn/standard-opus-mt-hy-en"
+   },
+   "opt_in": false
+  },
+  "hye_Armn>rus_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "hye_Armn-rus_Cyrl/standard-opus-mt-hy-ru"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.1 on FLORES-200 (pass mark 35)"
+  },
+  "ibo_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ibo_Latn-eng_Latn/standard-opus-mt-ig-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.9 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "ilo_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ilo_Latn-eng_Latn/standard-opus-mt-ilo-en"
+   },
+   "opt_in": false
+  },
+  "ind_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ind_Latn-eng_Latn/standard-opus-mt-id-en"
+   },
+   "opt_in": false
+  },
+  "isl_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "isl_Latn-eng_Latn/standard-opus-mt-is-en"
+   },
+   "opt_in": false
+  },
+  "iso_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "iso_Latn-eng_Latn/standard-opus-mt-iso-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "ita_Latn>bul_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ita_Latn-bul_Cyrl/standard-opus-mt-it-bg"
+   },
+   "opt_in": false
+  },
+  "ita_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "ita_Latn-eng_Latn/mini-opus-mt_tiny_ita-eng",
+    "standard": "ita_Latn-eng_Latn/standard-opus-mt-it-en"
+   },
+   "opt_in": false
+  },
+  "ita_Latn>lit_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ita_Latn-lit_Latn/standard-opus-mt-it-lt"
+   },
+   "opt_in": false
+  },
+  "ita_Latn>vie_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ita_Latn-vie_Latn/standard-opus-mt-it-vi"
+   },
+   "opt_in": false
+  },
+  "ita_Latn>zsm_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ita_Latn-zsm_Latn/standard-opus-mt-it-ms"
+   },
+   "opt_in": false
+  },
+  "jap_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "jap_Latn-eng_Latn/standard-opus-mt-jap-en"
+   },
+   "opt_in": false
+  },
+  "jpn_Jpan>arz_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "jpn_Jpan-arb_Arab/standard-opus-mt-ja-ar"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 23.3 on FLORES-200 (pass mark 35)"
+  },
+  "jpn_Jpan>bos_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "jpn_Jpan-srp_Cyrl/standard-opus-mt-ja-sh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 29.9 on FLORES-200 (pass mark 35)"
+  },
+  "jpn_Jpan>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "jpn_Jpan-eng_Latn/standard-opus-mt-ja-en"
+   },
+   "opt_in": false
+  },
+  "jpn_Jpan>hrv_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "jpn_Jpan-srp_Cyrl/standard-opus-mt-ja-sh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.0 on FLORES-200 (pass mark 35)"
+  },
+  "jpn_Jpan>pol_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "jpn_Jpan-pol_Latn/standard-opus-mt-ja-pl"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.2 on FLORES-200 (pass mark 35)"
+  },
+  "jpn_Jpan>por_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "jpn_Jpan-por_Latn/standard-opus-mt-ja-pt"
+   },
+   "opt_in": false
+  },
+  "jpn_Jpan>srp_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "jpn_Jpan-srp_Cyrl/standard-opus-mt-ja-sh"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 26.7 on FLORES-200 (pass mark 35)"
+  },
+  "jpn_Jpan>zsm_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "jpn_Jpan-zsm_Latn/standard-opus-mt-ja-ms"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 32.9 on FLORES-200 (pass mark 35)"
+  },
+  "kal_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "kal_Latn-eng_Latn/standard-opus-mt-kl-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "kat_Geor>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "kat_Geor-eng_Latn/standard-opus-mt-ka-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.0 on FLORES-200 (pass mark 35)"
+  },
+  "kat_Geor>rus_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "kat_Geor-rus_Cyrl/standard-opus-mt-ka-ru"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.4 on FLORES-200 (pass mark 35)"
+  },
+  "kin_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "kin_Latn-eng_Latn/standard-opus-mt-rw-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.4 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "kon_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "kon_Latn-eng_Latn/standard-opus-mt-kg-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "kor_Hang>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "kor_Hang-eng_Latn/standard-opus-mt-ko-en"
+   },
+   "opt_in": false
+  },
+  "kqn_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "kqn_Latn-eng_Latn/standard-opus-mt-kqn-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "kua_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "kua_Latn-eng_Latn/standard-opus-mt-kj-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "kwn_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "kwn_Latn-eng_Latn/standard-opus-mt-kwn-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "kwy_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "kwy_Latn-eng_Latn/standard-opus-mt-kwy-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "lin_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lin_Latn-eng_Latn/standard-opus-mt-ln-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 32.7 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "lit_Latn>deu_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lit_Latn-deu_Latn/standard-opus-mt-lt-de"
+   },
+   "opt_in": false
+  },
+  "lit_Latn>epo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lit_Latn-epo_Latn/standard-opus-mt-lt-eo"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 24.5 on FLORES-200 (pass mark 35)"
+  },
+  "lit_Latn>ita_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lit_Latn-ita_Latn/standard-opus-mt-lt-it"
+   },
+   "opt_in": false
+  },
+  "lit_Latn>pol_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lit_Latn-pol_Latn/standard-opus-mt-lt-pl"
+   },
+   "opt_in": false
+  },
+  "lit_Latn>rus_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lit_Latn-rus_Cyrl/standard-opus-mt-lt-ru"
+   },
+   "opt_in": false
+  },
+  "lit_Latn>spa_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lit_Latn-spa_Latn/standard-opus-mt-lt-es"
+   },
+   "opt_in": false
+  },
+  "lit_Latn>tur_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lit_Latn-tur_Latn/standard-opus-mt-lt-tr"
+   },
+   "opt_in": false
+  },
+  "loz_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "loz_Latn-eng_Latn/standard-opus-mt-loz-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "lua_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lua_Latn-eng_Latn/standard-opus-mt-lua-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 24.6 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "lub_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lub_Latn-eng_Latn/standard-opus-mt-lu-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "lue_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lue_Latn-eng_Latn/standard-opus-mt-lue-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "lug_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lug_Latn-eng_Latn/standard-opus-mt-lg-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 25.5 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "lun_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lun_Latn-eng_Latn/standard-opus-mt-lun-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "luo_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "luo_Latn-eng_Latn/standard-opus-mt-luo-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 26.5 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "lus_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lus_Latn-eng_Latn/standard-opus-mt-lus-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 25.0 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "lvs_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "lvs_Latn-eng_Latn/standard-opus-mt-lv-en"
+   },
+   "opt_in": false
+  },
+  "mah_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "mah_Latn-eng_Latn/standard-opus-mt-mh-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "mal_Mlym>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "mal_Mlym-eng_Latn/standard-opus-mt-ml-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.8 on FLORES-200 (pass mark 35)"
+  },
+  "mar_Deva>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "mar_Deva-eng_Latn/standard-opus-mt-mr-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 19.4 on FLORES-200 (pass mark 35)"
+  },
+  "mfe_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "mfe_Latn-eng_Latn/standard-opus-mt-mfe-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.9 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "mkd_Cyrl>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "mkd_Cyrl-eng_Latn/standard-opus-mt-mk-en"
+   },
+   "opt_in": false
+  },
+  "mlt_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "mlt_Latn-eng_Latn/standard-opus-mt-mt-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "mos_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "mos_Latn-eng_Latn/standard-opus-mt-mos-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 20.4 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "ndo_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ndo_Latn-eng_Latn/standard-opus-mt-ng-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "niu_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "niu_Latn-eng_Latn/standard-opus-mt-niu-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "nld_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "nld_Latn-eng_Latn/mini-opus-mt_tiny_nld-eng",
+    "standard": "nld_Latn-eng_Latn/standard-opus-mt-nl-en"
+   },
+   "opt_in": false
+  },
+  "nld_Latn>nob_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nld_Latn-nob_Latn/standard-opus-mt-nl-no"
+   },
+   "opt_in": false
+  },
+  "nob_Latn>dan_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nob_Latn-dan_Latn/standard-opus-mt-no-da"
+   },
+   "opt_in": false
+  },
+  "nob_Latn>deu_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nob_Latn-deu_Latn/standard-opus-mt-no-de"
+   },
+   "opt_in": false
+  },
+  "nob_Latn>fin_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nob_Latn-fin_Latn/standard-opus-mt-no-fi"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 27.6 on FLORES-200 (pass mark 35)"
+  },
+  "nob_Latn>fra_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nob_Latn-fra_Latn/standard-opus-mt-no-fr"
+   },
+   "opt_in": false
+  },
+  "nob_Latn>nld_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nob_Latn-nld_Latn/standard-opus-mt-no-nl"
+   },
+   "opt_in": false
+  },
+  "nob_Latn>pol_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nob_Latn-pol_Latn/standard-opus-mt-no-pl"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 27.8 on FLORES-200 (pass mark 35)"
+  },
+  "nob_Latn>rus_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nob_Latn-rus_Cyrl/standard-opus-mt-no-ru"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 25.6 on FLORES-200 (pass mark 35)"
+  },
+  "nob_Latn>spa_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nob_Latn-spa_Latn/standard-opus-mt-no-es"
+   },
+   "opt_in": false
+  },
+  "nob_Latn>swe_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nob_Latn-swe_Latn/standard-opus-mt-no-sv"
+   },
+   "opt_in": false
+  },
+  "nob_Latn>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nob_Latn-ukr_Cyrl/standard-opus-mt-no-uk"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 25.1 on FLORES-200 (pass mark 35)"
+  },
+  "nso_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nso_Latn-eng_Latn/standard-opus-mt-nso-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "nya_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nya_Latn-eng_Latn/standard-opus-mt-ny-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "nyk_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "nyk_Latn-eng_Latn/standard-opus-mt-nyk-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "pag_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "pag_Latn-eng_Latn/standard-opus-mt-pag-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.3 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "pan_Guru>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "pan_Guru-eng_Latn/standard-opus-mt-pa-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.9 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "pap_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "pap_Latn-eng_Latn/standard-opus-mt-pap-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "pis_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "pis_Latn-eng_Latn/standard-opus-mt-pis-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "plt_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "plt_Latn-eng_Latn/standard-opus-mt-mg-en"
+   },
+   "opt_in": false
+  },
+  "pol_Latn>arz_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "pol_Latn-arb_Arab/standard-opus-mt-pl-ar"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.1 on FLORES-200 (pass mark 35)"
+  },
+  "pol_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "pol_Latn-eng_Latn/standard-opus-mt-pl-en"
+   },
+   "opt_in": false
+  },
+  "pol_Latn>lit_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "pol_Latn-lit_Latn/standard-opus-mt-pl-lt"
+   },
+   "opt_in": false
+  },
+  "pol_Latn>nob_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "pol_Latn-nob_Latn/standard-opus-mt-pl-no"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 30.5 on FLORES-200 (pass mark 35)"
+  },
+  "pon_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "pon_Latn-eng_Latn/standard-opus-mt-pon-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "por_Latn>cat_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "por_Latn-cat_Latn/standard-opus-mt-pt-ca"
+   },
+   "opt_in": false
+  },
+  "por_Latn>epo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "por_Latn-epo_Latn/standard-opus-mt-pt-eo"
+   },
+   "opt_in": false
+  },
+  "por_Latn>glg_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "por_Latn-glg_Latn/standard-opus-mt-pt-gl"
+   },
+   "opt_in": false
+  },
+  "por_Latn>tgl_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "por_Latn-tgl_Latn/standard-opus-mt-pt-tl"
+   },
+   "opt_in": false
+  },
+  "por_Latn>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "por_Latn-ukr_Cyrl/standard-opus-mt-pt-uk"
+   },
+   "opt_in": false
+  },
+  "rnd_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "rnd_Latn-eng_Latn/standard-opus-mt-rnd-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "ron_Latn>epo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ron_Latn-epo_Latn/standard-opus-mt-ro-eo"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 32.7 on FLORES-200 (pass mark 35)"
+  },
+  "ron_Latn>fra_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ron_Latn-fra_Latn/standard-opus-mt-ro-fr"
+   },
+   "opt_in": false
+  },
+  "ron_Latn>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ron_Latn-ukr_Cyrl/standard-opus-mt-tc-base-ro-uk"
+   },
+   "opt_in": false
+  },
+  "run_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "run_Latn-eng_Latn/standard-opus-mt-rn-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.5 on FLORES-200 (pass mark 35)"
+  },
+  "rus_Cyrl>arz_Arab": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "rus_Cyrl-arb_Arab/standard-opus-mt-ru-ar"
+   },
+   "opt_in": false
+  },
+  "rus_Cyrl>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "rus_Cyrl-eng_Latn/mini-opus-mt_tiny_rus-eng",
+    "standard": "rus_Cyrl-eng_Latn/standard-opus-mt-ru-en"
+   },
+   "opt_in": false
+  },
+  "rus_Cyrl>hye_Armn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "rus_Cyrl-hye_Armn/standard-opus-mt-ru-hy"
+   },
+   "opt_in": false
+  },
+  "rus_Cyrl>lit_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "rus_Cyrl-lit_Latn/standard-opus-mt-ru-lt"
+   },
+   "opt_in": false
+  },
+  "rus_Cyrl>lvs_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "rus_Cyrl-lvs_Latn/standard-opus-mt-ru-lv"
+   },
+   "opt_in": false
+  },
+  "rus_Cyrl>nno_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "rus_Cyrl-nob_Latn/standard-opus-mt-ru-no"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 24.7 on FLORES-200 (pass mark 35)"
+  },
+  "rus_Cyrl>nob_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "rus_Cyrl-nob_Latn/standard-opus-mt-ru-no"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 28.0 on FLORES-200 (pass mark 35)"
+  },
+  "rus_Cyrl>slv_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "rus_Cyrl-slv_Latn/standard-opus-mt-ru-sl"
+   },
+   "opt_in": false
+  },
+  "rus_Cyrl>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "rus_Cyrl-ukr_Cyrl/standard-opus-mt-ru-uk"
+   },
+   "opt_in": false
+  },
+  "rus_Cyrl>vie_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "rus_Cyrl-vie_Latn/standard-opus-mt-ru-vi"
+   },
+   "opt_in": false
+  },
+  "sag_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "sag_Latn-eng_Latn/standard-opus-mt-sg-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 21.9 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "slk_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "slk_Latn-eng_Latn/standard-opus-mt-sk-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "slv_Latn>rus_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "slv_Latn-rus_Cyrl/standard-opus-mt-sl-ru"
+   },
+   "opt_in": false
+  },
+  "slv_Latn>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "slv_Latn-ukr_Cyrl/standard-opus-mt-sl-uk"
+   },
+   "opt_in": false
+  },
+  "smo_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "smo_Latn-eng_Latn/standard-opus-mt-sm-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 32.2 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "sna_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "sna_Latn-eng_Latn/standard-opus-mt-sn-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "sot_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "sot_Latn-eng_Latn/standard-opus-mt-st-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 33.9 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "spa_Latn>bul_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "spa_Latn-bul_Cyrl/standard-opus-mt-es-bg"
+   },
+   "opt_in": false
+  },
+  "spa_Latn>cat_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "spa_Latn-cat_Latn/mini-opus-mt_tiny_spa-cat",
+    "standard": "spa_Latn-cat_Latn/standard-opus-mt-es-ca"
+   },
+   "opt_in": false
+  },
+  "spa_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "spa_Latn-eng_Latn/mini-opus-mt_tiny_spa-eng",
+    "standard": "spa_Latn-eng_Latn/standard-opus-mt-es-en"
+   },
+   "opt_in": false
+  },
+  "spa_Latn>eus_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "spa_Latn-eus_Latn/mini-opus-mt_tiny_spa-eus",
+    "standard": "spa_Latn-eus_Latn/standard-opus-mt-es-eu"
+   },
+   "opt_in": false
+  },
+  "spa_Latn>glg_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "spa_Latn-glg_Latn/mini-opus-mt_tiny_spa-glg",
+    "standard": "spa_Latn-glg_Latn/standard-opus-mt-es-gl"
+   },
+   "opt_in": false
+  },
+  "spa_Latn>lit_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "spa_Latn-lit_Latn/standard-opus-mt-es-lt"
+   },
+   "opt_in": false
+  },
+  "spa_Latn>nno_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "spa_Latn-nob_Latn/standard-opus-mt-es-no"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 32.9 on FLORES-200 (pass mark 35)"
+  },
+  "spa_Latn>nob_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "spa_Latn-nob_Latn/standard-opus-mt-es-no"
+   },
+   "opt_in": false
+  },
+  "spa_Latn>pol_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "spa_Latn-pol_Latn/standard-opus-mt-es-pl"
+   },
+   "opt_in": false
+  },
+  "spa_Latn>vie_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "spa_Latn-vie_Latn/standard-opus-mt-es-vi"
+   },
+   "opt_in": false
+  },
+  "srn_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "srn_Latn-eng_Latn/standard-opus-mt-srn-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "srp_Cyrl>epo_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "srp_Cyrl-epo_Latn/standard-opus-mt-sh-eo"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 25.7 on FLORES-200 (pass mark 35)"
+  },
+  "srp_Cyrl>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "srp_Cyrl-ukr_Cyrl/standard-opus-mt-sh-uk"
+   },
+   "opt_in": false
+  },
+  "ssw_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ssw_Latn-eng_Latn/standard-opus-mt-ss-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 26.3 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "swe_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "swe_Latn-eng_Latn/standard-opus-mt-sv-en"
+   },
+   "opt_in": false
+  },
+  "swe_Latn>nno_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "swe_Latn-nob_Latn/standard-opus-mt-sv-no"
+   },
+   "opt_in": false
+  },
+  "swe_Latn>nob_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "swe_Latn-nob_Latn/standard-opus-mt-sv-no"
+   },
+   "opt_in": false
+  },
+  "swe_Latn>yue_Hant": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "swe_Latn-zho_Hans/standard-opus-mt-sv-ZH"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 6.9 on FLORES-200 (pass mark 35)"
+  },
+  "swe_Latn>zho_Hans": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "swe_Latn-zho_Hans/standard-opus-mt-sv-ZH"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 8.6 on FLORES-200 (pass mark 35)"
+  },
+  "swh_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "swh_Latn-eng_Latn/standard-opus-mt-swc-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "taw_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "taw_Latn-eng_Latn/standard-opus-mt-taw-en"
+   },
+   "opt_in": false
+  },
+  "tgl_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tgl_Latn-eng_Latn/standard-opus-mt-tl-en"
+   },
+   "opt_in": false
+  },
+  "tgl_Latn>por_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tgl_Latn-por_Latn/standard-opus-mt-tl-pt"
+   },
+   "opt_in": false
+  },
+  "tha_Thai>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tha_Thai-eng_Latn/standard-opus-mt-th-en"
+   },
+   "opt_in": false
+  },
+  "tir_Ethi>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tir_Ethi-eng_Latn/standard-opus-mt-ti-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 27.3 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "tiv_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tiv_Latn-eng_Latn/standard-opus-mt-tiv-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "tll_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tll_Latn-eng_Latn/standard-opus-mt-tll-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "toi_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "toi_Latn-eng_Latn/standard-opus-mt-toi-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "ton_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ton_Latn-eng_Latn/standard-opus-mt-to-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "tpi_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tpi_Latn-eng_Latn/standard-opus-mt-tpi-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 30.0 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "tsn_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tsn_Latn-eng_Latn/standard-opus-mt-tn-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "tso_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tso_Latn-eng_Latn/standard-opus-mt-ts-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "tum_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tum_Latn-eng_Latn/standard-opus-mt-tum-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 27.7 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "tur_Latn>arb_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tur_Latn-arb_Arab/standard-opus-mt-tr-ar"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 1.0 on FLORES-200 (pass mark 35)"
+  },
+  "tur_Latn>azj_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tur_Latn-azj_Latn/standard-opus-mt-tr-az"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 31.5 on FLORES-200 (pass mark 35)"
+  },
+  "tur_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "tur_Latn-eng_Latn/mini-opus-mt_tiny_tur-eng",
+    "standard": "tur_Latn-eng_Latn/standard-opus-mt-tr-en"
+   },
+   "opt_in": false
+  },
+  "tur_Latn>lit_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tur_Latn-lit_Latn/standard-opus-mt-tr-lt"
+   },
+   "opt_in": false
+  },
+  "tur_Latn>ukr_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tur_Latn-ukr_Cyrl/standard-opus-mt-tc-base-tr-uk"
+   },
+   "opt_in": false
+  },
+  "tvl_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "tvl_Latn-eng_Latn/standard-opus-mt-tvl-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "ukr_Cyrl>bul_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-bul_Cyrl/standard-opus-mt-uk-bg"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-eng_Latn/standard-opus-mt-uk-en"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>fin_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-fin_Latn/standard-opus-mt-tc-base-uk-fi"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>hrv_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-srp_Cyrl/standard-opus-mt-uk-sh"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>hun_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-hun_Latn/standard-opus-mt-tc-base-uk-hu"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>nob_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-nob_Latn/standard-opus-mt-uk-no"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 26.1 on FLORES-200 (pass mark 35)"
+  },
+  "ukr_Cyrl>pol_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-pol_Latn/standard-opus-mt-uk-pl"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>por_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-por_Latn/standard-opus-mt-uk-pt"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>ron_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-ron_Latn/standard-opus-mt-tc-base-uk-ro"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>rus_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-rus_Cyrl/standard-opus-mt-uk-ru"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>slv_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-slv_Latn/standard-opus-mt-uk-sl"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>srp_Cyrl": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-srp_Cyrl/standard-opus-mt-uk-sh"
+   },
+   "opt_in": false
+  },
+  "ukr_Cyrl>tur_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ukr_Cyrl-tur_Latn/standard-opus-mt-tc-base-uk-tr"
+   },
+   "opt_in": false
+  },
+  "umb_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "umb_Latn-eng_Latn/standard-opus-mt-umb-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 20.3 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "urd_Arab>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "urd_Arab-eng_Latn/standard-opus-mt-ur-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 34.3 on FLORES-200 (pass mark 35)"
+  },
+  "ven_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "ven_Latn-eng_Latn/standard-opus-mt-ve-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "vie_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "vie_Latn-eng_Latn/standard-opus-mt-vi-en"
+   },
+   "opt_in": false
+  },
+  "wal_Ethi>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "wal_Ethi-eng_Latn/standard-opus-mt-wal-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "war_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "war_Latn-eng_Latn/standard-opus-mt-war-en"
+   },
+   "opt_in": false
+  },
+  "wln_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "wln_Latn-eng_Latn/standard-opus-mt-wa-en"
+   },
+   "opt_in": false
+  },
+  "wls_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "wls_Latn-eng_Latn/standard-opus-mt-wls-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "xho_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "xho_Latn-eng_Latn/standard-opus-mt-xh-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "yap_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "yap_Latn-eng_Latn/standard-opus-mt-yap-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "yor_Latn>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "yor_Latn-eng_Latn/standard-opus-mt-yo-en"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 23.7 on FLORES-200 (pass mark 35); trained partly on JW300 (Jehovah's Witness publications, withdrawn over copyright), so its training-data licence is unclear"
+  },
+  "zho_Hans>eng_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "mini": "zho_Hans-eng_Latn/mini-opus-mt_tiny_zho-eng",
+    "standard": "zho_Hans-eng_Latn/standard-opus-mt-zh-en"
+   },
+   "opt_in": false
+  },
+  "zho_Hans>zsm_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "zho_Hans-zsm_Latn/standard-opus-mt-zh-ms"
+   },
+   "opt_in": true,
+   "opt_in_reason": "low quality: chrF 30.5 on FLORES-200 (pass mark 35)"
+  },
+  "zsm_Latn>deu_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "zsm_Latn-deu_Latn/standard-opus-mt-ms-de"
+   },
+   "opt_in": false
+  },
+  "zsm_Latn>fra_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "zsm_Latn-fra_Latn/standard-opus-mt-ms-fr"
+   },
+   "opt_in": false
+  },
+  "zsm_Latn>ita_Latn": {
+   "repo": "olaverse/YellowMIST-Translate-OPUS-MT",
+   "revision": "d52f4269ef4434891861bfd06335011b0dc1c1eb",
+   "sizes": {
+    "standard": "zsm_Latn-ita_Latn/standard-opus-mt-ms-it"
+   },
+   "opt_in": false
+  }
  }
 }

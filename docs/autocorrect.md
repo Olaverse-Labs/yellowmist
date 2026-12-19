@@ -102,8 +102,9 @@ The list lives in memory: save `ignored()` and pass it to `ignore` when your app
 
 ## Freeing memory
 
-`unload()` frees every loaded model (they load again on the next call). It is useful in the browser and on phones
-when autocorrect or suggestions are switched off.
+`unload()` frees every loaded model (they load again on the next call); `unload(task="mend")` frees only
+autocorrect's. It is useful in the browser and on phones when autocorrect or suggestions are switched off. Loaded
+models also stay under a memory limit (512 MB by default; see [Memory](getting-started.md#memory)).
 
 ```python
 ym.unload()

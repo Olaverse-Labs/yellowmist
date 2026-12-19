@@ -64,6 +64,58 @@ CASES.append({"task": "mend", "text": T_YO, "lang": "yor_Latn", "ignore": ["oja"
 CASES.append({"task": "flag", "text": T_EN, "lang": "eng_Latn", "ignore": ["teh"]})
 CASES.append({"task": "check", "text": "Ẹ kú àárọ̀ , se dada ni", "lang": "yor_Latn"})
 
+# translation: tagged models, the tokenizer fixes (Q/Z looked up in the vocabulary; pieces Marian maps to <unk>), mini,
+# the route through English, opt-in errors
+TT = "In late 2017, ZMapp appeared on QVC. The trial was a success, and the team was happy."
+for a, b, kw in [("eng_Latn", "fra_Latn", {}), ("eng_Latn", "fra_Latn", {"size": "mini"}),
+                 ("eng_Latn", "zho_Hans", {"allow_opt_in": True}), ("eng_Latn", "zho_Hans", {}),
+                 ("eng_Latn", "srp_Cyrl", {}), ("eng_Latn", "hrv_Latn", {}), ("eng_Latn", "tur_Latn", {}),
+                 ("eng_Latn", "kaz_Cyrl", {"allow_opt_in": True}), ("eng_Latn", "ind_Latn", {}),
+                 ("deu_Latn", "zsm_Latn", {}), ("eng_Latn", "luo_Latn", {"allow_opt_in": True}),
+                 ("eng_Latn", "arb_Arab", {}), ("ron_Latn", "ukr_Cyrl", {}), ("fra_Latn", "swh_Latn", {}),
+                 ("fra_Latn", "swh_Latn", {"pivot": False}), ("eng_Latn", "hau_Latn", {})]:
+    CASES.append({"task": "translate", "text": TT, "from": a, "to": b, **kw})
+CASES.append({"task": "translate", "text": "how are you today i hope you are well and the family too", "from": "eng_Latn", "to": "deu_Latn"})
+# memory: a small limit over many models (loaded() must agree: same models, same order, same MB), then unload by task
+# and by language; "busy": calls at once with a 1 MB limit (a model in use must never be freed mid-call)
+PAIRS = [["eng_Latn", "fra_Latn"], ["eng_Latn", "deu_Latn"], ["eng_Latn", "spa_Latn"], ["fra_Latn", "eng_Latn"],
+         ["eng_Latn", "hrv_Latn"], ["eng_Latn", "ind_Latn"], ["eng_Latn", "fra_Latn"]]
+CASES.append({"task": "memory", "limit": 400, "pairs": PAIRS, "unload_task": "translate"})
+CASES.append({"task": "memory", "limit": 0, "pairs": PAIRS[:3], "mend": "yor_Latn", "punct": "yor_Latn", "unload_lang": "eng_Latn"})
+CASES.append({"task": "memory", "limit": 150, "pairs": PAIRS[:2], "mend": "eng_Latn", "punct": "eng_Latn"})
+CASES.append({"task": "busy", "text": TT * 3, "pairs": PAIRS[:4]})
+
+
+def _memory(c):
+    ym.unload()
+    ym.set_memory_limit(c["limit"])
+    try:
+        for a, b in c["pairs"]:
+            ym.translate("The weather is fine today.", a, b, allow_opt_in=True)
+        if c.get("mend"):
+            ym.mend("Mo fe lo si oja", c["mend"])
+        if c.get("punct"):
+            ym.punct("bawo ni o se wa", c["punct"])
+        seen = [[m["task"], m["model"], m["mb"]] for m in ym.loaded()]
+        n = ym.unload(task=c.get("unload_task"), lang=c.get("unload_lang")) if (c.get("unload_task") or c.get("unload_lang")) else -1
+        left = [[m["task"], m["model"]] for m in ym.loaded()]
+        return {"ok": [seen, n, left]}
+    finally:
+        ym.set_memory_limit(512)
+        ym.unload()
+
+
+def _busy(c):
+    from concurrent.futures import ThreadPoolExecutor
+    ym.unload()
+    ym.set_memory_limit(1)
+    try:
+        with ThreadPoolExecutor(len(c["pairs"])) as ex:
+            return {"ok": list(ex.map(lambda p: ym.translate(c["text"], p[0], p[1]), c["pairs"]))}
+    finally:
+        ym.set_memory_limit(512)
+        ym.unload()
+
 
 def py(c):
     if c.get("ignore"):
@@ -77,6 +129,13 @@ def py(c):
 
 def _py(c):
     try:
+        if c["task"] == "translate":
+            return {"ok": ym.translate(c["text"], c["from"], c["to"], size=c.get("size", "auto"), pivot=c.get("pivot", True),
+                                       allow_opt_in=c.get("allow_opt_in", False), precision=c.get("precision", "auto"))}
+        if c["task"] == "memory":
+            return _memory(c)
+        if c["task"] == "busy":
+            return _busy(c)
         if c["task"] == "punct":
             return {"ok": ym.punct(c["text"], c["lang"])}
         if c["task"] == "segment":
@@ -132,7 +191,8 @@ for n, (c, r) in enumerate(zip(CASES, rust)):
     p = py(c)
     ok = agree(p, r)
     bad += not ok
-    line = f"{'OK  ' if ok else 'DIFF'} {c['task']} {c.get('lang', '')} {c.get('kinds') or ''} {c.get('range') or ''} {c['text'][:30]} | py: {json.dumps(p, ensure_ascii=False)[:180]} | rust: {json.dumps(r, ensure_ascii=False)[:180]}"
+    what = c.get("text", "")[:30] or str(c.get("limit"))
+    line = f"{'OK  ' if ok else 'DIFF'} {c['task']} {c.get('lang', '')}{c.get('from', '')}>{c.get('to', '')} {c.get('kinds') or ''} {c.get('range') or ''} {what} | py: {json.dumps(p, ensure_ascii=False)[:180]} | rust: {json.dumps(r, ensure_ascii=False)[:180]}"
     if js is not None and n < len(js):
         okj = agree(p, js[n])
         badjs += not okj

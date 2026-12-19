@@ -2,7 +2,7 @@
 //! onnx.json in each model folder.
 
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex, OnceLock};
+use std::sync::{Arc, Mutex};
 
 use ort::session::builder::GraphOptimizationLevel;
 use ort::session::Session;
@@ -24,10 +24,19 @@ pub enum Precision {
 /// A session with the settings the yellowmist packages use everywhere: basic graph optimisations only (no kernel
 /// fusions), so every ONNX Runtime build computes the same numbers.
 pub(crate) fn session(path: &std::path::Path) -> Result<Session> {
+    session_with(path, &[])
+}
+
+/// [`session`] plus ONNX Runtime session config entries (e.g. "session.disable_quant_qdq").
+pub(crate) fn session_with(path: &std::path::Path, entries: &[(&str, &str)]) -> Result<Session> {
     let mut b = Session::builder()?.with_optimization_level(GraphOptimizationLevel::Level1)?;
+    for (k, v) in entries {
+        b = b.with_config_entry(*k, *v)?;
+    }
     if let Some(n) = std::env::var("YELLOWMIST_THREADS").ok().and_then(|v| v.parse::<usize>().ok()) {
         b = b.with_intra_threads(n)?;
     }
+    crate::pool::add_file(path);
     Ok(b.commit_from_file(path)?)
 }
 
@@ -147,23 +156,7 @@ impl Model {
     }
 }
 
-/// Models stay loaded once used (keyed by model and precision).
-fn models() -> &'static Mutex<HashMap<(ModelRef, Precision), Arc<Model>>> {
-    static CACHE: OnceLock<Mutex<HashMap<(ModelRef, Precision), Arc<Model>>>> = OnceLock::new();
-    CACHE.get_or_init(|| Mutex::new(HashMap::new()))
-}
-
-/// Free the loaded task models (punctuation, language of every word, word boundaries).
-pub fn unload_models() {
-    models().lock().unwrap().clear();
-}
-
-pub fn load(r: &ModelRef, precision: Precision) -> Result<Arc<Model>> {
-    let cache = models();
-    if let Some(m) = cache.lock().unwrap().get(&(r.clone(), precision)) {
-        return Ok(m.clone());
-    }
-    let m = Arc::new(Model::load(r, precision)?);
-    cache.lock().unwrap().insert((r.clone(), precision), m.clone());
-    Ok(m)
+/// The loaded model (kept in the shared pool: see [`crate::pool`]).
+pub fn load(r: &ModelRef, precision: Precision, task: &str) -> Result<Arc<Model>> {
+    crate::pool::get(task, r, precision, &[], || Model::load(r, precision))
 }

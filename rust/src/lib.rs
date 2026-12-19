@@ -20,6 +20,7 @@
 mod eager;
 mod error;
 mod hub;
+pub mod pool;
 pub mod manifest;
 pub mod mend;
 mod runtime;
@@ -29,11 +30,14 @@ pub mod text;
 pub use error::{Error, Result};
 pub use manifest::{languages, prefer, preferences, ModelRef};
 pub use runtime::Precision;
+pub use pool::{loaded, memory_limit, set_memory_limit, LoadedModel};
 pub use tasks::glide::{suggest, suggest_settings, suggest_with, SuggestOptions, Suggestion};
 pub use mend::{Kind, MendResult};
 pub use tasks::mend::{apply, check, check_with, flag, flag_with, ignore, ignored, mend, mend_with, unignore, Fix, MendOptions};
 pub use tasks::punct::{punct, punct_with};
 pub use tasks::segment::{segment, segment_with};
+pub use manifest::{opt_in_default, translate_pairs, translate_sizes};
+pub use tasks::translate::{translate, translate_with, Size, TranslateOptions};
 pub use tasks::switch::{switch, switch_langs, switch_with, SwitchOptions, Word};
 
 /// Options for `punct_with` and `segment_with`.
@@ -54,10 +58,15 @@ impl Options {
 }
 
 /// Free every loaded model (each is freed once no call is still using it; they load again on the next call).
-pub fn unload() {
-    runtime::unload_models();
-    tasks::glide::unload_glide();
-    tasks::mend::unload_mend();
+/// Returns how many. See [`unload_where`], [`loaded`] and [`set_memory_limit`].
+pub fn unload() -> usize {
+    pool::unload_where(None, None)
+}
+
+/// Free one task's models (`task`: e.g. "translate"), or the ones serving a language (`lang`: e.g. "hau_Latn"), or
+/// both. Returns how many were freed.
+pub fn unload_where(task: Option<&str>, lang: Option<&str>) -> usize {
+    pool::unload_where(task, lang)
 }
 
 /// The crate version.

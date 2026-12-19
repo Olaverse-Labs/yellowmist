@@ -9,7 +9,7 @@ from ..text import nfc, pieces_at_spaces
 def segment(text: str, lang: str, precision: str = "auto", model: str | None = None, revision: str = "main", *, region: str | None = None) -> list[str]:
     """Split text into words. lang: "tha_Thai", "lao_Laoo", "khm_Khmr" or "mya_Mymr".
     Thai keeps its spaces as word breaks; for the other scripts spaces are removed first, as in training."""
-    m = load(M.pick("segment", lang, model, revision, region), precision)
+    m = load(M.pick("segment", lang, model, revision, region), precision, "segment")
     text = nfc(text)
     if lang != "tha_Thai":
         text = text.replace(" ", "")

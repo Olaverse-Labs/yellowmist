@@ -13,7 +13,7 @@ pub fn segment(text: &str, lang: &str) -> Result<Vec<String>> {
 }
 
 pub fn segment_with(text: &str, lang: &str, o: &Options) -> Result<Vec<String>> {
-    let m = load(&pick("segment", lang, o.model.as_deref(), &o.revision(), o.region.as_deref())?, o.precision)?;
+    let m = load(&pick("segment", lang, o.model.as_deref(), &o.revision(), o.region.as_deref())?, o.precision, "segment")?;
     let mut text = nfc(text);
     if lang != "tha_Thai" {
         text = text.replace(' ', "");

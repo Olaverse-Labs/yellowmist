@@ -71,6 +71,28 @@ Load a model at start-up so the first real call is fast:
 ym.preload("punct", lang="yor_Latn")
 ```
 
+## Memory
+
+Every model you use stays loaded, so the next call is fast. Together the loaded models may take up to 512 MB
+(counted as the size of their files); when a new model would go over that, the ones used longest ago are freed and
+load again if needed. A model a call is still running on is never freed mid-call. Each language or language pair is
+its own small model, so this matters most when an app uses many of them (for example translation between several
+languages).
+
+```python
+ym.set_memory_limit(256)        # MB; None or 0: no limit (or YELLOWMIST_MAX_MEMORY_MB=256)
+ym.loaded()                     # [{"task": "translate", "model": "...", "precision": "auto", "mb": 74.2, ...}, ...]
+ym.unload(task="translate")     # free one task's models; unload(lang="hau_Latn"): a language's; unload(): all
+```
+
+```js
+ym.setMemoryLimit(256);
+ym.loaded();
+await ym.unload({ task: "translate" });
+```
+
+In Rust: `set_memory_limit(Some(256.0))`, `loaded()`, `unload()` and `unload_where(Some("translate"), None)`.
+
 ## Precision
 
 Models run in int8 by default: at release, every model's int8 file matches the full-precision model on at least 99%

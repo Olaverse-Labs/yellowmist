@@ -37,9 +37,10 @@ cargo add yellowmist          # Rust
 | **Word boundaries** | Finds the words in Thai, Lao, Khmer and Burmese, which are written without spaces | 4 | stable |
 | **Next-word suggestions** | Finishes the word being typed and suggests the next words, as a keyboard does | 475 | stable |
 | **Autocorrect and tone marks** | Fixes typos and puts back missing tone marks and accents (`Mo fe lo si oja` → `Mo fẹ lọ sí ọjà`) | 307 | stable |
+| **Translation** | Translates on the device with Helsinki-NLP's OPUS-MT models, converted and checked; other pairs go through English. Convert your own Marian model with `yellowmist export-translate` | English ↔ 58 (157 opt-in), 139 direct pairs | stable |
 
 Every model is about 16 MB (8-bit), downloads the first time it is used, and gives the same results in Python, the
-browser, Node and Rust.
+browser, Node and Rust. Translation models are larger: about 36 MB (mini) to 170 MB.
 
 ## Use cases
 
@@ -67,6 +68,7 @@ ym.switch("Yaar aaj office mein bahut meetings thi", langs=["hin_Latn", "eng_Lat
 ym.segment("ภาษาไทยไม่มีช่องว่างระหว่างคำ", "tha_Thai")              # ['ภาษาไทย', 'ไม่', 'มี', ...]
 ym.suggest("Let me know if you have any ques", "eng_Latn").text   # 'tions'
 ym.mend("Toi muon di cho mua ca va thit", "vie_Latn").suggestion  # 'Tôi muốn di cho mua ca và thịt'
+ym.translate("Good morning, how are you?", "eng_Latn", "fra_Latn")
 ```
 
 **JavaScript** (browser and Node)
@@ -135,7 +137,8 @@ new Editor({ extensions: [StarterKit, YellowMist.configure({ lang: "yor_Latn" })
 | [`notebooks/`](notebooks) | the fine-tuning notebook (continue pretraining, fine-tune a task, export, share) |
 | [`docs/`](docs) | the documentation site (MkDocs) |
 
-The models are built on [Dew](https://pypi.org/project/dew-lm/), a Gated DeltaNet + attention architecture.
+The YellowMIST models are built on [Dew](https://pypi.org/project/dew-lm/), a Gated DeltaNet + attention architecture. Translation uses
+Helsinki-NLP's OPUS-MT (Marian) models, converted to ONNX.
 
 ## Development
 

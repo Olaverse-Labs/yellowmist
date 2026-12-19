@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import pool
 from .manifest import ModelRef
 
 _LOCK = threading.Lock()
@@ -65,7 +66,9 @@ class Model:
         so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
         if threads:
             so.intra_op_num_threads = threads
-        self.session = ort.InferenceSession(str(fetch(ref, name)), so, providers=["CPUExecutionProvider"])
+        path = fetch(ref, name)
+        self.session = ort.InferenceSession(str(path), so, providers=["CPUExecutionProvider"])
+        self.mb = pool.files_mb(path)
         self.outputs = self.meta["outputs"]
 
     def token(self, t: str) -> int:
@@ -92,6 +95,6 @@ class Model:
         return out
 
 
-@lru_cache(maxsize=32)
-def load(ref: ModelRef, precision: str = "auto") -> Model:
-    return Model(ref, precision)
+def load(ref: ModelRef, precision: str = "auto", task: str = "model") -> Model:
+    """The loaded model (kept in the shared pool: see yellowmist.pool)."""
+    return pool.get(task, ref, precision, lambda: Model(ref, precision))

@@ -53,7 +53,7 @@ def switch(text: str, langs: list[str] | None = None, region: str | None = None,
         ref = M.ref("switch", region)
     else:
         ref = M.for_text("switch", text)
-    m = load(ref, precision)
+    m = load(ref, precision, "switch")
     labels = _classes(m)
     allow = None
     if langs:

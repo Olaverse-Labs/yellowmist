@@ -81,6 +81,7 @@ nav:
       - Word boundaries: segmentation.md
       - Next-word suggestions: suggestions.md
       - Autocorrect and tone marks: autocorrect.md
+      - Translation: translation.md
   - JavaScript and the browser: javascript.md
   - Rust: rust.md
   - Editor plugins: editor-plugins.md

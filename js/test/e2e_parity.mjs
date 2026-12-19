@@ -17,6 +17,27 @@ for await (const line of createInterface({ input: process.stdin })) {
     const p = c.precision && c.precision !== "auto" ? c.precision : undefined;
     if (c.ignore) ym.ignore(c.ignore, c.lang);
     switch (c.task) {
+      case "translate": out = { ok: await ym.translate(c.text, { from: c.from, to: c.to, size: c.size ?? "auto", pivot: c.pivot ?? true, allowOptIn: c.allow_opt_in ?? false, precision: p }) }; break;
+      case "memory": {
+        await ym.unload();
+        ym.setMemoryLimit(c.limit);
+        try {
+          for (const [a, b] of c.pairs) await ym.translate("The weather is fine today.", { from: a, to: b, allowOptIn: true });
+          if (c.mend) await ym.mend("Mo fe lo si oja", c.mend);
+          if (c.punct) await ym.punct("bawo ni o se wa", c.punct);
+          const seen = ym.loaded().map(m => [m.task, m.model, m.mb]);
+          const n = c.unload_task || c.unload_lang ? await ym.unload({ task: c.unload_task ?? undefined, lang: c.unload_lang ?? undefined }) : -1;
+          out = { ok: [seen, n, ym.loaded().map(m => [m.task, m.model])] };
+        } finally { ym.setMemoryLimit(512); await ym.unload(); }
+        break;
+      }
+      case "busy": {
+        await ym.unload();
+        ym.setMemoryLimit(1);
+        try { out = { ok: await Promise.all(c.pairs.map(([a, b]) => ym.translate(c.text, { from: a, to: b }))) }; }
+        finally { ym.setMemoryLimit(512); await ym.unload(); }
+        break;
+      }
       case "punct": out = { ok: await ym.punct(c.text, c.lang, { precision: p }) }; break;
       case "segment": out = { ok: await ym.segment(c.text, c.lang, { precision: p }) }; break;
       case "switch": out = { ok: (await ym.switch(c.text, { langs: c.langs ?? undefined, precision: p })).map(w => [w.text, w.lang, r4(w.score)]) }; break;

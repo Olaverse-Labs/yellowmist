@@ -4,7 +4,7 @@ use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, OnceLock};
 
 use crate::error::Result;
-use crate::manifest::{pick, ModelRef};
+use crate::manifest::pick;
 use crate::mend::lexicon::lower;
 use crate::mend::{split_core, Kind, MendModel, MendResult, Over};
 use crate::runtime::Precision;
@@ -58,15 +58,6 @@ impl MendOptions {
     }
 }
 
-fn models() -> &'static Mutex<HashMap<(ModelRef, Precision), Arc<MendModel>>> {
-    static M: OnceLock<Mutex<HashMap<(ModelRef, Precision), Arc<MendModel>>>> = OnceLock::new();
-    M.get_or_init(|| Mutex::new(HashMap::new()))
-}
-
-/// Free the loaded autocorrect models (each is freed once no call is still using it).
-pub fn unload_mend() {
-    models().lock().unwrap().clear();
-}
 
 // --- words never changed ----------------------------------------------------------------------------------------
 fn ignores() -> &'static Mutex<HashMap<String, HashSet<String>>> {
@@ -113,14 +104,8 @@ fn ignored_set(lang: &str) -> HashSet<String> {
 }
 
 fn model(lang: &str, o: &MendOptions) -> Result<Arc<MendModel>> {
-    let cache = models();
     let r = pick("mend", lang, o.model.as_deref(), o.revision.as_deref().unwrap_or("main"), o.region.as_deref())?;
-    if let Some(m) = cache.lock().unwrap().get(&(r.clone(), o.precision)) {
-        return Ok(m.clone());
-    }
-    let m = Arc::new(MendModel::load(&r, o.precision)?);
-    cache.lock().unwrap().insert((r, o.precision), m.clone());
-    Ok(m)
+    crate::pool::get("mend", &r, o.precision, &[], || MendModel::load(&r, o.precision))
 }
 
 /// Fix typos and real-word errors, and put back missing tone marks and accents. `text` in the result is what to show:

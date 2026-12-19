@@ -10,6 +10,7 @@ All models are on Hugging Face under [olaverse](https://huggingface.co/olaverse)
 | Word boundaries | `YellowMIST-Segment-1.0-SEA` | 4 | about 16 MB int8 |
 | Next-word suggestions | `YellowMIST-Glide-1.1` (a folder per region); `YellowMIST-Glide-1.0` for 48 languages | 475 | about 21 MB int8 |
 | Autocorrect and tone marks | `YellowMIST-Mend-1.1` (a folder per language group: AFRICA, SCRIPTS, LATIN); `YellowMIST-Mend-1.0` for 54 languages | 307 | about 40 MB int8 (1.1) or 12 MB (1.0), plus a word list per language |
+| Translation | `YellowMIST-Translate-OPUS-MT` (Helsinki-NLP OPUS-MT, converted; a folder per pair and size) | English ↔ 58 (157 opt-in), 139 direct pairs | about 36 MB (mini) to 170 MB int8 |
 
 Regions: WA (West Africa), ESA (Central, East and Southern Africa), AMR (Americas), AP (Asia-Pacific, Latin script),
 EU (Europe), AR (Arabic script), INN (North Indic), INS (South Indic), CY (Cyrillic), ET (Ethiopic), OA (Greek, Hebrew,
@@ -62,5 +63,6 @@ The task pages have the details:
 - [Word boundaries](segmentation.md): level with the standard open tools for Thai, Lao and Burmese.
 - [Suggestions](suggestions.md): stable; per-language results in the model cards.
 - [Autocorrect](autocorrect.md): per-language modes and results in the model card.
+- [Translation](translation.md): chrF on FLORES-200 for every pair in the model card; pairs below 35 are opt-in.
 
 All scores are on held-out text the models never saw in training.

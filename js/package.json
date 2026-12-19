@@ -1,6 +1,6 @@
 {
   "name": "yellowmist",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Tiny on-device text models for every language your users type: punctuation, language of every word, word segmentation. Browser and Node.",
   "type": "module",
   "main": "./dist/index.js",

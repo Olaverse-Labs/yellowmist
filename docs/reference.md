@@ -16,7 +16,12 @@ go in a final object (`{ langs, precision, model }`).
 | `check(text, lang, kinds=..., range=...)` | `check(text, lang, { kinds, range, ... })` | `[Fix(start, end, before, after, kind), ...]` |
 | `apply(text, fixes)` | `apply(text, fixes)` | the text with those fixes made |
 | `ignore(*words, lang=None)`, `unignore(...)`, `ignored(lang=None)` | `ignore(words, lang?)`, `unignore(...)`, `ignored(lang?)` | words autocorrect never changes |
-| `unload()` | `unload()` | frees every loaded model |
+| `translate(text, src, tgt, size=, pivot=, allow_opt_in=)` | `translate(text, { from, to, size, pivot, allowOptIn })` | the translated text ([Translation](translation.md)) |
+| `translate_pairs(include_opt_in=None)` | `translatePairs(includeOptIn?)` | `["eng_Latn>fra_Latn", ...]` |
+| `translate_sizes(src, tgt)` | `translateSizes(from, to)` | `["standard", "mini"]`, `["standard"]` or `["mini"]` |
+| `unload(task=None, lang=None)` | `unload({ task, lang })` | frees loaded models (all, one task's, or a language's); returns how many |
+| `loaded()` | `loaded()` | the models in memory: task, model, precision, MB, seconds since last use |
+| `set_memory_limit(mb)`, `memory_limit()` | `setMemoryLimit(mb)`, `memoryLimit()` | most memory the loaded models may take together ([Memory](getting-started.md#memory)) |
 
 Every task also takes:
 
@@ -63,6 +68,9 @@ yellowmist segment "text" --lang tha_Thai
 yellowmist suggest "text typed so far" --lang eng_Latn
 yellowmist languages punct
 yellowmist download punct --lang yor_Latn
+yellowmist translate "text" --from eng_Latn --to fra_Latn [--size mini] [--allow-opt-in] [--no-pivot] [--model ./mine]
+yellowmist translate-pairs [--include-opt-in]
+yellowmist export-translate Helsinki-NLP/opus-mt-en-ha --out ./en-ha [--from ... --to ...] [--targets JSON] [--push me/repo]
 ```
 
 ## Training (`pip install "yellowmist[train]"`)

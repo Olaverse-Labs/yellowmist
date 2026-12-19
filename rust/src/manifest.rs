@@ -32,9 +32,84 @@ fn stable() -> String {
     "stable".into()
 }
 
+/// One translation pair's model ("eng_Latn>fra_Latn").
+#[derive(Debug, Clone, Deserialize)]
+pub struct TranslateEntry {
+    pub repo: String,
+    pub revision: String,
+    /// The model's folder when the pair has one size (older manifests).
+    #[serde(default)]
+    pub subfolder: String,
+    /// Size ("standard", "mini") -> the model's folder in `repo`.
+    #[serde(default)]
+    pub sizes: BTreeMap<String, String>,
+    /// Opt-in pairs (training data with an unclear licence) are used only when asked for.
+    #[serde(default)]
+    pub opt_in: bool,
+    #[serde(default)]
+    pub opt_in_reason: Option<String>,
+}
+
+impl TranslateEntry {
+    pub fn sizes(&self) -> BTreeMap<String, String> {
+        if self.sizes.is_empty() {
+            BTreeMap::from([("standard".to_string(), self.subfolder.clone())])
+        } else {
+            self.sizes.clone()
+        }
+    }
+}
+
 #[derive(Debug, Clone, Deserialize)]
 pub struct Manifest {
     pub tasks: BTreeMap<String, TaskEntry>,
+    #[serde(default)]
+    pub translate: BTreeMap<String, TranslateEntry>,
+}
+
+/// YELLOWMIST_ALLOW_OPT_IN=1 makes opt-in translation models usable by default (`TranslateOptions::default()`).
+pub fn opt_in_default() -> bool {
+    std::env::var("YELLOWMIST_ALLOW_OPT_IN")
+        .map(|v| matches!(v.trim().to_lowercase().as_str(), "1" | "true" | "yes" | "on"))
+        .unwrap_or(false)
+}
+
+/// Every built-in translation pair, e.g. "eng_Latn>fra_Latn". Opt-in pairs only when asked
+/// (pass `opt_in_default()` to follow YELLOWMIST_ALLOW_OPT_IN).
+pub fn translate_pairs(include_opt_in: bool) -> Vec<String> {
+    state().lock().unwrap().translate.iter().filter(|(_, e)| include_opt_in || !e.opt_in).map(|(k, _)| k.clone()).collect()
+}
+
+/// The model sizes built in for a pair: ["standard", "mini"], ["standard"] or ["mini"].
+pub fn translate_sizes(from: &str, to: &str) -> Vec<String> {
+    let m = state().lock().unwrap();
+    match m.translate.get(&format!("{from}>{to}")) {
+        Some(e) => ["standard", "mini"].iter().filter(|z| e.sizes().contains_key(**z)).map(|z| z.to_string()).collect(),
+        None => vec![],
+    }
+}
+
+pub(crate) fn translate_entry(key: &str) -> Option<TranslateEntry> {
+    state().lock().unwrap().translate.get(key).cloned()
+}
+
+/// The pair's model of the given size ("auto": standard, or mini when that is the only one).
+pub(crate) fn translate_ref(key: &str, size: &str) -> Result<ModelRef> {
+    let e = translate_entry(key).ok_or_else(|| Error::YellowMist(format!("no translation model for {key}")))?;
+    let zs = e.sizes();
+    let z = if size == "auto" { if zs.contains_key("standard") { "standard" } else { "mini" } } else { size };
+    let sub = zs.get(z).ok_or_else(|| {
+        Error::YellowMist(format!("no '{z}' model for {key}; sizes: {}", zs.keys().cloned().collect::<Vec<_>>().join(", ")))
+    })?;
+    Ok(ModelRef {
+        task: "translate".into(),
+        region: key.into(),
+        repo: e.repo.clone(),
+        revision: e.revision.clone(),
+        subfolder: sub.clone(),
+        languages: key.split('>').map(String::from).collect(),
+        stability: "stable".into(),
+    })
 }
 
 /// One model: the repo, its pinned revision, and the folder inside the repo ("" = the repo root).

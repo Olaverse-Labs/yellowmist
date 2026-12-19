@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yellowmist"
-version = "0.2.0"
+version = "0.3.0"
 description = "Tiny on-device text models for every language your users type: punctuation, language of every word, word segmentation."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -21,6 +21,7 @@ dependencies = ["numpy>=1.21", "onnxruntime>=1.17", "huggingface_hub>=0.23", "to
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+export = ["torch>=2.4", "transformers>=4.40", "sentencepiece", "sacremoses", "onnx>=1.15", "langcodes[data]>=3.4"]
 train = ["torch>=2.4", "dew-lm[hf]>=1.0", "transformers>=4.44,<4.47", "onnx>=1.15", "safetensors"]
 
 [project.scripts]

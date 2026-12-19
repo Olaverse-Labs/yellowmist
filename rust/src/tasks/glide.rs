@@ -7,7 +7,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::io::{BufRead, BufReader};
-use std::sync::{Arc, Mutex, OnceLock};
+use std::sync::{Arc, Mutex};
 
 use flate2::read::GzDecoder;
 use ort::session::Session;
@@ -336,23 +336,8 @@ impl Glide {
     }
 }
 
-fn models() -> &'static Mutex<HashMap<(ModelRef, Precision), Arc<Mutex<Glide>>>> {
-    static M: OnceLock<Mutex<HashMap<(ModelRef, Precision), Arc<Mutex<Glide>>>>> = OnceLock::new();
-    M.get_or_init(|| Mutex::new(HashMap::new()))
-}
-
-/// Free the loaded suggestion models.
-pub fn unload_glide() {
-    models().lock().unwrap().clear();
-}
-
 fn get(r: &ModelRef, precision: Precision) -> Result<Arc<Mutex<Glide>>> {
-    if let Some(g) = models().lock().unwrap().get(&(r.clone(), precision)) {
-        return Ok(g.clone());
-    }
-    let g = Arc::new(Mutex::new(Glide::load(r, precision)?));
-    models().lock().unwrap().insert((r.clone(), precision), g.clone());
-    Ok(g)
+    crate::pool::get("glide", r, precision, &[], || Glide::load(r, precision).map(Mutex::new))
 }
 
 fn num(s: &serde_json::Map<String, Value>, k: &str) -> Option<f64> {

@@ -1,6 +1,24 @@
 # Changelog
 
-Every change to the main branch is released as `0.2.N` on PyPI, npm and crates.io (`0.1.N` before 0.2.0).
+Every change to the main branch is released as `0.3.N` on PyPI, npm and crates.io (`0.2.N` before 0.3.0, `0.1.N` before 0.2.0).
+
+## 0.3.0
+
+- **Translation:** `translate(text, src, tgt)` in Python, JavaScript and Rust, with Helsinki-NLP's
+  OPUS-MT models converted to ONNX ([`olaverse/YellowMIST-Translate-OPUS-MT`](https://huggingface.co/olaverse/YellowMIST-Translate-OPUS-MT)).
+  English to and from 58 languages by default (93 pairs), 157 with opt-in pairs, plus 139 direct pairs between other
+  languages where they beat the route through English; other pairs go through English.
+  `size="mini"` picks Helsinki's tiny model where there is one (23 pairs). Each conversion is checked against the
+  original and scored on FLORES-200 ([Translation](translation.md)).
+- **Memory limit:** every task's models now share one memory limit (512 MB by default; `set_memory_limit(mb)`,
+  `YELLOWMIST_MAX_MEMORY_MB`): when a new model would go over it, the ones used longest ago are freed. A model a call
+  is still running on is never freed mid-call. `loaded()` lists the models in memory; `unload()` now also frees
+  translation models and can free one task's or one language's (`unload(task=..., lang=...)`; JavaScript
+  `unload({ task, lang })`, Rust `unload_where`). `unload()` returns how many it freed.
+- Opt-in pairs (chrF below 35 on FLORES-200, or JW300 in the original training data) are used only with
+  `allow_opt_in=True`, or by default with `YELLOWMIST_ALLOW_OPT_IN=1`.
+- `yellowmist export-translate` converts any Marian model (`pip install "yellowmist[export]"`), and `model=` uses it.
+- `translate_pairs()`, `translate_sizes()`; CLI `translate`, `translate-pairs`, `export-translate`.
 
 ## 0.2.0
 

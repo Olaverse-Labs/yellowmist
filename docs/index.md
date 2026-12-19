@@ -29,6 +29,7 @@
 | Word boundaries | Finds the words in Thai, Lao, Khmer and Burmese, which are written without spaces. | stable | [Segmentation](segmentation.md) |
 | Next-word suggestions | Suggests the next word or phrase as someone types, in 475 languages. | stable | [Suggestions](suggestions.md) |
 | Autocorrect and tone marks | Fixes typos and real-word errors, and puts back missing tone marks and accents, in 307 languages. | stable | [Autocorrect](autocorrect.md) |
+| Translation | Translates on the device with Helsinki-NLP's OPUS-MT models (English ↔ 58 languages, 157 opt-in, plus 139 direct pairs; other pairs through English), or your own Marian model. | stable | [Translation](translation.md) |
 
 Each model is about 16 MB, downloads the first time you use it, and runs on an ordinary CPU.
 

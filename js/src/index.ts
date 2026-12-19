@@ -15,13 +15,15 @@ import { config, type Config } from "./hub.js";
 import { YellowMistError, customRef, forLanguage, languages, manifest, prefer, preferences, ref, registerModel, setManifest } from "./manifest.js";
 import { fetchJson } from "./hub.js";
 import type { ModelOptions } from "./options.js";
-import { load, setOrt, unloadModels, type Precision } from "./runtime.js";
+import { setOrt, withModel, type Precision } from "./runtime.js";
+import { loaded, memoryLimit, setMemoryLimit, unloadModels, type LoadedModel } from "./pool.js";
 import { punct } from "./tasks/punct.js";
 import { segment } from "./tasks/segment.js";
 import { switchLangs, type SwitchOptions, type Word } from "./tasks/switch.js";
-import { setGlideOrt, suggest, suggestSettings, unloadGlide, type Suggestion, type SuggestOptions } from "./tasks/glide.js";
-import { apply, check, flag, ignore, ignored, mend, setMendOrt, unignore, unloadMend, type CheckOptions, type Fix, type MendOptions } from "./tasks/mend.js";
+import { load as loadGlide, setGlideOrt, suggest, suggestSettings, type Suggestion, type SuggestOptions } from "./tasks/glide.js";
+import { apply, check, flag, ignore, ignored, mend, preloadMend, setMendOrt, unignore, type CheckOptions, type Fix, type MendOptions } from "./tasks/mend.js";
 import type { Kind, MendResult } from "./mend/system.js";
+import { translate, translatePairs, translateSizes, type TranslateOptions } from "./tasks/translate.js";
 
 export const version = "0.2.0";
 
@@ -50,7 +52,10 @@ export function tasks(): Record<string, string> {
 export async function preload(task: string, opts: { lang?: string; region?: string; precision?: Precision; model?: string }): Promise<void> {
   const r = opts.model ? customRef(task, opts.model) : opts.region ? ref(task, opts.region) : opts.lang ? forLanguage(task, opts.lang) : null;
   if (!r) throw new YellowMistError("preload needs lang or region");
-  await load(r, opts.precision ?? "auto");
+  const precision = opts.precision ?? "auto";
+  if (task === "mend") await preloadMend(r, precision);
+  else if (task === "glide") await loadGlide(opts.lang ?? "", { model: opts.model, region: opts.region, precision });
+  else await withModel(task, r, precision, () => undefined);
 }
 
 /** Use your own model (a Hub repo id or a base URL) for a task's languages, ahead of the built-in models. The
@@ -70,10 +75,12 @@ export async function register(task: string, source: string, opts: { languages?:
   return langs!;
 }
 
-/** Free every loaded model (they load again on the next call). */
-export async function unload(): Promise<void> {
-  await Promise.all([unloadModels(), unloadGlide(), unloadMend()]);
+/** Free loaded models (they load again on the next call): every one, or one task's ({ task: "translate" }), or
+ * the ones serving a language ({ lang: "hau_Latn" }), or both. Returns how many were freed. A call still running on
+ * a model finishes first. See loaded() and setMemoryLimit(). */
+export async function unload(opts: { task?: string; lang?: string } = {}): Promise<number> {
+  return unloadModels(opts);
 }
 
-export { punct, segment, switchLangs, switchLangs as switch, suggest, suggestSettings, mend, flag, check, apply, ignore, unignore, ignored, languages, prefer, preferences, YellowMistError };
-export type { Word, SwitchOptions, Precision, Config, Suggestion, SuggestOptions, MendResult, MendOptions, CheckOptions, Fix, Kind, ModelOptions };
+export { loaded, memoryLimit, setMemoryLimit, translate, translatePairs, translateSizes, punct, segment, switchLangs, switchLangs as switch, suggest, suggestSettings, mend, flag, check, apply, ignore, unignore, ignored, languages, prefer, preferences, YellowMistError };
+export type { LoadedModel, TranslateOptions, Word, SwitchOptions, Precision, Config, Suggestion, SuggestOptions, MendResult, MendOptions, CheckOptions, Fix, Kind, ModelOptions };

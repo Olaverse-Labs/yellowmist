@@ -1,9 +1,8 @@
 """Autocorrect and tone-mark / accent restoration (YellowMIST Mend), one model for all its languages."""
 from __future__ import annotations
 
-from functools import lru_cache
-
 from .. import manifest as M
+from .. import pool
 import unicodedata as ud
 
 from ..mend.system import KINDS, Fix, MendModel, MendResult, split_core
@@ -11,9 +10,8 @@ from ..runtime import fetch
 from ..text import nfc, pieces_at_spaces, pieces_with_tokens
 
 
-@lru_cache(maxsize=2)
 def _load(ref, precision: str) -> MendModel:
-    return MendModel(lambda f: fetch(ref, f), precision)
+    return pool.get("mend", ref, precision, lambda: MendModel(lambda f: fetch(ref, f), precision))
 
 
 def _model(lang: str, precision: str, model: str | None = None, revision: str = "main", region: str | None = None) -> MendModel:

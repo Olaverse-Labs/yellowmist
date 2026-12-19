@@ -66,6 +66,10 @@ def main() -> None:
         out["tasks"][task] = {"stability": stability, "models": models, "home": dict(sorted(home.items()))}
         print(task, len(models), "regions,", len(home), "languages")
     p = Path(__file__).resolve().parents[1] / "yellowmist" / "manifest.json"
+    if p.exists():                       # translation pairs come from tools/translate_manifest.py: keep them
+        old = json.load(open(p, encoding="utf-8"))
+        if "translate" in old:
+            out["translate"] = old["translate"]
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print("wrote", p)
 

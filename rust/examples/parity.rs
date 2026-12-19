@@ -4,7 +4,50 @@
 
 use std::io::BufRead;
 
-use yellowmist::{Precision, SuggestOptions, SwitchOptions};
+use yellowmist::{Precision, Size, SuggestOptions, SwitchOptions, TranslateOptions};
+
+fn pairs(c: &serde_json::Value) -> Vec<(String, String)> {
+    c["pairs"].as_array().map(|a| a.iter().map(|p| (p[0].as_str().unwrap().to_string(), p[1].as_str().unwrap().to_string())).collect()).unwrap_or_default()
+}
+
+fn memory(c: &serde_json::Value) -> yellowmist::Result<serde_json::Value> {
+    yellowmist::unload();
+    yellowmist::set_memory_limit(c["limit"].as_f64());
+    let run = || -> yellowmist::Result<serde_json::Value> {
+        for (a, b) in pairs(c) {
+            yellowmist::translate_with("The weather is fine today.", &a, &b, &TranslateOptions { allow_opt_in: true, ..Default::default() })?;
+        }
+        if let Some(l) = c["mend"].as_str() {
+            yellowmist::mend("Mo fe lo si oja", l)?;
+        }
+        if let Some(l) = c["punct"].as_str() {
+            yellowmist::punct("bawo ni o se wa", l)?;
+        }
+        let seen: Vec<serde_json::Value> = yellowmist::loaded().iter().map(|m| serde_json::json!([m.task, m.model, m.mb])).collect();
+        let (t, l) = (c["unload_task"].as_str(), c["unload_lang"].as_str());
+        let n: i64 = if t.is_some() || l.is_some() { yellowmist::unload_where(t, l) as i64 } else { -1 };
+        let left: Vec<serde_json::Value> = yellowmist::loaded().iter().map(|m| serde_json::json!([m.task, m.model])).collect();
+        Ok(serde_json::json!([seen, n, left]))
+    };
+    let out = run();
+    yellowmist::set_memory_limit(Some(512.0));
+    yellowmist::unload();
+    out
+}
+
+fn busy(c: &serde_json::Value) -> yellowmist::Result<serde_json::Value> {
+    yellowmist::unload();
+    yellowmist::set_memory_limit(Some(1.0));
+    let text = c["text"].as_str().unwrap_or("").to_string();
+    let ps = pairs(c);
+    let outs: Vec<yellowmist::Result<String>> = std::thread::scope(|s| {
+        let hs: Vec<_> = ps.iter().map(|(a, b)| { let t = &text; s.spawn(move || yellowmist::translate(t, a, b)) }).collect();
+        hs.into_iter().map(|h| h.join().unwrap()).collect()
+    });
+    yellowmist::set_memory_limit(Some(512.0));
+    yellowmist::unload();
+    Ok(serde_json::json!(outs.into_iter().collect::<yellowmist::Result<Vec<String>>>()?))
+}
 
 fn main() {
     for line in std::io::stdin().lock().lines() {
@@ -45,6 +88,18 @@ fn main() {
             }
             "apply_check" => yellowmist::check_with(text, lang, &yellowmist::MendOptions { precision, ..Default::default() }, None)
                 .map(|fs| serde_json::json!(yellowmist::apply(text, &fs))),
+            "translate" => {
+                let o = TranslateOptions {
+                    precision,
+                    size: match c["size"].as_str() { Some("mini") => Size::Mini, Some("standard") => Size::Standard, _ => Size::Auto },
+                    pivot: c["pivot"].as_bool().unwrap_or(true),
+                    allow_opt_in: c["allow_opt_in"].as_bool().unwrap_or(false),
+                    ..Default::default()
+                };
+                yellowmist::translate_with(text, c["from"].as_str().unwrap_or(""), c["to"].as_str().unwrap_or(""), &o).map(|s| serde_json::json!(s))
+            }
+            "memory" => memory(&c),
+            "busy" => busy(&c),
             "punct" => yellowmist::punct_with(text, lang, &yellowmist::Options { precision, ..Default::default() }).map(|s| serde_json::json!(s)),
             "segment" => yellowmist::segment_with(text, lang, &yellowmist::Options { precision, ..Default::default() }).map(|s| serde_json::json!(s)),
             "switch" => {

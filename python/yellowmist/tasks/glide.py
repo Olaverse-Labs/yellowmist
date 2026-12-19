@@ -11,11 +11,11 @@ import gzip
 import json
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from functools import lru_cache
 
 import numpy as np
 
 from .. import manifest as M
+from .. import pool
 from ..runtime import fetch
 from . import glide_decode as D
 from .glide_steps import Steps
@@ -41,6 +41,7 @@ class _Glide:
         so = ort.SessionOptions()      # basic: no kernel fusions, so every ONNX Runtime build gives the same numbers
         so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
         self.sess = ort.InferenceSession(str(fetch(ref, name)), so, providers=["CPUExecutionProvider"])
+        self.mb = pool.files_mb(fetch(ref, name))
         self.step = Steps(self.sess) if self.cfg.get("runtime") == "step" else None    # Glide 1.1 (Dew): one token per call
         V = self.tok.get_vocab_size()
         self.strs = [self.tok.decode([i]) for i in range(V)]
@@ -119,9 +120,8 @@ class _Glide:
         return (s, conf) if conf >= th and len(s) >= min_chars else ("", 0.0)
 
 
-@lru_cache(maxsize=8)
 def _load(ref, precision: str) -> _Glide:
-    return _Glide(ref, precision)
+    return pool.get("glide", ref, precision, lambda: _Glide(ref, precision))
 
 
 _UNSET = object()

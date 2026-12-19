@@ -68,7 +68,7 @@ export interface MendResult {
 export class MendModel {
   meta: any; cal: any = {}; labels: string[] = []; legal: Record<string, Record<string, number[]>> = {};
   langs: string[] = []; K = 8; charId = new Map<string, number>(); L = 256; CLEN = 20; MAXC = 8;
-  fw: number[] = []; fb = 0; enc: any; cand: any; o: any;
+  fw: number[] = []; fb = 0; enc: any; cand: any; o: any; mb = 0;
   labId = new Map<string, number>(); usesTm = false; usesLx = false;
   private lex = new Map<string, Promise<Lexicon | null>>();
   constructor(public ref: ModelRef) {}
@@ -86,8 +86,10 @@ export class MendModel {
     m.usesTm = inputs.includes("tm"); m.usesLx = inputs.includes("lx");
     const encFile = precision === "fp32" ? m.meta.files.encoder_fp32 : precision === "int8" ? m.meta.files.encoder_int8
       : m.meta.recommended_encoder;
-    m.enc = await createSession(ort, await fetchBytes(ref, encFile));
-    m.cand = await createSession(ort, await fetchBytes(ref, m.meta.files.cand));
+    const eb = await fetchBytes(ref, encFile), cb = await fetchBytes(ref, m.meta.files.cand);
+    m.enc = await createSession(ort, eb);
+    m.cand = await createSession(ort, cb);
+    m.mb = (eb.length + cb.length) / 1e6;
     m.L = m.meta.length; m.CLEN = m.meta.clen; m.MAXC = m.meta.maxc;
     m.fw = m.meta.feat.weight; m.fb = m.meta.feat.bias;
     return m;

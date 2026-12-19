@@ -44,7 +44,7 @@ def punct(text: str, lang: str, precision: str = "auto", model: str | None = Non
     Existing punctuation is removed first, so the output is the model's own.
     model: use your own model for this call (a Hub repo id or a local folder, e.g. one made with yellowmist.train).
     region: a region code (e.g. "WA") to use instead of the language's default region (see yellowmist.prefer)."""
-    m = load(M.pick("punct", lang, model, revision, region), precision)
+    m = load(M.pick("punct", lang, model, revision, region), precision, "punct")
     pm = punct_map(lang)
     s = "".join(c for c in nfc(text) if c not in pm and c not in DROP).lower()
     s = " ".join(s.split())

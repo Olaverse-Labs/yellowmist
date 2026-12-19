@@ -9,6 +9,7 @@ import { gunzipLines } from "../gz.js";
 import { createSession, runSerial, type Precision } from "../runtime.js";
 import { Decoder, splitWord } from "./glide_decode.js";
 import { glideSettings } from "../eager.js";
+import { use } from "../pool.js";
 
 export interface Suggestion { text: string; source: "glide" | "bigram" | ""; score: number }
 
@@ -87,6 +88,7 @@ class Glide {
   strs: string[] = []; special = new Set<number>(); ctx = 512; decoder!: Decoder;
   bigrams = new Map<string, { bi: Map<string, Map<string, number>>; byPrefix: Map<string, [string, number][]> } | null>();
   step: Steps | null = null;
+  mb = 0;
   constructor(public ref: ModelRef) {}
 
   static async load(ref: ModelRef, precision: Precision): Promise<Glide> {
@@ -96,7 +98,9 @@ class Glide {
     g.cal = await fetchJson(ref, "calibration.json");
     g.tok = new ByteBPE(await fetchJson(ref, "tokenizer.json"));
     const file = precision === "fp32" ? "model.onnx" : "model.int8.onnx";
-    g.session = await createSession(g.o, await fetchBytes(ref, file));
+    const bytes = await fetchBytes(ref, file);
+    g.session = await createSession(g.o, bytes);
+    g.mb = bytes.length / 1e6;
     for (let i = 0; i < g.tok.size; i++) g.strs.push(g.tok.decodeOne(i));
     const eot = g.tok.tokenToId(g.cfg.eot_token ?? "<|endoftext|>");
     if (eot !== undefined) g.special.add(eot);
@@ -106,6 +110,8 @@ class Glide {
     g.decoder = new Decoder((ids) => g.logits(ids), g.strs.map((t, i) => (g.special.has(i) ? "" : t)), g.special);
     return g;
   }
+
+  async release(): Promise<void> { await this.session?.release?.(); }
 
   settings(lang: string): any { return { ...(this.cal.default ?? {}), ...(this.cal.per_lang?.[lang] ?? {}) }; }
 
@@ -190,15 +196,6 @@ class Glide {
   }
 }
 
-const cache = new Map<string, Promise<Glide>>();
-
-/** Free the loaded suggestion models. */
-export async function unloadGlide(): Promise<void> {
-  const all = [...cache.values()];
-  cache.clear();
-  for (const p of all) { try { await (await p).session?.release?.(); } catch { /* already gone */ } }
-}
-
 export interface SuggestOptions extends ModelOptions {
   /** Glide's confidence cutoff, 0-1 (higher: fewer, safer suggestions); default: the language's calibrated value */
   cutoff?: number;
@@ -212,38 +209,41 @@ export interface SuggestOptions extends ModelOptions {
   eagerness?: number;
 }
 
-/** @internal for parity checks */
-export async function load(lang: string, opts: ModelOptions): Promise<Glide> {
+function withGlide<R>(lang: string, opts: ModelOptions, fn: (g: Glide) => R | Promise<R>): Promise<R> {
   const r = pick("glide", lang, opts.model, opts.revision, opts.region);
-  const key = `${r.repo}@${r.revision}/${r.subfolder ?? ""}:${opts.precision ?? "auto"}`;   // one repo can hold a model per region
-  let p = cache.get(key);
-  if (!p) { p = Glide.load(r, opts.precision ?? "auto"); cache.set(key, p); p.catch(() => cache.delete(key)); }
-  return p;
+  const precision = opts.precision ?? "auto";
+  return use("glide", r, precision, () => Glide.load(r, precision), fn);
+}
+
+/** @internal for parity checks */
+export function load(lang: string, opts: ModelOptions): Promise<Glide> {
+  return withGlide(lang, opts, g => g);
 }
 
 /** The calibrated settings `suggest` uses for `lang` (glide_cutoff, bigram_cutoff, min_chars, ...). */
 export async function suggestSettings(lang: string, opts: ModelOptions = {}): Promise<Record<string, any>> {
-  return (await load(lang, opts)).settings(lang);
+  return withGlide(lang, opts, g => g.settings(lang));
 }
 
 /** What to suggest after `text` (typed so far, cursor at the end) in language `lang`. text is "" when nothing is
  * confident enough to show. Each setting can be overridden in `opts`. Runs the network several times; for live
  * typing, call it from a Web Worker. */
 export async function suggest(text: string, lang: string, opts: SuggestOptions = {}): Promise<Suggestion> {
-  const g = await load(lang, opts);
-  let s = g.settings(lang);
-  if (opts.eagerness !== undefined && opts.eagerness !== null) s = glideSettings(s, opts.eagerness);
-  if (opts.cutoff !== undefined) s.glide_cutoff = opts.cutoff;
-  if (opts.bigramCutoff !== undefined) s.bigram_cutoff = opts.bigramCutoff;
-  if (opts.minChars !== undefined) s.min_chars = opts.minChars;
-  const mc = Number(s.min_chars ?? 4);
-  if (s.glide_cutoff !== null && s.glide_cutoff !== undefined) {
-    const [t, sc] = await g.glide(text, lang, Number(s.glide_cutoff), mc);
-    if (t) return { text: t, source: "glide", score: sc };
-  }
-  if (opts.fallback !== false && s.bigram_cutoff !== null && s.bigram_cutoff !== undefined) {
-    const [t, sc] = await g.bigram(text, lang, Number(s.bigram_cutoff), mc);
-    if (t) return { text: t, source: "bigram", score: sc };
-  }
-  return { text: "", source: "", score: 0 };
+  return withGlide(lang, opts, async (g) => {
+    let s = g.settings(lang);
+    if (opts.eagerness !== undefined && opts.eagerness !== null) s = glideSettings(s, opts.eagerness);
+    if (opts.cutoff !== undefined) s.glide_cutoff = opts.cutoff;
+    if (opts.bigramCutoff !== undefined) s.bigram_cutoff = opts.bigramCutoff;
+    if (opts.minChars !== undefined) s.min_chars = opts.minChars;
+    const mc = Number(s.min_chars ?? 4);
+    if (s.glide_cutoff !== null && s.glide_cutoff !== undefined) {
+      const [t, sc] = await g.glide(text, lang, Number(s.glide_cutoff), mc);
+      if (t) return { text: t, source: "glide", score: sc };
+    }
+    if (opts.fallback !== false && s.bigram_cutoff !== null && s.bigram_cutoff !== undefined) {
+      const [t, sc] = await g.bigram(text, lang, Number(s.bigram_cutoff), mc);
+      if (t) return { text: t, source: "bigram", score: sc };
+    }
+    return { text: "", source: "", score: 0 };
+  });
 }

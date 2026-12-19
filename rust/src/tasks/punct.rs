@@ -57,7 +57,7 @@ pub fn punct(text: &str, lang: &str) -> Result<String> {
 }
 
 pub fn punct_with(text: &str, lang: &str, o: &Options) -> Result<String> {
-    let m = load(&pick("punct", lang, o.model.as_deref(), &o.revision(), o.region.as_deref())?, o.precision)?;
+    let m = load(&pick("punct", lang, o.model.as_deref(), &o.revision(), o.region.as_deref())?, o.precision, "punct")?;
     let s: String = nfc(text).chars().filter(|c| punct_class(*c, lang).is_none() && !DROP.contains(c)).collect();
     let s = split_ws(&s.to_lowercase()).join(" ");
     if s.is_empty() {

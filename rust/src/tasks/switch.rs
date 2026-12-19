@@ -61,7 +61,7 @@ pub fn switch_with(text: &str, o: &SwitchOptions) -> Result<Vec<Word>> {
     } else {
         for_text("switch", text)?
     };
-    let m = load(&r, o.precision)?;
+    let m = load(&r, o.precision, "switch")?;
     let mut labels = m.labels.clone();
     if !labels.iter().any(|l| l == "other") {
         labels.push("other".into());

@@ -1,6 +1,6 @@
 [package]
 name = "yellowmist"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 rust-version = "1.80"
 description = "Tiny on-device text models for hundreds of languages: next-word suggestions, punctuation, code-switching, word segmentation"

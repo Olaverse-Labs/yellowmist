@@ -2,6 +2,7 @@
 import type { ModelRef } from "./manifest.js";
 import { fetchBytes, fetchJson } from "./hub.js";
 import { cps } from "./text.js";
+import { use } from "./pool.js";
 
 const queues = new WeakMap<object, Promise<unknown>>();
 /** Run an ONNX session, one call at a time per session: onnxruntime-web refuses a run while another is in progress
@@ -15,12 +16,13 @@ export function runSerial(session: any, feeds: Record<string, unknown>): Promise
 
 /** A session with basic graph optimisations only (no kernel fusions: the same numbers as Python). onnxruntime-web
  * runs on its "wasm" backend; onnxruntime-node (passed with configure({ ort })) has "cpu" instead. */
-export async function createSession(o: any, bytes: Uint8Array): Promise<any> {
+export async function createSession(o: any, bytes: Uint8Array, extra?: Record<string, unknown>): Promise<any> {
+  const x = extra ? { extra } : {};
   try {
-    return await o.InferenceSession.create(bytes, { executionProviders: ["wasm"], graphOptimizationLevel: "basic" });
+    return await o.InferenceSession.create(bytes, { executionProviders: ["wasm"], graphOptimizationLevel: "basic", ...x });
   } catch (e) {
     if (!/backend/i.test(String((e as any)?.message ?? e))) throw e;
-    return await o.InferenceSession.create(bytes, { executionProviders: ["cpu"], graphOptimizationLevel: "basic" });
+    return await o.InferenceSession.create(bytes, { executionProviders: ["cpu"], graphOptimizationLevel: "basic", ...x });
   }
 }
 
@@ -31,7 +33,7 @@ let ortImpl: any = null;
 /** Use a specific ONNX Runtime build (onnxruntime-node, onnxruntime-react-native, a configured onnxruntime-web). */
 export function setOrt(ort: any): void { ortImpl = ort; }
 
-async function ort(): Promise<any> {
+export async function ort(): Promise<any> {
   if (!ortImpl) ortImpl = await import("onnxruntime-web");
   return ortImpl;
 }
@@ -42,7 +44,10 @@ export class Model {
   length = 256;
   outputs: string[] = [];
   extra: any = {};
+  mb = 0;
   constructor(public ref: ModelRef, public meta: any, private session: any, private o: any) {}
+
+  async release(): Promise<void> { await this.session?.release?.(); }
 
   static async load(ref: ModelRef, precision: Precision = "auto"): Promise<Model> {
     const o = await ort();
@@ -52,6 +57,7 @@ export class Model {
     const bytes = await fetchBytes(ref, file);
     const session = await createSession(o, bytes);
     const m = new Model(ref, meta, session, o);
+    m.mb = bytes.length / 1e6;
     vocab.vocab.forEach((t: string, i: number) => m.ids.set(t, i));
     m.labels = meta.classes ?? vocab.labels;
     m.length = meta.length;
@@ -97,20 +103,9 @@ export class Model {
   }
 }
 
-const cache = new Map<string, Promise<Model>>();
-
-/** Free the loaded task models (punctuation, language of every word, word boundaries). */
-export async function unloadModels(): Promise<void> {
-  const all = [...cache.values()];
-  cache.clear();
-  for (const p of all) { try { await (await p as any).session?.release?.(); } catch { /* already gone */ } }
-}
-
-export function load(ref: ModelRef, precision: Precision = "auto"): Promise<Model> {
-  const key = `${ref.repo}@${ref.revision}/${ref.subfolder ?? ""}:${precision}`;   // one repo can hold a model per region
-  let p = cache.get(key);
-  if (!p) { p = Model.load(ref, precision); cache.set(key, p); p.catch(() => cache.delete(key)); }
-  return p;
+/** Run fn on the loaded model (kept in the shared pool: see pool.ts); it stays loaded while fn runs. */
+export function withModel<R>(task: string, ref: ModelRef, precision: Precision, fn: (m: Model) => R | Promise<R>): Promise<R> {
+  return use(task, ref, precision, () => Model.load(ref, precision), fn);
 }
 
 /** Index of the largest value in row `t` of a flattened [n, k] array (optionally plus a bias per class). */

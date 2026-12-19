@@ -19,6 +19,7 @@ seen); Mend 1.0 models read ids and lang only.
 from __future__ import annotations
 
 import json
+import os
 import unicodedata as ud
 from dataclasses import dataclass
 
@@ -109,6 +110,7 @@ class MendModel:
         so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
         self.enc = ort.InferenceSession(str(fetch(enc)), so, providers=["CPUExecutionProvider"])
         self.cand = ort.InferenceSession(str(fetch(self.meta["files"]["cand"])), so, providers=["CPUExecutionProvider"])
+        self.mb = sum(os.path.getsize(fetch(f)) for f in (enc, self.meta["files"]["cand"])) / 1e6
         self.L, self.CLEN, self.MAXC = self.meta["length"], self.meta["clen"], self.meta["maxc"]
         self.fw = np.array(self.meta["feat"]["weight"], np.float32)
         self.fb = float(self.meta["feat"]["bias"])

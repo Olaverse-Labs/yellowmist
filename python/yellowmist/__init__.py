@@ -17,6 +17,7 @@ from __future__ import annotations
 from .manifest import YellowMistError, languages, prefer, preferences, register
 from .manifest import manifest as _manifest   # keep yellowmist.manifest = the module
 from .runtime import load
+from .pool import loaded, memory_limit, set_memory_limit
 from .tasks.punct import punct
 from .tasks.segment import segment
 from .tasks.switch import Word, switch
@@ -24,9 +25,12 @@ from .tasks.glide import Suggestion, suggest
 from .tasks.glide import settings as suggest_settings
 from .tasks.mend import apply, check, flag, ignore, ignored, mend, unignore
 from .mend.system import Fix, MendResult
+from .tasks.translate import translate
+from .tasks.translate import pairs as translate_pairs
+from .tasks.translate import sizes as translate_sizes
 
-__version__ = "0.2.0"
-__all__ = ["punct", "switch", "segment", "suggest", "suggest_settings", "mend", "flag", "check", "apply", "ignore", "unignore", "ignored", "unload", "Word", "Suggestion", "MendResult", "Fix", "languages", "register", "prefer", "preferences", "preload", "tasks", "YellowMistError", "__version__"]
+__version__ = "0.3.0"
+__all__ = ["translate", "translate_pairs", "translate_sizes", "punct", "switch", "segment", "suggest", "suggest_settings", "mend", "flag", "check", "apply", "ignore", "unignore", "ignored", "unload", "Word", "Suggestion", "MendResult", "Fix", "languages", "register", "prefer", "preferences", "preload", "loaded", "memory_limit", "set_memory_limit", "tasks", "YellowMistError", "__version__"]
 
 
 def tasks() -> dict:
@@ -46,15 +50,19 @@ def preload(task: str, lang: str | None = None, region: str | None = None, preci
         r = M.for_language(task, lang)
     else:
         raise YellowMistError("preload needs lang=... or region=...")
-    load(r, precision)
+    if task == "mend":
+        from .tasks.mend import _load as _mload
+        _mload(r, precision)
+    elif task == "glide":
+        from .tasks.glide import _load as _gload
+        _gload(r, precision)
+    else:
+        load(r, precision, task)
 
 
-def unload() -> None:
-    """Free every loaded model (they load again on the next call)."""
-    import gc
-    from . import runtime
-    from .tasks import glide as _g, mend as _m
-    runtime.load.cache_clear()
-    _g._load.cache_clear()
-    _m._load.cache_clear()
-    gc.collect()
+def unload(task: str | None = None, lang: str | None = None) -> int:
+    """Free loaded models (they load again on the next call): every one, or one task's (e.g. "translate"), or the
+    ones serving a language (lang="hau_Latn"), or both. Returns how many were freed. A call still running on a model
+    finishes first. See loaded() and set_memory_limit()."""
+    from . import pool
+    return pool.unload(task, lang)

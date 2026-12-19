@@ -1,21 +1,13 @@
 // Autocorrect and tone-mark / accent restoration (YellowMIST Mend), one model for all its languages.
-import { pick } from "../manifest.js";
+import { pick, type ModelRef } from "../manifest.js";
 import type { ModelOptions } from "../options.js";
 import { KINDS, MendModel, splitCore, type Kind, type MendResult } from "../mend/system.js";
 import type { Precision } from "../runtime.js";
 import { nfc, piecesAtSpaces, piecesWithTokens } from "../text.js";
+import { use } from "../pool.js";
 
 let ortImpl: any = null;
 export function setMendOrt(o: any) { ortImpl = o; }
-
-const cache = new Map<string, Promise<MendModel>>();
-
-/** Free the loaded autocorrect models. */
-export async function unloadMend(): Promise<void> {
-  const all = [...cache.values()];
-  cache.clear();
-  for (const p of all) { try { await (await p).release(); } catch { /* already gone */ } }
-}
 
 // --- words never changed -----------------------------------------------------------------------------------------
 const IGNORE = new Map<string, Set<string>>();     // lang ("" = every language) -> lowercased NFC words
@@ -61,18 +53,15 @@ export interface Fix {
   kind: Kind;
 }
 
-async function model(lang: string, precision: Precision, opts: ModelOptions = {}): Promise<MendModel> {
-  const r = pick("mend", lang, opts.model, opts.revision, opts.region);
-  const key = `${r.repo}@${r.revision}/${r.subfolder ?? ""}:${precision}`;
-  let p = cache.get(key);
-  if (!p) {
-    p = (async () => MendModel.load(r, precision, ortImpl ?? (await import("onnxruntime-web"))))();
-    cache.set(key, p);
-    p.catch(() => cache.delete(key));
-  }
-  return p;
+/** @internal load the model ahead of time (preload) */
+export function preloadMend(r: ModelRef, precision: Precision): Promise<void> {
+  return use("mend", r, precision, async () => MendModel.load(r, precision, ortImpl ?? (await import("onnxruntime-web"))), () => undefined);
 }
 
+function withMend<R>(lang: string, precision: Precision, opts: ModelOptions, fn: (m: MendModel) => R | Promise<R>): Promise<R> {
+  const r = pick("mend", lang, opts.model, opts.revision, opts.region);
+  return use("mend", r, precision, async () => MendModel.load(r, precision, ortImpl ?? (await import("onnxruntime-web"))), fn);
+}
 /** Fix typos and real-word errors, and put back missing tone marks and accents. `suggestion` is the corrected
  * text; `text` is what to show (the correction when the language's mode is "auto", else the input). */
 export interface MendOptions extends ModelOptions {
@@ -99,49 +88,51 @@ export interface CheckOptions extends Omit<MendOptions, "restore" | "mode"> {
 
 /** Fix typos and put back tone marks and accents. Every calibrated setting can be overridden in `opts`. */
 export async function mend(text: string, lang: string, opts: MendOptions = {}): Promise<MendResult> {
-  const m = await model(lang, opts.precision ?? "auto", opts);
-  const over = { mode: opts.mode, tau: opts.threshold, margin: opts.margin, minConf: opts.restoreConfidence, eagerness: opts.eagerness };
-  const mode = m.settings(lang, over).mode;
-  const ks = kindsOf(opts.kinds), ign = ignoredSet(lang);
-  const pieces = piecesAtSpaces(nfc(text), m.L - 6);
-  const parts: string[] = [];
-  for (const p of pieces) parts.push((await m.fixDetail(p, lang, opts.restore ?? true, over, ks, ign))[0].join(" "));
-  const suggestion = pieces.length ? parts.join(" ") : text;
-  return { text: mode === "auto" ? suggestion : text, suggestion, mode };
+  return withMend(lang, opts.precision ?? "auto", opts, async (m) => {
+    const over = { mode: opts.mode, tau: opts.threshold, margin: opts.margin, minConf: opts.restoreConfidence, eagerness: opts.eagerness };
+    const mode = m.settings(lang, over).mode;
+    const ks = kindsOf(opts.kinds), ign = ignoredSet(lang);
+    const pieces = piecesAtSpaces(nfc(text), m.L - 6);
+    const parts: string[] = [];
+    for (const p of pieces) parts.push((await m.fixDetail(p, lang, opts.restore ?? true, over, ks, ign))[0].join(" "));
+    const suggestion = pieces.length ? parts.join(" ") : text;
+    return { text: mode === "auto" ? suggestion : text, suggestion, mode };
+  });
 }
 
 /** The fixes Mend would make, as edits, in order and never overlapping. Show them (e.g. underline), then make the
  * ones the person accepts with apply(text, fixes). Words given to ignore() are never changed. */
 export async function check(text: string, lang: string, opts: CheckOptions = {}): Promise<Fix[]> {
-  const m = await model(lang, opts.precision ?? "auto", opts);
-  const over = { tau: opts.threshold, margin: opts.margin, minConf: opts.restoreConfidence, eagerness: opts.eagerness };
-  const ks = kindsOf(opts.kinds), ign = ignoredSet(lang);
-  const toks = text.split(" ");
-  const starts: number[] = [];
-  let pos = 0;
-  for (const t of toks) { starts.push(pos); pos += t.length + 1; }
-  const ntoks = nfc(text).split(" ");
-  if (ntoks.length !== toks.length) return [];
-  const inside = (i: number) => {
-    if (!opts.range) return true;
-    const [a, b] = opts.range, s0 = starts[i], e0 = starts[i] + toks[i].length;
-    return (s0 < b && e0 > a) || (a === b && s0 <= a && a <= e0);
-  };
-  const fixes: Fix[] = [];
-  for (const [piece, idx] of piecesWithTokens(ntoks, m.L - 6)) {
-    const active = idx.map(i => i >= 0 && inside(i));
-    if (!active.some(x => x)) continue;
-    const [out, tags] = await m.fixDetail(piece, lang, true, over, ks, ign, active);
-    idx.forEach((i, k) => {
-      const tag = tags[k], nw = out[k];
-      if (i < 0 || tag === null || nfc(toks[i]) === nw) return;
-      const [a, core, b] = splitCore(toks[i]);
-      const [na, ncore, nb] = splitCore(nw);
-      if (nfc(a) === na && nfc(b) === nb) fixes.push({ start: starts[i] + a.length, end: starts[i] + a.length + core.length, before: core, after: ncore, kind: tag });
-      else fixes.push({ start: starts[i], end: starts[i] + toks[i].length, before: toks[i], after: nw, kind: tag });
-    });
-  }
-  return fixes;
+  return withMend(lang, opts.precision ?? "auto", opts, async (m) => {
+    const over = { tau: opts.threshold, margin: opts.margin, minConf: opts.restoreConfidence, eagerness: opts.eagerness };
+    const ks = kindsOf(opts.kinds), ign = ignoredSet(lang);
+    const toks = text.split(" ");
+    const starts: number[] = [];
+    let pos = 0;
+    for (const t of toks) { starts.push(pos); pos += t.length + 1; }
+    const ntoks = nfc(text).split(" ");
+    if (ntoks.length !== toks.length) return [];
+    const inside = (i: number) => {
+      if (!opts.range) return true;
+      const [a, b] = opts.range, s0 = starts[i], e0 = starts[i] + toks[i].length;
+      return (s0 < b && e0 > a) || (a === b && s0 <= a && a <= e0);
+    };
+    const fixes: Fix[] = [];
+    for (const [piece, idx] of piecesWithTokens(ntoks, m.L - 6)) {
+      const active = idx.map(i => i >= 0 && inside(i));
+      if (!active.some(x => x)) continue;
+      const [out, tags] = await m.fixDetail(piece, lang, true, over, ks, ign, active);
+      idx.forEach((i, k) => {
+        const tag = tags[k], nw = out[k];
+        if (i < 0 || tag === null || nfc(toks[i]) === nw) return;
+        const [a, core, b] = splitCore(toks[i]);
+        const [na, ncore, nb] = splitCore(nw);
+        if (nfc(a) === na && nfc(b) === nb) fixes.push({ start: starts[i] + a.length, end: starts[i] + a.length + core.length, before: core, after: ncore, kind: tag });
+        else fixes.push({ start: starts[i], end: starts[i] + toks[i].length, before: toks[i], after: nw, kind: tag });
+      });
+    }
+    return fixes;
+  });
 }
 
 /** `text` with these fixes made. A fix whose `before` no longer matches the text at its place (the text changed
@@ -159,11 +150,12 @@ export function apply(text: string, fixes: Fix[]): string {
 /** Spell-check view: every whitespace word with true where the model thinks it is wrong (`threshold`: how sure it
  * must be, 0-1; default calibrated). */
 export async function flag(text: string, lang: string, opts: ModelOptions & { threshold?: number; eagerness?: number } = {}): Promise<[string, boolean][]> {
-  const m = await model(lang, opts.precision ?? "auto", opts);
-  const out: [string, boolean][] = [];
-  for (const p of piecesAtSpaces(nfc(text), m.L - 6)) {
-    const f = await m.flag(p, lang, { tau: opts.threshold, eagerness: opts.eagerness }, ignoredSet(lang));
-    p.split(" ").forEach((w, i) => out.push([w, f[i]]));
-  }
-  return out;
+  return withMend(lang, opts.precision ?? "auto", opts, async (m) => {
+    const out: [string, boolean][] = [];
+    for (const p of piecesAtSpaces(nfc(text), m.L - 6)) {
+      const f = await m.flag(p, lang, { tau: opts.threshold, eagerness: opts.eagerness }, ignoredSet(lang));
+      p.split(" ").forEach((w, i) => out.push([w, f[i]]));
+    }
+    return out;
+  });
 }
