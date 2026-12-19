@@ -17,6 +17,8 @@ const ops = {
   ignore: ({ word, lang }) => { ym.ignore(word, lang); return ym.ignored(lang); },
   unignore: ({ word, lang }) => { ym.unignore(word, lang); return ym.ignored(lang); },
   ignored: ({ lang }) => ym.ignored(lang),
+  translate: ({ text, opts }) => ym.translate(text, opts),
+  translatePairs: () => ({ all: ym.translatePairs(true), standard: ym.translatePairs(false) }),
 };
 
 self.onmessage = async (e) => {

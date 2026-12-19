@@ -10,8 +10,8 @@
 <body>
   <header>
     <h1>YellowMIST <span>Playground</span></h1>
-    <p>A writing editor with next-word suggestions, autocorrect with tone marks, punctuation and language tagging in
-      hundreds of languages. Everything runs in this page, on your device: your text never leaves it.</p>
+    <p>A writing editor with next-word suggestions, autocorrect with tone marks, punctuation, language tagging and
+      translation in hundreds of languages. Everything runs in this page, on your device: your text never leaves it.</p>
   </header>
 
   <div class="shell">
@@ -42,6 +42,11 @@
         <button id="langs" class="act" title="The language of every word in the current paragraph">Languages</button>
         <button id="segment" class="act" title="Word boundaries (Thai, Lao, Khmer, Burmese)">Word breaks</button>
         <button id="example" title="Load an example in the selected language (or the next language that has one)">Example ↻</button>
+      </div>
+      <div class="group grow">
+        <label for="target">Translate to</label>
+        <select id="target" title="Languages this one can be translated into (directly or through English)"></select>
+        <button id="translate" class="act" title="Replace the selection, or the current paragraph, with its translation">Translate</button>
       </div>
     </div>
 
@@ -77,7 +82,7 @@
 
   <footer>
     Type to get suggestions (grey text, <kbd>Tab</kbd> accepts). Underlined words are autocorrect fixes: click one to
-    accept or ignore it. ·
+    accept or ignore it. Translate replaces the selection or the current paragraph. ·
     <a href="https://olaverse-labs.github.io/yellowmist/">Docs</a> ·
     <a href="https://huggingface.co/olaverse">Models</a> ·
     <code>pip install yellowmist</code> · <code>npm install yellowmist yellowmist-tiptap</code> · <code>cargo add yellowmist</code> · Apache-2.0

@@ -22,6 +22,7 @@ import PUNCT_SCORES from "./punct_scores.json";   // per language: [punctuation 
 const EXAMPLES = {
   yor_Latn: [{ text: "Mo fe lo si oja lati ra eja ati eran. Se o ti jeun", eager: 0.85, hint: "Fix all puts the tone marks back" }],
   eng_Latn: [
+    { text: "Good morning! The weather is lovely today, so we are going to the market after breakfast.", hint: "pick a language under Translate to, then click Translate" },
     { text: "thanks for coming to the meeting yesterday i sent the slides to anna this morning can you check the numbers before friday", hint: "click Punctuate" },
     { text: "I recieve teh letter yesterday and it was grate to hear from you. Let me know if you have any ques", hint: "keep typing at the end for suggestions" },
   ],
@@ -40,13 +41,14 @@ const EXAMPLES = {
 
 // the plugin's client: every call goes to the worker; switched-off features answer "nothing"
 const unwrap = (r) => { if (!r.ok) throw new Error(r.error); timing(r); return r.r; };
-function timing(r) { status(`${r.op === "check" ? "autocorrect" : r.op === "suggest" ? "suggestion" : r.op} · ${r.ms} ms`); }
+function timing(r) { status(`${r.op === "check" ? "autocorrect" : r.op === "suggest" ? "suggestion" : r.op === "translate" ? "translation" : r.op} · ${r.ms} ms`); }
 const client = {
   suggest: async (text, l, opts) => $("on-suggest").checked ? unwrap(await call("suggest", { text, lang: l, opts })) : { text: "", source: "", score: 0 },
   mend: async (text, l, opts) => unwrap(await call("mend", { text, lang: l, opts })),
   check: async (text, l, opts) => $("on-mend").checked && opts?.kinds?.length !== 0 ? unwrap(await call("check", { text, lang: l, opts })) : [],
   punct: async (text, l) => unwrap(await call("punct", { text, lang: l })),
   ignore: async (word, l) => { const r = await call("ignore", { word, lang: l }); showIgnored(r.ok ? r.r : []); },
+  translate: async (text, opts) => unwrap(await call("translate", { text, opts })),
 };
 
 const options = {
@@ -152,6 +154,42 @@ $("segment").onclick = async () => {
   inspector("Word breaks", `<p class="big">${r.r.map((w, i) => `<span class="word w${i % 5}">${esc(w)}</span>`).join("")}</p>`);
 };
 
+// --- translation ---------------------------------------------------------------------------------------------------
+// The playground allows opt-in pairs too (low quality, or trained partly on data whose licence is unclear); they are
+// marked in the list. A language can go to any target it has a pair for, or through English.
+let pairs = new Set(), standard = new Set();
+function targets(src, set) {
+  const out = new Set(), E = "eng_Latn";
+  for (const p of set) {
+    const [a, b] = p.split(">");
+    if (a === src) out.add(b);
+    if (a === E && (src === E || set.has(`${src}>${E}`))) out.add(b);
+  }
+  if (set.has(`${src}>${E}`)) out.add(E);
+  out.delete(src);
+  return out;
+}
+function fillTargets() {
+  const keep = $("target").value, std = targets(lang(), standard);
+  const ts = [...targets(lang(), pairs)].map((l) => [l, langName(l) + (std.has(l) ? "" : " · opt-in")])
+    .sort((a, b) => a[1].localeCompare(b[1]));
+  $("target").innerHTML = ts.length ? ts.map(([l, n]) => `<option value="${l}">${esc(n)}</option>`).join("")
+    : `<option value="">no translation for this language</option>`;
+  $("target").disabled = $("translate").disabled = !ts.length;
+  const pref = [keep, lang() === "eng_Latn" ? "fra_Latn" : "eng_Latn"].find((x) => ts.some(([l]) => l === x));
+  if (pref) $("target").value = pref;
+  $("target").title = "Languages this one can be translated into (directly or through English). " +
+    "Opt-in: the model scores below chrF 35 on FLORES-200, or its training data includes JW300, whose licence is unclear; " +
+    "your app uses these only with allowOptIn.";
+}
+$("translate").onclick = async () => {
+  const to = $("target").value; if (!to) return;
+  const optIn = !targets(lang(), standard).has(to);
+  status(`Translating into ${langName(to)}${optIn ? " (opt-in pair)" : ""}… (the first time downloads the model, about 36–170 MB)`);
+  editor.chain().focus().translateSelection({ to, allowOptIn: true }).run();
+};
+$("lang").addEventListener("change", fillTargets);
+
 // --- language, settings, examples --------------------------------------------------------------------------------
 const names = (() => { try { return new Intl.DisplayNames(["en"], { type: "language" }); } catch { return null; } })();
 function langName(label) {
@@ -166,6 +204,8 @@ async function loadLangs() {
   $("lang").innerHTML = all.map((l) => [l, langName(l)]).sort((a, b) => a[1].localeCompare(b[1]))
     .map(([l, n]) => `<option value="${l}">${esc(n)}</option>`).join("");
   $("lang").value = "yor_Latn"; showScores();
+  const tp = await call("translatePairs");
+  pairs = new Set(tp.ok ? tp.r.all : []); standard = new Set(tp.ok ? tp.r.standard : []); fillTargets();
   status("Ready. Type in the editor: the first suggestion downloads a model (about 20 MB).");
   refreshIgnored();
 }
@@ -197,7 +237,7 @@ function loadExample(l, i = 0) {
   if (![...$("lang").options].some((o) => o.value === l)) return false;
   const ex = EXAMPLES[l][i];
   exampleAt[l] = i;
-  $("lang").value = l; refreshIgnored(); closeMenu(); $("inspector").hidden = true; showScores();
+  $("lang").value = l; refreshIgnored(); closeMenu(); $("inspector").hidden = true; showScores(); fillTargets();
   $("eager").value = ex.eager ?? 0.5;               // the page opens on the Yoruba sample at its 0.85
   editor.commands.setContent(`<p>${esc(ex.text)}</p>`, true);
   editor.commands.focus("end");
