@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -704,6 +704,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1228,9 +1256,34 @@ go in a final object (<code>{ langs, precision, model }</code>).</p>
 <td>words autocorrect never changes</td>
 </tr>
 <tr>
-<td><code>unload()</code></td>
-<td><code>unload()</code></td>
-<td>frees every loaded model</td>
+<td><code>translate(text, src, tgt, size=, pivot=, allow_opt_in=)</code></td>
+<td><code>translate(text, { from, to, size, pivot, allowOptIn })</code></td>
+<td>the translated text (<a href="../translation/">Translation</a>)</td>
+</tr>
+<tr>
+<td><code>translate_pairs(include_opt_in=None)</code></td>
+<td><code>translatePairs(includeOptIn?)</code></td>
+<td><code>["eng_Latn&gt;fra_Latn", ...]</code></td>
+</tr>
+<tr>
+<td><code>translate_sizes(src, tgt)</code></td>
+<td><code>translateSizes(from, to)</code></td>
+<td><code>["standard", "mini"]</code>, <code>["standard"]</code> or <code>["mini"]</code></td>
+</tr>
+<tr>
+<td><code>unload(task=None, lang=None)</code></td>
+<td><code>unload({ task, lang })</code></td>
+<td>frees loaded models (all, one task's, or a language's); returns how many</td>
+</tr>
+<tr>
+<td><code>loaded()</code></td>
+<td><code>loaded()</code></td>
+<td>the models in memory: task, model, precision, MB, seconds since last use</td>
+</tr>
+<tr>
+<td><code>set_memory_limit(mb)</code>, <code>memory_limit()</code></td>
+<td><code>setMemoryLimit(mb)</code>, <code>memoryLimit()</code></td>
+<td>most memory the loaded models may take together (<a href="../getting-started/#memory">Memory</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1365,6 +1418,9 @@ yellowmist<span class="w"> </span>segment<span class="w"> </span><span class="s2
 yellowmist<span class="w"> </span>suggest<span class="w"> </span><span class="s2">"text typed so far"</span><span class="w"> </span>--lang<span class="w"> </span>eng_Latn
 yellowmist<span class="w"> </span>languages<span class="w"> </span>punct
 yellowmist<span class="w"> </span>download<span class="w"> </span>punct<span class="w"> </span>--lang<span class="w"> </span>yor_Latn
+yellowmist<span class="w"> </span>translate<span class="w"> </span><span class="s2">"text"</span><span class="w"> </span>--from<span class="w"> </span>eng_Latn<span class="w"> </span>--to<span class="w"> </span>fra_Latn<span class="w"> </span><span class="o">[</span>--size<span class="w"> </span>mini<span class="o">]</span><span class="w"> </span><span class="o">[</span>--allow-opt-in<span class="o">]</span><span class="w"> </span><span class="o">[</span>--no-pivot<span class="o">]</span><span class="w"> </span><span class="o">[</span>--model<span class="w"> </span>./mine<span class="o">]</span>
+yellowmist<span class="w"> </span>translate-pairs<span class="w"> </span><span class="o">[</span>--include-opt-in<span class="o">]</span>
+yellowmist<span class="w"> </span>export-translate<span class="w"> </span>Helsinki-NLP/opus-mt-en-ha<span class="w"> </span>--out<span class="w"> </span>./en-ha<span class="w"> </span><span class="o">[</span>--from<span class="w"> </span>...<span class="w"> </span>--to<span class="w"> </span>...<span class="o">]</span><span class="w"> </span><span class="o">[</span>--targets<span class="w"> </span>JSON<span class="o">]</span><span class="w"> </span><span class="o">[</span>--push<span class="w"> </span>me/repo<span class="o">]</span>
 </code></pre></div>
 <h2 id="training-pip-install-yellowmisttrain">Training (<code>pip install "yellowmist[train]"</code>)<a class="headerlink" href="#training-pip-install-yellowmisttrain" title="Permanent link">&para;</a></h2>
 <table>

@@ -16,14 +16,14 @@
         <link rel="prev" href="../suggestions/">
       
       
-        <link rel="next" href="../javascript/">
+        <link rel="next" href="../translation/">
       
       
         
       
       
       <link rel="icon" href="../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -861,6 +861,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1378,8 +1406,9 @@ change spellings:</p>
 </code></pre></div>
 <p>The list lives in memory: save <code>ignored()</code> and pass it to <code>ignore</code> when your app starts.</p>
 <h2 id="freeing-memory">Freeing memory<a class="headerlink" href="#freeing-memory" title="Permanent link">&para;</a></h2>
-<p><code>unload()</code> frees every loaded model (they load again on the next call). It is useful in the browser and on phones
-when autocorrect or suggestions are switched off.</p>
+<p><code>unload()</code> frees every loaded model (they load again on the next call); <code>unload(task="mend")</code> frees only
+autocorrect's. It is useful in the browser and on phones when autocorrect or suggestions are switched off. Loaded
+models also stay under a memory limit (512 MB by default; see <a href="../getting-started/#memory">Memory</a>).</p>
 <div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">unload</span><span class="p">()</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">unload</span><span class="p">();</span>

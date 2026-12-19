@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -596,6 +596,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#precision" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -804,6 +815,34 @@
     
   
     Autocorrect and tone marks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation
   
 
     
@@ -1172,6 +1211,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#precision" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1296,6 +1346,21 @@ The library picks the region from the language label.</p>
 <p>Load a model at start-up so the first real call is fast:</p>
 <div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">preload</span><span class="p">(</span><span class="s2">"punct"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"yor_Latn"</span><span class="p">)</span>
 </code></pre></div>
+<h2 id="memory">Memory<a class="headerlink" href="#memory" title="Permanent link">&para;</a></h2>
+<p>Every model you use stays loaded, so the next call is fast. Together the loaded models may take up to 512 MB
+(counted as the size of their files); when a new model would go over that, the ones used longest ago are freed and
+load again if needed. A model a call is still running on is never freed mid-call. Each language or language pair is
+its own small model, so this matters most when an app uses many of them (for example translation between several
+languages).</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">set_memory_limit</span><span class="p">(</span><span class="mi">256</span><span class="p">)</span>        <span class="c1"># MB; None or 0: no limit (or YELLOWMIST_MAX_MEMORY_MB=256)</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">loaded</span><span class="p">()</span>                     <span class="c1"># [{"task": "translate", "model": "...", "precision": "auto", "mb": 74.2, ...}, ...]</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">unload</span><span class="p">(</span><span class="n">task</span><span class="o">=</span><span class="s2">"translate"</span><span class="p">)</span>     <span class="c1"># free one task's models; unload(lang="hau_Latn"): a language's; unload(): all</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nx">ym</span><span class="p">.</span><span class="nx">setMemoryLimit</span><span class="p">(</span><span class="mf">256</span><span class="p">);</span>
+<span class="nx">ym</span><span class="p">.</span><span class="nx">loaded</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">ym</span><span class="p">.</span><span class="nx">unload</span><span class="p">({</span><span class="w"> </span><span class="nx">task</span><span class="o">:</span><span class="w"> </span><span class="s2">"translate"</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<p>In Rust: <code>set_memory_limit(Some(256.0))</code>, <code>loaded()</code>, <code>unload()</code> and <code>unload_where(Some("translate"), None)</code>.</p>
 <h2 id="precision">Precision<a class="headerlink" href="#precision" title="Permanent link">&para;</a></h2>
 <p>Models run in int8 by default: at release, every model's int8 file matches the full-precision model on at least 99%
 of characters. Pass <code>precision="fp32"</code> to force full precision, or <code>"int8"</code> to force the smaller file.</p>

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -704,6 +704,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1195,6 +1223,12 @@
 <td>307</td>
 <td>about 40 MB int8 (1.1) or 12 MB (1.0), plus a word list per language</td>
 </tr>
+<tr>
+<td>Translation</td>
+<td><code>YellowMIST-Translate-OPUS-MT</code> (Helsinki-NLP OPUS-MT, converted; a folder per pair and size)</td>
+<td>English ↔ 58 (157 opt-in), 139 direct pairs</td>
+<td>about 36 MB (mini) to 170 MB int8</td>
+</tr>
 </tbody>
 </table>
 <p>Regions: WA (West Africa), ESA (Central, East and Southern Africa), AMR (Americas), AP (Asia-Pacific, Latin script),
@@ -1239,6 +1273,7 @@ over both.</p>
 <li><a href="../segmentation/">Word boundaries</a>: level with the standard open tools for Thai, Lao and Burmese.</li>
 <li><a href="../suggestions/">Suggestions</a>: stable; per-language results in the model cards.</li>
 <li><a href="../autocorrect/">Autocorrect</a>: per-language modes and results in the model card.</li>
+<li><a href="../translation/">Translation</a>: chrF on FLORES-200 for every pair in the model card; pairs below 35 are opt-in.</li>
 </ul>
 <p>All scores are on held-out text the models never saw in training.</p>
 
