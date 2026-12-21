@@ -3718,7 +3718,9 @@ is unknown, or the model cannot be picked from the script alone (pass <code>lang
     <div class="doc doc-contents first">
 
         <p>Split text into words.</p>
-<p>Thai keeps its spaces as word breaks; for the other scripts spaces are removed first, as in training.</p>
+<p>Thai keeps its spaces as word breaks; for the other scripts the spaces between two letters of the script are
+removed first, as in training. A run of letters or digits in another script (<code>Ürümqi</code>, <code>1800</code>) stays one word,
+and Thai sentence-final particles (<code>หน่อย</code>, <code>ครับ</code>, <code>ค่ะ</code>, <code>นะคะ</code>, <code>นะครับ</code>) are split off the word before them.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>

@@ -1882,8 +1882,32 @@ and text-to-speech all need words first. One model handles all four scripts.</p>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>yellowmist<span class="w"> </span>segment<span class="w"> </span><span class="s2">"ภาษาไทยไม่มีช่องว่างระหว่างคำ"</span><span class="w"> </span>--lang<span class="w"> </span>tha_Thai
 </code></pre></div>
-<p>Labels: <code>tha_Thai</code>, <code>lao_Laoo</code>, <code>khm_Khmr</code>, <code>mya_Mymr</code>. Thai keeps any spaces as word breaks; for the other scripts
-spaces are removed first, as in training.</p>
+<p>Labels: <code>tha_Thai</code>, <code>lao_Laoo</code>, <code>khm_Khmr</code>, <code>mya_Mymr</code>.</p>
+<p>What happens around the model:</p>
+<ul>
+<li><strong>Spaces.</strong> Thai keeps every space as a word break. For Lao, Khmer and Burmese, a space between two letters of
+  the script is removed first, as in training; a space next to anything else (Latin text, digits, punctuation)
+  stays a break.</li>
+<li>
+<p><strong>Other scripts.</strong> A run of letters or digits in another script stays one word and always breaks from the text
+  around it, so names and numbers come through whole:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ym</span><span class="o">.</span><span class="n">segment</span><span class="p">(</span><span class="s2">"ระบบขนส่งฉุกเฉินใน Ürümqi เริ่มปี 1800"</span><span class="p">,</span> <span class="s2">"tha_Thai"</span><span class="p">)</span>
+<span class="c1"># ['ระบบ', 'ขนส่ง', 'ฉุกเฉิน', 'ใน', 'Ürümqi', 'เริ่ม', 'ปี', '1800']</span>
+<span class="n">ym</span><span class="o">.</span><span class="n">segment</span><span class="p">(</span><span class="s2">"ខ្ញុំទៅ Phnom Penh ថ្ងៃនេះ"</span><span class="p">,</span> <span class="s2">"khm_Khmr"</span><span class="p">)</span>
+<span class="c1"># ['ខ្ញុំ', 'ទៅ', 'Phnom', 'Penh', 'ថ្ងៃ', 'នេះ']</span>
+</code></pre></div>
+<p>Latin letters and digits written together (<code>COVID19</code>, <code>800m</code>) stay one word.
+- <strong>Thai particles.</strong> <code>หน่อย</code>, <code>ครับ</code>, <code>ค่ะ</code>, <code>นะคะ</code> and <code>นะครับ</code> are split off the word before them
+  (<code>ขอข้อมูลเกี่ยวกับสมองหน่อย</code> → <code>… สมอง | หน่อย</code>). Shorter particles such as <code>นะ</code> and <code>คะ</code> are left to the model,
+  because they also end ordinary words (<code>ชนะ</code>, "to win").</p>
+</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Search</p>
+<p>For a keyword index, segment the stored text and the query with the same call. Short queries (one or two words)
+are the hardest case for any segmenter; a model that uses context can split a word on its own differently from
+the same word in a sentence.</p>
+</div>
 <h2 id="how-good-is-it">How good is it<a class="headerlink" href="#how-good-is-it" title="Permanent link">&para;</a></h2>
 <p>Word F1 on public hand-segmented test sets, against the usual open tool for each language:</p>
 <table>

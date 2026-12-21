@@ -6293,8 +6293,10 @@ imports.</p>
 <span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <p>Split text written without spaces between words into words.</p>
-<p>Thai keeps its spaces as word breaks; for Lao, Khmer and Burmese, spaces are removed first, as in training. The
-text is NFC-normalised.</p>
+<p>Thai keeps its spaces as word breaks; for Lao, Khmer and Burmese, the spaces between two letters of the script are
+removed first, as in training. The text is NFC-normalised. A run of letters or digits in another script (<code>Ürümqi</code>,
+<code>1800</code>) stays one word, and Thai sentence-final particles (<code>หน่อย</code>, <code>ครับ</code>, <code>ค่ะ</code>, <code>นะคะ</code>, <code>นะครับ</code>) are split off
+the word before them.</p>
 <h4 id="parameters_2">Parameters<a class="headerlink" href="#parameters_2" title="Permanent link">&para;</a></h4>
 <table>
 <thead>

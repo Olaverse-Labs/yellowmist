@@ -1798,6 +1798,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#0342" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3.42
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0340" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1953,6 +1964,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#0342" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3.42
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0340" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2085,6 +2107,18 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>Every change to the main branch is released as <code>0.3.N</code> on PyPI, npm and crates.io (<code>0.2.N</code> before 0.3.0, <code>0.1.N</code> before 0.2.0).</p>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Word boundaries (<code>segment</code>):</strong></li>
+<li>a run of letters or digits in another script stays one word and always breaks from the Thai, Lao, Khmer or
+    Burmese text around it: <code>ระบบใน Ürümqi เริ่มปี 1800</code> → <code>… ใน | Ürümqi | เริ่ม | ปี | 1800</code>;</li>
+<li>Thai particles <code>หน่อย</code>, <code>ครับ</code>, <code>ค่ะ</code>, <code>นะคะ</code> and <code>นะครับ</code> are split off the word before them;</li>
+<li>Lao, Khmer and Burmese now drop only the spaces between two letters of the script; a space next to Latin
+    text, digits or punctuation stays a word break (<code>ខ្ញុំទៅ Phnom Penh</code> keeps <code>Phnom</code> and <code>Penh</code> apart).</li>
+<li>Word F1 is level or slightly up on every test set (Lao 74.6 → 74.7, Burmese myPOS 84.3 → 84.6), and a Thai
+    word now gets the same split alone, in a question and in a sentence more often (112 of 140 test queries, was
+    107), which keyword search needs.</li>
+</ul>
+<h2 id="0342">0.3.42<a class="headerlink" href="#0342" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Translation: 55 more languages.</strong> English to and from 124 languages by default (was 58) and 212 with opt-in
   pairs (was 157): 535 pairs in all, 297 by default (was 402 and 187). New ones include Amharic, Somali, Zulu, Wolof,
