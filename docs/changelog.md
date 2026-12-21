@@ -4,6 +4,18 @@ Every change to the main branch is released as `0.3.N` on PyPI, npm and crates.i
 
 ## Unreleased
 
+- **Word boundaries (`segment`):**
+  - a run of letters or digits in another script stays one word and always breaks from the Thai, Lao, Khmer or
+    Burmese text around it: `ระบบใน Ürümqi เริ่มปี 1800` → `… ใน | Ürümqi | เริ่ม | ปี | 1800`;
+  - Thai particles `หน่อย`, `ครับ`, `ค่ะ`, `นะคะ` and `นะครับ` are split off the word before them;
+  - Lao, Khmer and Burmese now drop only the spaces between two letters of the script; a space next to Latin
+    text, digits or punctuation stays a word break (`ខ្ញុំទៅ Phnom Penh` keeps `Phnom` and `Penh` apart).
+  - Word F1 is level or slightly up on every test set (Lao 74.6 → 74.7, Burmese myPOS 84.3 → 84.6), and a Thai
+    word now gets the same split alone, in a question and in a sentence more often (112 of 140 test queries, was
+    107), which keyword search needs.
+
+## 0.3.42
+
 - **Translation: 55 more languages.** English to and from 124 languages by default (was 58) and 212 with opt-in
   pairs (was 157): 535 pairs in all, 297 by default (was 402 and 187). New ones include Amharic, Somali, Zulu, Wolof,
   Gujarati, Kannada, Tamil, Telugu, Nepali, Khmer, Lao, Burmese, Sinhala, Persian, Scottish Gaelic, Luxembourgish,

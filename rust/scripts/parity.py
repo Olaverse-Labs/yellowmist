@@ -13,6 +13,14 @@ for lang, t in [("eng_Latn", "how are you doing today i hope all is well"), ("hi
 for lang, t in [("tha_Thai", "สวัสดีครับวันนี้อากาศดีมาก"), ("lao_Laoo", "ສະບາຍດີທຸກຄົນ"), ("khm_Khmr", "សួស្តីអ្នកទាំងអស់គ្នា"),
                 ("mya_Mymr", "မင်္ဂလာပါခင်ဗျာ")]:
     CASES.append({"task": "segment", "text": t, "lang": lang})
+
+# segment rules (12-21): other-script runs stay whole, script/other always part, Thai particles split off, and
+# Lao/Khmer/Burmese keep a space next to another script
+for lang, t in [("tha_Thai", "ระบบขนส่งฉุกเฉินใน Ürümqi เริ่มปี 1800"), ("tha_Thai", "ขอข้อมูลเกี่ยวกับสมองหน่อย"),
+                ("tha_Thai", "ขอบคุณมากครับ ไปก่อนนะคะ"), ("tha_Thai", "ราคา100บาทCOVID-19"),
+                ("khm_Khmr", "ខ្ញុំទៅ Phnom Penh ថ្ងៃនេះ"), ("lao_Laoo", "ຂ້ອຍໄປ Vientiane 2025"),
+                ("mya_Mymr", "ကျွန်တော် Yangon ကိုသွားမယ်")]:
+    CASES.append({"task": "segment", "text": t, "lang": lang})
 for t, langs in [("I dey come, abeg wait small", ["pcm_Latn", "eng_Latn"]), ("main kal office jaunga but meeting is at 5", ["hin_Latn", "eng_Latn"]),
                  ("Привет, как дела сегодня", None), ("مرحبا كيف حالك", None), ("Ẹ kú àárọ̀, how was your night", ["yor_Latn", "eng_Latn"])]:
     CASES.append({"task": "switch", "text": t, "langs": langs})

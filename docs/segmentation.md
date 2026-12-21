@@ -21,8 +21,32 @@ let words = yellowmist::segment("ภาษาไทยไม่มีช่อ�
 yellowmist segment "ภาษาไทยไม่มีช่องว่างระหว่างคำ" --lang tha_Thai
 ```
 
-Labels: `tha_Thai`, `lao_Laoo`, `khm_Khmr`, `mya_Mymr`. Thai keeps any spaces as word breaks; for the other scripts
-spaces are removed first, as in training.
+Labels: `tha_Thai`, `lao_Laoo`, `khm_Khmr`, `mya_Mymr`.
+
+What happens around the model:
+
+- **Spaces.** Thai keeps every space as a word break. For Lao, Khmer and Burmese, a space between two letters of
+  the script is removed first, as in training; a space next to anything else (Latin text, digits, punctuation)
+  stays a break.
+- **Other scripts.** A run of letters or digits in another script stays one word and always breaks from the text
+  around it, so names and numbers come through whole:
+
+    ```python
+    ym.segment("ระบบขนส่งฉุกเฉินใน Ürümqi เริ่มปี 1800", "tha_Thai")
+    # ['ระบบ', 'ขนส่ง', 'ฉุกเฉิน', 'ใน', 'Ürümqi', 'เริ่ม', 'ปี', '1800']
+    ym.segment("ខ្ញុំទៅ Phnom Penh ថ្ងៃនេះ", "khm_Khmr")
+    # ['ខ្ញុំ', 'ទៅ', 'Phnom', 'Penh', 'ថ្ងៃ', 'នេះ']
+    ```
+
+    Latin letters and digits written together (`COVID19`, `800m`) stay one word.
+- **Thai particles.** `หน่อย`, `ครับ`, `ค่ะ`, `นะคะ` and `นะครับ` are split off the word before them
+  (`ขอข้อมูลเกี่ยวกับสมองหน่อย` → `… สมอง | หน่อย`). Shorter particles such as `นะ` and `คะ` are left to the model,
+  because they also end ordinary words (`ชนะ`, "to win").
+
+!!! tip "Search"
+    For a keyword index, segment the stored text and the query with the same call. Short queries (one or two words)
+    are the hardest case for any segmenter; a model that uses context can split a word on its own differently from
+    the same word in a sentence.
 
 ## How good is it
 
